@@ -1,0 +1,236 @@
+﻿/* Compact, centred hero; the shared motion layer owns the text entrance. */
+.hero.hero--statement {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100svh - 80px);
+  padding-block: 72px 64px;
+  gap: 0;
+  text-align: center;
+}
+.hero--statement .hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 1040px;
+  margin-inline: auto;
+}
+.hero--statement .hero-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #526158;
+}
+.hero--statement h1 {
+  width: 100%;
+  max-width: 1000px;
+  margin: 24px 0;
+  font-size: clamp(56px, 5.8vw, 84px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  text-align: center;
+  text-wrap: balance;
+}
+.hero--statement h1 .hero-heading-first {
+  color: var(--ink);
+}
+.hero--statement h1 > span:last-child {
+  color: var(--primary);
+}
+.hero--statement .hero-copy > p {
+  max-width: 660px;
+  margin-inline: auto;
+  font-size: 18px;
+  line-height: 1.75;
+  color: #526158;
+  text-wrap: pretty;
+}
+.hero--statement .hero-buttons {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 32px;
+}
+.hero--statement .hero-buttons > .button {
+  min-height: 52px;
+  padding: 13px 24px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 6px;
+}
+.hero--statement .hero-buttons > .primary {
+  box-shadow: 0 3px 0 #065f4612;
+}
+.hero--statement .hero-buttons > .secondary {
+  flex-direction: row-reverse;
+  margin: 0;
+  padding-inline: 22px;
+  color: var(--ink);
+  border: 1px solid #c5cfc0;
+  background: transparent;
+  gap: 10px;
+}
+.hero--statement .hero-buttons > .secondary:hover {
+  background: #eaf0e5;
+  border-color: #9eaf96;
+}
+.hero--statement .hero-trust {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 940px;
+  margin-top: 44px;
+  padding-top: 24px;
+  border-top: 1px solid #dce2d6;
+  gap: 12px 24px;
+}
+.hero--statement .hero-trust .tick {
+  grid-column: auto;
+  grid-row: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 12px;
+  color: #526158;
+}
+.hero--statement .hero-trust .tick svg {
+  width: 14px;
+  height: 14px;
+}
+.hero--statement .language-note {
+  max-width: 660px;
+  margin-top: 20px;
+}
+@media (min-width: 1600px) {
+  .hero.hero--statement {
+    min-height: 820px;
+    padding-block: 88px 80px;
+  }
+}
+@media (max-width: 1050px) {
+  .hero.hero--statement {
+    padding-block: 64px;
+  }
+  .hero--statement h1 {
+    font-size: clamp(52px, 6.8vw, 72px);
+  }
+  .hero--statement .hero-copy > p {
+    max-width: 630px;
+  }
+  .hero--statement .hero-buttons {
+    flex-direction: row;
+    align-items: center;
+  }
+  .hero--statement .hero-trust {
+    max-width: 700px;
+    gap: 14px 24px;
+  }
+}
+@media (max-width: 767px) {
+  .hero.hero--statement {
+    min-height: calc(100svh - 72px);
+    padding-block: 52px;
+    overflow: visible;
+  }
+  .hero--statement .hero-copy {
+    max-width: none;
+  }
+  .hero--statement .hero-label {
+    font-size: 12px;
+  }
+  .hero--statement h1 {
+    font-size: clamp(40px, 7.6vw, 57px);
+    margin: 22px 0;
+    letter-spacing: -0.04em;
+  }
+  .hero--statement .hero-copy > p {
+    max-width: 570px;
+    font-size: 16px;
+    line-height: 1.75;
+  }
+  .hero--statement .hero-buttons {
+    margin-top: 28px;
+    gap: 12px;
+  }
+  .hero--statement .hero-buttons > .button {
+    min-height: 50px;
+    font-size: 13px;
+    padding-inline: 18px;
+  }
+  .hero--statement .hero-trust {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 520px;
+    margin-top: 32px;
+    padding-top: 22px;
+    gap: 16px 20px;
+  }
+  .hero--statement .hero-trust .tick {
+    justify-content: flex-start;
+    text-align: left;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+}
+@media (max-width: 480px) {
+  .hero.hero--statement {
+    min-height: calc(100svh - 72px);
+    padding-block: 40px;
+  }
+  .hero--statement h1 {
+    font-size: clamp(33px, 9.6vw, 44px);
+    line-height: 1.15;
+    letter-spacing: -1.35px;
+    margin: 24px 0 20px;
+  }
+  .hero--statement .hero-label {
+    font-size: 11px;
+  }
+  .hero--statement .hero-copy > p {
+    font-size: 16px;
+    line-height: 1.75;
+  }
+  .hero--statement .hero-buttons {
+    width: 100%;
+    max-width: 360px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .hero--statement .hero-buttons > .button {
+    width: 100%;
+    font-size: 14px;
+    min-height: 50px;
+  }
+  .hero--statement .hero-buttons > .secondary {
+    align-self: stretch;
+  }
+  .hero--statement .hero-trust {
+    width: 100%;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 16px;
+    margin-top: 28px;
+  }
+  .hero--statement .hero-trust .tick {
+    align-items: flex-start;
+    font-size: 11px;
+    gap: 6px;
+  }
+  .hero--statement .hero-trust .tick svg {
+    margin-top: 2px;
+    width: 13px;
+    height: 13px;
+  }
+}
