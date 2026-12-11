@@ -102,7 +102,7 @@ body {
 }
 .shop-actions .button {
   min-height: 48px;
-  font-size: 13px;
+  font-size: 14px;
   padding-inline: 18px;
 }
 .shop-actions .secondary {
@@ -230,7 +230,7 @@ body {
   width: 100%;
   border-collapse: collapse;
   text-align: left;
-  font-size: 13px;
+  font-size: 15px;
 }
 .stock-slip caption {
   padding-top: 12px;
@@ -291,7 +291,7 @@ body {
 .chapter-columns li {
   padding: 9px 0;
   border-top: 1px solid var(--line);
-  font-size: 13px;
+  font-size: 15px;
 }
 .chapter-columns a {
   margin-top: auto;
@@ -334,7 +334,6 @@ body {
   box-shadow: none;
 }
 .integration-card {
-  background: transparent;
   border-color: var(--line);
 }
 .recommended-label {
@@ -374,7 +373,7 @@ body {
     padding: 18px;
   }
   .stock-slip table {
-    font-size: 12px;
+    font-size: 15px;
   }
   .chapter-columns {
     gap: 20px;
@@ -402,7 +401,7 @@ body {
     gap: 8px 15px;
   }
   .shop-actions .button {
-    font-size: 12px;
+    font-size: 14px;
     padding-inline: 12px;
   }
   .shop-actions .secondary {
@@ -429,5 +428,106 @@ body {
   }
   .print-label {
     letter-spacing: 0.06em;
+  }
+}
+
+/* Let the walkthrough reflow before its example fields become cramped. */
+.steps-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 2rem 1.5rem;
+}
+.step-preview {
+  height: auto;
+  min-height: 13rem;
+  padding: 1.125rem;
+}
+.form-mini-input:last-child {
+  margin-bottom: 0;
+}
+.step-publish .qr {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+.step h3 {
+  line-height: 1.32;
+}
+.step > p {
+  line-height: 1.6;
+}
+.stock-slip thead th,
+.counter-layout .stock-slip > p,
+.slip-head small {
+  font-size: 0.8125rem;
+}
+.studio-option-copy small {
+  line-height: 1.45;
+}
+.dashboard-heading,
+.panel-heading,
+.studio-actions,
+.address-actions {
+  flex-wrap: wrap;
+}
+.integration-card {
+  text-align: center;
+}
+.dashboard-topline {
+  height: auto;
+  min-height: 3rem;
+  flex-wrap: wrap;
+  padding-block: 0.4rem;
+}
+@media (max-width: 960px) {
+  .dashboard-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dashboard-middle {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .integration-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  }
+}
+@media (max-width: 680px) {
+  .dashboard-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dashboard-sidebar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25rem 0.75rem;
+    padding: 1rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .dashboard-sidebar .dashboard-brand,
+  .dashboard-sidebar .sidebar-label,
+  .dashboard-sidebar .sidebar-store {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  .dashboard-sidebar .dashboard-brand {
+    font-size: 1.125rem;
+  }
+  .dashboard-sidebar .sidebar-store {
+    position: static;
+    padding-top: 0.5rem;
+  }
+  .dashboard-sidebar .sidebar-item {
+    padding: 0.4rem 0;
+  }
+  .dashboard-main {
+    padding-inline: 0.875rem;
+  }
+  .studio-selector .studio-option {
+    min-height: 4rem;
+  }
+  .step-preview {
+    min-height: 0;
+    padding: 1.25rem;
+  }
+  .step-upload,
+  .step-publish {
+    padding-block: 1rem;
   }
 }
