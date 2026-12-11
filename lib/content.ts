@@ -58,37 +58,43 @@ export const templates = [
     name: "Emerald Healthcare",
     tone: "#047857",
     style: "emerald",
-    tag: "Clean & welcoming",
+    description:
+      "A green masthead opens onto a pale storefront panel. The medicine search sits just below the introduction.",
   },
   {
     name: "Clinical Blue",
     tone: "#245ea2",
     style: "clinical",
-    tag: "Confident & clinical",
+    description:
+      "A slim blue rule marks the top of the page. An illustrated panel leads into your medicine list.",
   },
   {
     name: "Premium Teal",
     tone: "#0f686d",
     style: "teal",
-    tag: "Thoughtful & refined",
+    description:
+      "A deep teal welcome panel frames a high-contrast medicine search button.",
   },
   {
     name: "Modern Purple",
     tone: "#7553a0",
     style: "purple",
-    tag: "Bold & contemporary",
+    description:
+      "An inset lavender panel gives the welcome message its own space above the stock list.",
   },
   {
     name: "Minimal Navy",
     tone: "#20354f",
     style: "navy",
-    tag: "Simple & considered",
+    description:
+      "A centred headline and open white space lead straight to medicine availability.",
   },
   {
     name: "Natural Olive",
     tone: "#626c39",
     style: "olive",
-    tag: "Warm & grounded",
+    description:
+      "Soft olive shelves and a warm, cream header give your neighbourhood pharmacy a familiar feel.",
   },
 ];
 export const faqs = [

@@ -312,13 +312,9 @@ body {
 .faq-section {
   background: #edf0e5;
 }
-.studio-showcase,
 .final-cta {
   background: var(--forest);
   border-radius: 4px;
-}
-.studio-option[aria-pressed="true"] {
-  background: #e9eddf;
 }
 .pricing-section {
   background: #efeadd;
@@ -351,8 +347,9 @@ body {
   margin-top: 7px;
   font-size: 14px;
 }
-.site-footer {
+.footer-top {
   border-top: 1px solid var(--line);
+  padding-top: clamp(28px, 4vw, 48px);
 }
 :focus-visible {
   outline: 3px solid #9e6222;
@@ -459,12 +456,8 @@ body {
 .slip-head small {
   font-size: 0.8125rem;
 }
-.studio-option-copy small {
-  line-height: 1.45;
-}
 .dashboard-heading,
 .panel-heading,
-.studio-actions,
 .address-actions {
   flex-wrap: wrap;
 }
@@ -518,9 +511,6 @@ body {
   }
   .dashboard-main {
     padding-inline: 0.875rem;
-  }
-  .studio-selector .studio-option {
-    min-height: 4rem;
   }
   .step-preview {
     min-height: 0;

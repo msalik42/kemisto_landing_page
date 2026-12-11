@@ -439,18 +439,10 @@ export function Templates() {
       aria-labelledby="templates-heading"
     >
       <div className="studio-heading">
-        <div>
-          <span className="studio-kicker">Website templates</span>
-          <h2 id="templates-heading">
-            A website to suit
-            <br />
-            your medical store.
-          </h2>
-        </div>
+        <h2 id="templates-heading">Choose your pharmacy website.</h2>
         <p>
-          Find the look that suits your store.
-          <br />
-          We take care of how it works on every screen.
+          Explore six designs with the same sample pharmacy. Switch between
+          desktop and mobile to see how each one fits your store.
         </p>
       </div>
       <TemplateGallery />

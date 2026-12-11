@@ -8,6 +8,8 @@ import {
   Download,
   Globe,
   Menu,
+  Monitor,
+  Smartphone,
   Play,
   Search,
   ShieldCheck,
@@ -23,7 +25,7 @@ import {
   type FormEvent,
   type ReactNode,
 } from "react";
-import { Brand, PharmacyPreview, PhonePreview, StartLink } from "./ui";
+import { Brand, PharmacyPreview, StartLink } from "./ui";
 type ModalState = {
   kind: "demo" | "signup" | "info" | "template";
   title: string;
@@ -424,90 +426,85 @@ export function Pricing() {
 }
 export function TemplateGallery() {
   const [active, setActive] = useState(0);
+  const [mobile, setMobile] = useState(false);
   const template = templates[active];
   return (
-    <div className="template-studio">
+    <div className="template-gallery">
       <div
-        className="studio-selector"
+        className="template-samples"
         role="group"
         aria-label="Choose a pharmacy website template"
       >
-        <div className="studio-list-heading">
-          <span>The collection</span>
-          <span>01 - 06</span>
-        </div>
         {templates.map((item, index) => (
           <button
+            className="template-sample"
             key={item.style}
-            className="studio-option"
             aria-pressed={active === index}
             aria-controls="template-showcase"
+            style={{ "--template-color": item.tone } as CSSProperties}
             onClick={() => setActive(index)}
           >
-            <span className="studio-index">0{index + 1}</span>
-            <span className="studio-option-copy">
-              <strong>{item.name}</strong>
-              <small>{item.tag}</small>
+            <span
+              aria-hidden="true"
+              className={`layout-sample sample-${item.style}`}
+            >
+              <i />
+              <b />
+              <i />
             </span>
-            <ArrowUpRight size={19} aria-hidden="true" />
+            <span>{item.name}</span>
           </button>
         ))}
-        <p className="studio-note">
-          Every design includes a mobile layout.
-          <br />
-          Add your pharmacy name, stock and details.
-        </p>
       </div>
       <article
-        className="studio-showcase"
+        className="template-proof"
         id="template-showcase"
         aria-labelledby="studio-template-name"
         style={{ "--template-color": template.tone } as CSSProperties}
       >
-        <div className="studio-stage-top">
-          <span>kemisto / websites</span>
-          <span>
-            0{active + 1}
-            <i />
-            06
-          </span>
-        </div>
-        <div className="studio-product" key={template.style}>
-          <div className="studio-browser">
-            <PharmacyPreview variant={template.style} />
-          </div>
-          <div className={`studio-phone studio-phone--${template.style}`}>
-            <PhonePreview />
-          </div>
-        </div>
-        <div className="studio-stage-bottom">
-          <div>
-            <span className="studio-preview-label">
-              Desktop & mobile preview
-            </span>
-            <h3 id="studio-template-name" aria-live="polite" aria-atomic="true">
-              {template.name}
-            </h3>
-          </div>
-          <div className="studio-actions">
+        <div className="template-details">
+          <h3 id="studio-template-name" aria-live="polite" aria-atomic="true">
+            {template.name}
+          </h3>
+          <p>{template.description}</p>
+          <div className="template-actions">
+            <DemoButton
+              kind="signup"
+              title={`Get started with ${template.name}.`}
+              className="button primary"
+            >
+              Select template <ArrowRight size={16} />
+            </DemoButton>
             <DemoButton
               kind="template"
               title={template.name}
               template={template.style}
-              className="button studio-preview-button"
+              className="text-button"
             >
               <span className="sr-only">Preview {template.name}</span>
-              <span aria-hidden="true">View design</span>
-              <ArrowUpRight size={16} aria-hidden="true" />
+              <span aria-hidden="true">Open full preview</span>
+              <ArrowUpRight size={16} />
             </DemoButton>
-            <DemoButton
-              kind="signup"
-              title={`Get started with ${template.name}.`}
-              className="button studio-select-button"
-            >
-              Select template
-              <ArrowRight size={16} aria-hidden="true" />
-            </DemoButton>
+          </div>
+        </div>
+        <div className="template-worktop">
+          <div
+            className="preview-mode"
+            role="group"
+            aria-label="Preview screen size"
+          >
+            <button aria-pressed={!mobile} onClick={() => setMobile(false)}>
+              <Monitor size={16} /> Desktop
+            </button>
+            <button aria-pressed={mobile} onClick={() => setMobile(true)}>
+              <Smartphone size={16} /> Mobile
+            </button>
+          </div>
+          <div
+            className="studio-browser"
+            data-device={mobile ? "mobile" : "desktop"}
+          >
+            <PharmacyPreview variant={template.style} />
           </div>
         </div>
       </article>
