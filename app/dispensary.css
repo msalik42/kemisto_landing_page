@@ -14,6 +14,15 @@
   --panel: #345440;
   --font-body: Jakarta, Arial, sans-serif;
   --display: Georgia, "Times New Roman", serif;
+  --type-hero: clamp(2.9375rem, 1.75rem + 3.5vw, 5.1875rem);
+  --type-section: clamp(2rem, 1.5rem + 1.9vw, 3.25rem);
+  --type-subheading: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
+  --type-card: 1.25rem;
+  --type-lead: clamp(1rem, .95rem + .25vw, 1.125rem);
+  --type-body: 1rem;
+  --type-ui: .9375rem;
+  --type-control: .875rem;
+  --type-caption: .8125rem;
 }
 body {
   background: var(--paper);
@@ -54,7 +63,7 @@ body {
   min-height: 540px;
 }
 .print-label {
-  font: 650 11px/1.5 var(--font-body);
+  font: 650 var(--type-caption)/1.5 var(--font-body);
   letter-spacing: 0.09em;
   color: var(--herb);
   text-transform: uppercase;
@@ -67,6 +76,7 @@ body {
 .product-chapters h2,
 .counter-layout h2,
 .section-title h2,
+.integration-top h2,
 .studio-heading h2,
 .transparency-copy h2,
 .address-card h2,
@@ -79,7 +89,7 @@ body {
   text-wrap: balance;
 }
 .shop-intro h1 {
-  font-size: clamp(56px, 5vw, 83px);
+  font-size: var(--type-hero);
   line-height: 1.02;
   margin: 24px 0;
 }
@@ -89,7 +99,7 @@ body {
   font-weight: 400;
 }
 .shop-description {
-  font-size: clamp(15px, 1.2vw, 18px);
+  font-size: var(--type-lead);
   line-height: 1.7;
   max-width: 46ch;
 }
@@ -102,7 +112,7 @@ body {
 }
 .shop-actions .button {
   min-height: 48px;
-  font-size: 14px;
+  font-size: var(--type-control);
   padding-inline: 18px;
 }
 .shop-actions .secondary {
@@ -127,7 +137,7 @@ body {
   align-items: center;
   gap: 10px;
   color: var(--muted);
-  font: 10px/1.5 monospace;
+  font: var(--type-caption)/1.5 monospace;
 }
 .store-plate figcaption::before {
   content: "";
@@ -170,7 +180,7 @@ body {
 }
 .counter-layout h2,
 .product-chapters h2 {
-  font-size: clamp(35px, 3.5vw, 56px);
+  font-size: var(--type-section);
   line-height: 1.08;
   margin: 14px 0 18px;
 }
@@ -181,7 +191,7 @@ body {
 }
 .counter-copy > p:not(.print-label) {
   color: #dde4d9;
-  font-size: 15px;
+  font-size: var(--type-body);
   max-width: 48ch;
 }
 .counter-link,
@@ -190,7 +200,7 @@ body {
   align-items: center;
   gap: 12px;
   min-height: 44px;
-  font-size: 13px;
+  font-size: var(--type-control);
   font-weight: 650;
   text-decoration: underline;
   text-underline-offset: 5px;
@@ -223,20 +233,20 @@ body {
 }
 .slip-head small,
 .stock-slip > p {
-  font: 11px/1.6 monospace;
+  font: var(--type-caption)/1.6 monospace;
 }
 .stock-slip table {
   color: var(--forest);
   width: 100%;
   border-collapse: collapse;
   text-align: left;
-  font-size: 15px;
+  font-size: var(--type-ui);
 }
 .stock-slip caption {
   padding-top: 12px;
   color: var(--muted);
   text-align: left;
-  font-size: 12px;
+  font-size: var(--type-caption);
 }
 .stock-slip th,
 .stock-slip td {
@@ -244,7 +254,7 @@ body {
   border-bottom: 1px solid var(--line);
 }
 .stock-slip thead th {
-  font: 10px monospace;
+  font: var(--type-caption) monospace;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -256,7 +266,7 @@ body {
 }
 .counter-layout .stock-slip > p {
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--type-caption);
   margin-top: 12px;
 }
 .chapter-columns {
@@ -276,13 +286,13 @@ body {
   color: var(--herb);
 }
 .chapter-columns h3 {
-  font: normal clamp(24px, 2.2vw, 34px)/1.2 var(--display);
+  font: normal var(--type-subheading)/1.2 var(--display);
   margin: 16px 0 12px;
   letter-spacing: -0.04em;
 }
 .chapter-columns p {
   line-height: 1.7;
-  font-size: 15px;
+  font-size: var(--type-body);
 }
 .chapter-columns ul {
   width: 100%;
@@ -291,7 +301,7 @@ body {
 .chapter-columns li {
   padding: 9px 0;
   border-top: 1px solid var(--line);
-  font-size: 15px;
+  font-size: var(--type-ui);
 }
 .chapter-columns a {
   margin-top: auto;
@@ -300,11 +310,12 @@ body {
   border-top: 1px solid var(--line);
 }
 .section-title h2,
+.integration-top h2,
 .studio-heading h2,
 .transparency-copy h2,
 .faq-layout h2,
 .final-cta h2 {
-  font-size: clamp(32px, 3.5vw, 52px);
+  font-size: var(--type-section);
   line-height: 1.08;
 }
 .integrations-section,
@@ -341,11 +352,11 @@ body {
   border-block: 1px solid var(--line);
 }
 .testimonial-section h2 {
-  font: 28px var(--display);
+  font: var(--type-section) var(--display);
 }
 .testimonial-section p {
   margin-top: 7px;
-  font-size: 14px;
+  font-size: var(--type-body);
 }
 .footer-top {
   border-top: 1px solid var(--line);
@@ -360,17 +371,11 @@ body {
     gap: 12px;
     min-height: 440px;
   }
-  .shop-intro h1 {
-    font-size: clamp(45px, 6vw, 60px);
-  }
   .counter-layout {
     gap: 28px;
   }
   .stock-slip {
     padding: 18px;
-  }
-  .stock-slip table {
-    font-size: 15px;
   }
   .chapter-columns {
     gap: 20px;
@@ -387,18 +392,13 @@ body {
     gap: 10px;
   }
   .shop-intro h1 {
-    font-size: clamp(47px, 10vw, 64px);
     margin: 18px 0;
-  }
-  .shop-description {
-    font-size: 15px;
   }
   .shop-actions {
     margin-top: 20px;
     gap: 8px 15px;
   }
   .shop-actions .button {
-    font-size: 14px;
     padding-inline: 12px;
   }
   .shop-actions .secondary {
@@ -421,7 +421,7 @@ body {
     padding-top: 18px;
   }
   .shop-intro .print-label {
-    font-size: 10px;
+    font-size: var(--type-caption);
   }
   .print-label {
     letter-spacing: 0.06em;
@@ -454,7 +454,7 @@ body {
 .stock-slip thead th,
 .counter-layout .stock-slip > p,
 .slip-head small {
-  font-size: 0.8125rem;
+  font-size: var(--type-caption);
 }
 .dashboard-heading,
 .panel-heading,

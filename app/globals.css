@@ -37,7 +37,7 @@ body {
   background: var(--white);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: 16px;
+  font-size: var(--type-body);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
@@ -143,11 +143,11 @@ ul {
 }
 .section-title p {
   margin-top: 16px;
-  font-size: 16px;
+  font-size: var(--type-body);
 }
 .eyebrow {
   color: var(--primary);
-  font-size: 10px;
+  font-size: var(--type-caption);
   letter-spacing: 1.6px;
   font-weight: 700;
   display: flex;
@@ -171,7 +171,7 @@ ul {
   gap: 12px;
   min-height: 48px;
   padding: 12px 20px;
-  font-size: 12px;
+  font-size: var(--type-control);
   font-weight: 600;
   border: 1px solid transparent;
   border-radius: 7px;
@@ -202,7 +202,7 @@ ul {
   gap: 10px;
   background: transparent;
   color: var(--primary);
-  font-size: 12px;
+  font-size: var(--type-control);
   font-weight: 600;
   min-height: 44px;
   padding: 0;
@@ -257,7 +257,7 @@ ul {
 }
 .section-footnote {
   text-align: center;
-  font-size: 13px;
+  font-size: var(--type-caption);
   margin-top: 24px;
   line-height: 1.6;
 }
@@ -368,7 +368,7 @@ ul {
   margin-left: auto;
 }
 .nav-links > a {
-  font-size: 14px;
+  font-size: var(--type-control);
   font-weight: 500;
   color: #465263;
   min-height: 44px;
@@ -402,7 +402,7 @@ ul {
   padding: 12px 16px 12px 0;
   cursor: pointer;
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--type-control);
   min-height: 44px;
 }
 .language-selector > svg:last-child {
@@ -414,13 +414,13 @@ ul {
   padding: 0;
   background: transparent;
   min-height: 44px;
-  font-size: 13px;
+  font-size: var(--type-control);
   font-weight: 600;
 }
 .header-actions .button {
   min-height: 40px;
   padding: 10px 15px;
-  font-size: 13px;
+  font-size: var(--type-control);
   white-space: nowrap;
 }
 .mobile-toggle,
@@ -971,7 +971,7 @@ ul {
 }
 .language-note {
   display: block;
-  font-size: 13px;
+  font-size: var(--type-caption);
   color: var(--muted);
   margin-top: 15px;
 }
@@ -1604,16 +1604,16 @@ ul {
   justify-content: center;
 }
 .step h3 {
-  font-size: 19px;
+  font-size: var(--type-card);
   letter-spacing: -0.3px;
 }
 .step > p {
-  font-size: 16px;
+  font-size: var(--type-body);
   margin-top: 10px;
   line-height: 1.8;
 }
 .form-mini-label {
-  font-size: 14px;
+  font-size: var(--type-control);
   margin-bottom: 4px;
   color: var(--muted);
 }
@@ -1623,7 +1623,7 @@ ul {
   align-items: center;
   border: 1px solid var(--border);
   background: white;
-  font-size: 15px;
+  font-size: var(--type-ui);
   padding: 7px 9px;
   border-radius: 4px;
   margin-bottom: 8px;
@@ -1644,13 +1644,13 @@ ul {
 }
 .step-check > span {
   color: var(--ink);
-  font-size: 15px;
+  font-size: var(--type-ui);
   flex: 1;
 }
 .step-check b {
   display: block;
   font-weight: 400;
-  font-size: 14px;
+  font-size: var(--type-control);
   color: var(--primary);
   margin-top: 3px;
 }
@@ -1668,10 +1668,10 @@ ul {
   color: var(--primary);
 }
 .step-upload > b {
-  font-size: 15px;
+  font-size: var(--type-ui);
 }
 .step-upload > span {
-  font-size: 14px;
+  font-size: var(--type-control);
   color: var(--muted);
 }
 .progress-track {
@@ -1695,11 +1695,11 @@ ul {
   align-items: center;
 }
 .step-publish > b {
-  font-size: 15px;
+  font-size: var(--type-ui);
   color: var(--primary);
 }
 .step-publish > span {
-  font-size: 14px;
+  font-size: var(--type-control);
   color: var(--muted);
   display: flex;
   gap: 3px;
@@ -1718,7 +1718,7 @@ ul {
   margin-bottom: 48px;
 }
 .integration-top h2 {
-  font-size: 35px;
+  font-size: var(--type-section);
   margin: 18px 0;
   line-height: 1.3;
 }
@@ -1726,12 +1726,12 @@ ul {
   color: var(--primary);
 }
 .integration-top > div:first-child > p {
-  font-size: 15px;
+  font-size: var(--type-body);
   max-width: 460px;
   line-height: 1.8;
 }
 .integration-top p.integration-honesty {
-  font-size: 13px;
+  font-size: var(--type-caption);
   margin-top: 18px;
   display: flex;
   align-items: center;
@@ -1898,11 +1898,11 @@ ul {
   color: #516a7b;
 }
 .integration-card > b {
-  font-size: 15px;
+  font-size: var(--type-ui);
   font-weight: 600;
 }
 .integration-card > small {
-  font-size: 13px;
+  font-size: var(--type-caption);
   margin-top: 5px;
   color: #6d756e;
 }
@@ -2174,7 +2174,7 @@ ul {
   margin: 25px 0 20px;
 }
 .dashboard-heading h3 {
-  font-size: 19px;
+  font-size: var(--type-card);
   letter-spacing: -0.5px;
 }
 .dashboard-heading p {
@@ -2410,11 +2410,11 @@ ul {
   align-items: center;
 }
 .transparency-copy h2 {
-  font-size: 35px;
+  font-size: var(--type-section);
   margin: 18px 0;
 }
 .transparency-copy > p {
-  font-size: 15px;
+  font-size: var(--type-body);
   line-height: 1.8;
   max-width: 460px;
 }
@@ -2438,7 +2438,7 @@ ul {
   margin-top: 3px;
 }
 .regulatory-note p {
-  font-size: 13px;
+  font-size: var(--type-caption);
   line-height: 1.8;
   max-width: 400px;
 }
@@ -2472,7 +2472,7 @@ ul {
   min-height: 48px;
   gap: 10px;
   border-bottom: 1px solid var(--border);
-  font-size: 15px;
+  font-size: var(--type-ui);
   cursor: pointer;
   clear: both;
 }
@@ -2483,7 +2483,7 @@ ul {
   flex-shrink: 0;
 }
 .field-state {
-  font-size: 13px;
+  font-size: var(--type-caption);
   color: var(--primary);
   margin-left: auto;
 }
@@ -2492,7 +2492,7 @@ ul {
 }
 .disclosure-fields > small {
   display: block;
-  font-size: 13px;
+  font-size: var(--type-caption);
   margin-top: 17px;
   color: var(--muted);
 }
@@ -2518,7 +2518,7 @@ ul {
   background: transparent;
   min-height: 44px;
   padding: 8px 18px;
-  font-size: 14px;
+  font-size: var(--type-control);
   color: var(--muted);
   border-radius: 4px;
 }
@@ -2550,11 +2550,11 @@ ul {
   min-width: 0;
 }
 .price-card h3 {
-  font-size: 20px;
+  font-size: var(--type-card);
   letter-spacing: -0.5px;
 }
 .price-card > p {
-  font-size: 16px;
+  font-size: var(--type-body);
   margin-top: 7px;
 }
 .price {
@@ -2576,14 +2576,14 @@ ul {
 }
 .price-card > small {
   display: block;
-  font-size: 13px;
+  font-size: var(--type-caption);
   color: var(--muted);
   margin-top: 9px;
 }
 .price-card > .button {
   width: 100%;
   margin-top: 23px;
-  font-size: 14px;
+  font-size: var(--type-control);
 }
 .plan-divider {
   height: 1px;
@@ -2593,7 +2593,7 @@ ul {
 .price-card li {
   display: flex;
   gap: 9px;
-  font-size: 15px;
+  font-size: var(--type-ui);
   line-height: 1.6;
   margin-bottom: 14px;
   align-items: flex-start;
@@ -2619,7 +2619,7 @@ ul {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 13px;
+  font-size: var(--type-caption);
   letter-spacing: 0.9px;
   font-weight: 600;
 }
@@ -2628,7 +2628,7 @@ ul {
   border-top-right-radius: 0;
 }
 .pricing-note {
-  font-size: 13px;
+  font-size: var(--type-caption);
   margin: 22px auto 0;
   text-align: center;
   max-width: 700px;
@@ -2661,15 +2661,15 @@ ul {
 }
 .address-card h2 {
   margin-top: 18px;
-  font-size: 36px;
+  font-size: var(--type-section);
 }
 .address-card > div > p {
-  font-size: 15px;
+  font-size: var(--type-body);
   margin-top: 16px;
   max-width: 310px;
 }
 .address-card form > label {
-  font-size: 15px;
+  font-size: var(--type-ui);
   font-weight: 600;
   display: block;
   margin-bottom: 7px;
@@ -2687,7 +2687,7 @@ ul {
   padding: 12px 14px;
   min-width: 0;
   flex: 1;
-  font-size: 14px;
+  font-size: var(--type-body);
   border-radius: 5px;
   min-height: 48px;
 }
@@ -2720,12 +2720,12 @@ ul {
   margin-top: 8px;
 }
 .address-actions .button {
-  font-size: 14px;
+  font-size: var(--type-control);
   flex: 1;
   padding: 10px;
 }
 .address-hint {
-  font-size: 13px;
+  font-size: var(--type-caption);
   margin-top: 12px;
   min-height: 30px;
   line-height: 1.7;
@@ -2839,11 +2839,11 @@ ul {
   top: 120px;
 }
 .faq-layout h2 {
-  font-size: 36px;
+  font-size: var(--type-section);
   margin-top: 18px;
 }
 .faq-layout > div:first-child > p {
-  font-size: 15px;
+  font-size: var(--type-body);
   max-width: 290px;
   margin-top: 20px;
   line-height: 1.8;
@@ -2859,7 +2859,7 @@ ul {
 }
 .faq-item h3 {
   font-family: var(--font-body);
-  font-size: 16px;
+  font-size: var(--type-body);
   line-height: 1.6;
 }
 .faq-item button {
@@ -2884,7 +2884,7 @@ ul {
   color: var(--primary);
 }
 .faq-item p {
-  font-size: 16px;
+  font-size: var(--type-body);
   line-height: 1.85;
   margin-bottom: 20px;
   max-width: 540px;
@@ -2908,10 +2908,10 @@ ul {
 }
 .final-cta .eyebrow {
   color: #a5cfb7;
-  font-size: 9px;
+  font-size: var(--type-caption);
 }
 .final-cta h2 {
-  font-size: 38px;
+  font-size: var(--type-section);
   letter-spacing: -1.5px;
   margin-top: 20px;
   line-height: 1.3;
@@ -2921,7 +2921,7 @@ ul {
 }
 .final-cta p {
   color: #b6cdc4;
-  font-size: 15px;
+  font-size: var(--type-body);
   max-width: 420px;
   margin-top: 17px;
   line-height: 1.8;
@@ -2946,7 +2946,7 @@ ul {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 13px;
+  font-size: var(--type-caption);
   color: #a6c2b6;
   margin-top: 18px;
 }
@@ -2982,7 +2982,7 @@ ul {
   padding-bottom: 48px;
 }
 .footer-brand p {
-  font-size: 14px;
+  font-size: var(--type-ui);
   line-height: 1.9;
   margin-top: 18px;
 }
@@ -2990,7 +2990,7 @@ ul {
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 13px;
+  font-size: var(--type-caption);
   color: var(--muted);
   margin-top: 22px;
 }
@@ -3001,14 +3001,14 @@ ul {
   gap: 0;
 }
 .footer-column h3 {
-  font-size: 16px;
+  font-size: var(--type-body);
   margin-bottom: 16px;
   font-family: var(--font-body);
   font-weight: 600;
 }
 .footer-column > a,
 .footer-link {
-  font-size: 14px;
+  font-size: var(--type-control);
   color: var(--muted);
   padding: 6px 0;
   background: transparent;
@@ -3028,7 +3028,7 @@ ul {
   gap: 15px;
   border-top: 1px solid var(--border);
   padding: 24px 0;
-  font-size: 13px;
+  font-size: var(--type-caption);
   color: var(--muted);
 }
 .footer-bottom > a {
@@ -3060,12 +3060,12 @@ ul {
   padding: 36px;
 }
 .modal-content h2 {
-  font-size: 26px;
+  font-size: var(--type-subheading);
   margin: 15px 25px 14px 0;
   letter-spacing: -0.8px;
 }
 .modal-content > p {
-  font-size: 13px;
+  font-size: var(--type-body);
   line-height: 1.8;
   margin-bottom: 24px;
 }
@@ -3091,7 +3091,7 @@ ul {
   margin-top: 20px;
 }
 .setup-form > label {
-  font-size: 12px;
+  font-size: var(--type-ui);
   font-weight: 600;
   margin-top: 5px;
 }
@@ -3099,7 +3099,7 @@ ul {
   border: 1px solid #acbdb3;
   border-radius: 6px;
   padding: 11px 12px;
-  font-size: 16px;
+  font-size: var(--type-body);
   min-height: 48px;
 }
 .checkbox-label {
@@ -3127,11 +3127,11 @@ ul {
   color: var(--primary);
 }
 .form-success h3 {
-  font-size: 20px;
+  font-size: var(--type-card);
   margin: 12px 0;
 }
 .form-success p {
-  font-size: 12px;
+  font-size: var(--type-body);
   margin-bottom: 20px;
 }
 /* Responsive scale */
@@ -3161,9 +3161,6 @@ ul {
   .nav-links {
     gap: 14px;
   }
-  .nav-links > a {
-    font-size: 14px;
-  }
   .header-actions {
     gap: 13px;
   }
@@ -3174,7 +3171,6 @@ ul {
     font-size: 12px;
   }
   .header-actions .button {
-    font-size: 13px;
     padding-inline: 11px;
   }
   .hero {
@@ -3264,7 +3260,6 @@ ul {
     border-bottom: 1px solid var(--border);
   }
   .nav-links > a {
-    font-size: 14px;
     min-height: 48px;
     padding: 8px;
   }
@@ -3392,12 +3387,6 @@ ul {
   .steps-grid {
     gap: 20px;
   }
-  .step h3 {
-    font-size: 19px;
-  }
-  .step > p {
-    font-size: 16px;
-  }
   .step-preview {
     padding: 15px;
     height: 145px;
@@ -3405,12 +3394,6 @@ ul {
   .integration-top {
     gap: 40px;
     grid-template-columns: 1fr 1fr;
-  }
-  .integration-top h2 {
-    font-size: 29px;
-  }
-  .integration-top > div:first-child > p {
-    font-size: 15px;
   }
   .agent-body {
     padding: 15px;
@@ -3480,54 +3463,23 @@ ul {
   .transparency-section {
     gap: 35px;
   }
-  .transparency-copy h2 {
-    font-size: 29px;
-  }
-  .transparency-copy > p {
-    font-size: 15px;
-  }
   .disclosure-fields {
     padding: 20px;
   }
-  .disclosure-fields label {
-    font-size: 15px;
-  }
   .price-card {
     padding: 23px;
-  }
-  .price-card h3 {
-    font-size: 19px;
-  }
-  .price-card > p {
-    font-size: 16px;
-  }
-  .price-card li {
-    font-size: 15px;
-  }
-  .price-card > .button {
-    font-size: 14px;
   }
   .price {
     font-size: 34px;
   }
   .recommended-label {
-    font-size: 13px;
     letter-spacing: 0.4px;
   }
   .address-card {
     padding: 40px;
     gap: 45px;
   }
-  .address-card h2 {
-    font-size: 30px;
-  }
-  .address-card > div > p {
-    font-size: 15px;
-  }
   .url-preview {
-    font-size: 14px;
-  }
-  .address-actions .button {
     font-size: 14px;
   }
   .testimonial-heading h2 {
@@ -3550,25 +3502,16 @@ ul {
     grid-template-columns: 0.8fr 1.2fr;
     gap: 45px;
   }
-  .faq-layout h2 {
-    font-size: 32px;
-  }
   .faq-layout .eyebrow {
-    font-size: 8px;
+    font-size: var(--type-caption);
   }
   .final-cta {
     padding: 40px;
     gap: 15px;
     grid-template-columns: 1.2fr 1fr;
   }
-  .final-cta h2 {
-    font-size: 31px;
-  }
-  .final-cta p {
-    font-size: 15px;
-  }
   .final-cta .hero-buttons .button {
-    font-size: 13px;
+    font-size: var(--type-control);
     padding-inline: 12px;
   }
   .final-preview > .pharmacy-preview {
@@ -3581,13 +3524,6 @@ ul {
   }
   .footer-top {
     gap: 22px;
-  }
-  .footer-brand p {
-    font-size: 14px;
-  }
-  .footer-column > a,
-  .footer-link {
-    font-size: 14px;
   }
 }
 @media (max-width: 767px) {
@@ -3623,9 +3559,6 @@ ul {
   .header-actions > .button,
   .header-actions > .login-link {
     display: none;
-  }
-  .language-selector select {
-    font-size: 13px;
   }
   .nav-links.open {
     top: 70px;
@@ -3702,16 +3635,14 @@ ul {
     margin-bottom: 32px;
   }
   .eyebrow {
-    font-size: 8px;
     letter-spacing: 1.1px;
   }
   .section-title h2 {
-    font-size: 28px;
+    font-size: var(--type-section);
     letter-spacing: -1.1px;
     margin-top: 14px;
   }
   .section-title p {
-    font-size: 16px;
     margin-top: 14px;
   }
   .comparison {
@@ -3906,12 +3837,6 @@ ul {
     grid-template-columns: 1fr 1fr;
     gap: 32px 20px;
   }
-  .step h3 {
-    font-size: 19px;
-  }
-  .step > p {
-    font-size: 16px;
-  }
   .step-preview {
     height: 155px;
   }
@@ -3923,15 +3848,8 @@ ul {
     gap: 32px;
     margin-bottom: 32px;
   }
-  .integration-top h2 {
-    font-size: 29px;
-  }
   .integration-top > div:first-child > p {
-    font-size: 15px;
     max-width: none;
-  }
-  .integration-top p.integration-honesty {
-    font-size: 13px;
   }
   .sync-agent {
     max-width: 440px;
@@ -3962,11 +3880,9 @@ ul {
     margin-bottom: 10px;
   }
   .integration-card > b {
-    font-size: 15px;
     text-align: center;
   }
   .integration-card > small {
-    font-size: 13px;
     text-align: center;
   }
   .workflow {
@@ -3998,7 +3914,6 @@ ul {
     grid-row: 2;
   }
   .section-footnote {
-    font-size: 13px;
     line-height: 1.8;
   }
   .dashboard-layout {
@@ -4065,7 +3980,6 @@ ul {
     align-items: flex-start;
   }
   .dashboard-heading h3 {
-    font-size: 13px;
     letter-spacing: -0.3px;
   }
   .dashboard-heading p {
@@ -4170,22 +4084,16 @@ ul {
     grid-template-columns: 1fr;
     gap: 32px;
   }
-  .transparency-copy h2 {
-    font-size: 30px;
-  }
   .transparency-copy > p {
-    font-size: 15px;
     max-width: none;
   }
   .regulatory-note p {
-    font-size: 13px;
     max-width: none;
   }
   .disclosure-fields {
     padding: 22px;
   }
   .disclosure-fields label {
-    font-size: 15px;
     min-height: 50px;
   }
   .disclosure-fields legend {
@@ -4193,9 +4101,6 @@ ul {
   }
   .disclosure-fields legend > span {
     font-size: 14px;
-  }
-  .field-state {
-    font-size: 13px;
   }
   .pricing-grid {
     grid-template-columns: 1fr;
@@ -4206,35 +4111,20 @@ ul {
   .price-card {
     padding: 28px;
   }
-  .price-card h3 {
-    font-size: 22px;
-  }
-  .price-card > p {
-    font-size: 16px;
-  }
   .price {
     font-size: 40px;
     margin-top: 24px;
   }
-  .price-card > small {
-    font-size: 13px;
-  }
-  .price-card > .button {
-    font-size: 14px;
-  }
   .price-card li {
-    font-size: 15px;
     margin-bottom: 15px;
   }
   .recommended-label {
-    font-size: 13px;
     letter-spacing: 0.6px;
   }
   .billing-toggle {
     margin-bottom: 32px;
   }
   .pricing-note {
-    font-size: 13px;
     margin-top: 22px;
   }
   .chain-contact {
@@ -4251,15 +4141,8 @@ ul {
     gap: 28px;
     border-radius: 9px;
   }
-  .address-card h2 {
-    font-size: 31px;
-  }
   .address-card > div > p {
-    font-size: 15px;
     max-width: none;
-  }
-  .address-card form > label {
-    font-size: 15px;
   }
   .address-input > input {
     font-size: 16px;
@@ -4272,11 +4155,7 @@ ul {
     gap: 9px;
   }
   .address-actions .button {
-    font-size: 14px;
     min-width: 120px;
-  }
-  .address-hint {
-    font-size: 13px;
   }
   .testimonial-section {
     padding-top: 0;
@@ -4324,11 +4203,7 @@ ul {
   .faq-layout > div:first-child {
     position: static;
   }
-  .faq-layout h2 {
-    font-size: 31px;
-  }
   .faq-layout > div:first-child > p {
-    font-size: 15px;
     max-width: none;
     margin-top: 15px;
   }
@@ -4336,12 +4211,11 @@ ul {
     margin-top: 10px;
   }
   .faq-item button {
-    font-size: 16px;
+    font-size: var(--type-body);
     padding-block: 18px;
     min-height: 60px;
   }
   .faq-item p {
-    font-size: 16px;
     padding-right: 12px;
   }
   .final-cta {
@@ -4352,14 +4226,9 @@ ul {
     min-height: 0;
   }
   .final-cta h2 {
-    font-size: 31px;
     letter-spacing: -1px;
   }
-  .final-cta .eyebrow {
-    font-size: 7px;
-  }
   .final-cta p {
-    font-size: 15px;
     margin-top: 18px;
   }
   .final-cta .hero-buttons {
@@ -4368,11 +4237,10 @@ ul {
     margin-top: 23px;
   }
   .final-cta .hero-buttons .button {
-    font-size: 13px;
+    font-size: var(--type-control);
     padding-inline: 12px;
   }
   .cta-small {
-    font-size: 13px;
     align-items: flex-start;
   }
   .cta-small svg {
@@ -4403,20 +4271,16 @@ ul {
     margin-bottom: 4px;
   }
   .footer-brand p {
-    font-size: 14px;
     margin-top: 14px;
   }
   .made-in {
-    font-size: 13px;
     margin-top: 16px;
   }
   .footer-column h3 {
-    font-size: 16px;
     margin-bottom: 9px;
   }
   .footer-column > a,
   .footer-link {
-    font-size: 14px;
     min-height: 44px;
     padding-block: 9px;
   }
@@ -4424,22 +4288,15 @@ ul {
     flex-wrap: wrap;
     padding-block: 18px;
     gap: 8px;
-    font-size: 13px;
   }
   .footer-bottom > span:nth-child(2) {
     display: none;
   }
   .footer-bottom > a {
-    font-size: 13px;
+    font-size: var(--type-caption);
   }
   .modal-content {
     padding: 30px 24px;
-  }
-  .modal-content h2 {
-    font-size: 23px;
-  }
-  .modal-content > p {
-    font-size: 12px;
   }
   .modal-content .pharmacy-banner h3 {
     font-size: 18px;
@@ -4507,10 +4364,10 @@ ul {
     gap: 18px 12px;
   }
   .section-title h2 {
-    font-size: 26px;
+    font-size: var(--type-section);
   }
   .section-title .eyebrow {
-    font-size: 7px;
+    font-size: var(--type-caption);
     letter-spacing: 0.8px;
   }
   .comparison-connector {
@@ -4681,17 +4538,7 @@ ul {
     padding: 11px;
     height: 145px;
   }
-  .step h3 {
-    font-size: 19px;
-  }
-  .step > p {
-    font-size: 16px;
-  }
-  .form-mini-label {
-    font-size: 14px;
-  }
   .form-mini-input {
-    font-size: 15px;
     padding: 7px;
   }
   .step-check {
@@ -4700,29 +4547,8 @@ ul {
   .step-check > svg {
     width: 14px;
   }
-  .step-check > span {
-    font-size: 15px;
-  }
-  .step-check b {
-    font-size: 14px;
-  }
   .step-upload {
     padding: 10px 4px;
-  }
-  .step-upload > b {
-    font-size: 15px;
-  }
-  .step-upload > span {
-    font-size: 14px;
-  }
-  .step-publish > b {
-    font-size: 15px;
-  }
-  .step-publish > span {
-    font-size: 14px;
-  }
-  .integration-top h2 {
-    font-size: 27px;
   }
   .agent-status b {
     font-size: 13px;
@@ -4742,12 +4568,6 @@ ul {
   }
   .integration-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .integration-card > b {
-    font-size: 15px;
-  }
-  .integration-card > small {
-    font-size: 13px;
   }
   .workflow-part > div {
     gap: 6px;
@@ -4821,9 +4641,6 @@ ul {
     flex-direction: column;
     gap: 8px;
   }
-  .dashboard-heading h3 {
-    font-size: 12px;
-  }
   .dashboard-heading p {
     font-size: 14px;
   }
@@ -4894,9 +4711,6 @@ ul {
   .profile-status {
     padding: 10px;
   }
-  .transparency-copy h2 {
-    font-size: 27px;
-  }
   .transparency-points .tick {
     font-size: 13px;
   }
@@ -4904,7 +4718,6 @@ ul {
     padding: 18px;
   }
   .disclosure-fields label {
-    font-size: 15px;
     gap: 8px;
   }
   .disclosure-fields legend {
@@ -4913,20 +4726,10 @@ ul {
   .disclosure-fields legend > span {
     font-size: 14px;
   }
-  .disclosure-fields > small {
-    font-size: 13px;
-  }
-  .field-state {
-    font-size: 13px;
-  }
   .address-card {
     padding: 26px 22px;
   }
-  .address-card h2 {
-    font-size: 28px;
-  }
   .address-actions .button {
-    font-size: 14px;
     min-width: 100px;
     padding-inline: 7px;
     gap: 6px;
@@ -4943,16 +4746,10 @@ ul {
   .final-cta {
     padding: 30px 24px;
   }
-  .final-cta h2 {
-    font-size: 27px;
-  }
   .final-cta .hero-buttons > .button {
-    font-size: 13px;
+    font-size: var(--type-control);
     gap: 6px;
     padding-inline: 10px;
-  }
-  .final-cta p {
-    font-size: 15px;
   }
   .final-preview {
     width: 260px;
@@ -4971,11 +4768,8 @@ ul {
   .modal-content {
     padding: 30px 20px;
   }
-  .modal-content h2 {
-    font-size: 22px;
-  }
   .modal-content .eyebrow {
-    font-size: 8px;
+    font-size: var(--type-caption);
   }
   .modal-content .pharmacy-banner h3 {
     font-size: 16px;
