@@ -4,17 +4,13 @@ import {
   ArrowUpRight,
   Bell,
   Check,
-  CheckCheck,
-  ChevronRight,
   CircleCheck,
   Cloud,
   Cross,
   Database,
-  FileCheck2,
   FileSpreadsheet,
   Globe,
   LayoutDashboard,
-  Link2,
   Monitor,
   Package,
   Pill,
@@ -24,7 +20,6 @@ import {
   Upload,
   Users,
   Wifi,
-  X,
 } from "lucide-react";
 import {
   DemoButton,
@@ -40,7 +35,6 @@ import {
   Brand,
   BrowserBar,
   Eyebrow,
-  MedicineRows,
   PharmacyPreview,
   PhonePreview,
   QR,
@@ -48,311 +42,145 @@ import {
   StartLink,
   Tick,
 } from "./ui";
-import { GlassCapsule } from "./glass-capsule";
+import Image from "next/image";
 
 export function Hero() {
   return (
-    <>
-      <section className="hero container hero--reference" id="home" data-enter>
+    <section className="shop-hero" id="home">
+      <div className="container shop-spread">
         <HeroCopy />
-        <GlassCapsule />
-        <span className="hero-wordmark" aria-hidden="true">
-          kemisto.
-        </span>
-      </section>
-      <div className="capability-strip">
-        <div className="container">
-          <p>
-            A digital front door.
-            <br />
-            <strong>For every kind of pharmacy.</strong>
-          </p>
-          <span>
-            <Cross size={22} />
-            Independent pharmacies
-          </span>
-          <span>
-            <Package size={22} />
-            Retail medical stores
-          </span>
-          <span>
-            <ShieldCheck size={22} />
-            Hospital pharmacies
-          </span>
-          <span>
-            <Users size={22} />
-            Growing pharmacy chains
-          </span>
-        </div>
+        <figure className="store-plate">
+          <Image
+            src="/pharmacy-front.svg"
+            alt="Illustration of LifeCare Medicals, a neighbourhood chemist with a striped awning and stocked shelves"
+            width={620}
+            height={456}
+            priority
+          />
+          <figcaption>
+            <span>LifeCare Medicals</span>Illustrative pharmacy
+          </figcaption>
+        </figure>
       </div>
-    </>
+    </section>
   );
 }
 
 export function ProblemSolution() {
   return (
-    <section className="section container problem-section">
-      <SectionTitle
-        moment="word-highlight"
-        label="01 / A LITTLE LESS TO MANAGE"
-        title="Running a Pharmacy Is Enough Work. Managing a Website Shouldn’t Be."
-        description="You take care of your community. We’ll help you take care of your online presence."
-      />
-      <div className="comparison">
-        <div className="before-panel">
-          <span className="panel-label">Managing things separately</span>
-          <h3>Website work adds up.</h3>
-          {[
-            "A website that needs constant attention",
-            "Medicine stock updated by hand",
-            "Licence details in scattered files",
-            "The same stock enquiries, every day",
-            "Online information that falls behind",
-          ].map((t) => (
-            <div className="comparison-row" key={t}>
-              <X size={15} />
-              {t}
-            </div>
-          ))}
-          <div className="scattered-tags">
-            <span>
-              <FileSpreadsheet size={14} />
-              stock_final_v3.xlsx
-            </span>
-            <span>
-              <Bell size={14} />
-              “Is it available?”
-            </span>
-            <span>
-              <FileCheck2 size={14} />
-              licence.pdf
-            </span>
-          </div>
-        </div>
-        <div className="comparison-connector">
-          <ArrowRight size={20} />
-        </div>
-        <div className="after-panel">
-          <span className="panel-label">With Kemisto</span>
-          <h3>One place for your pharmacy.</h3>
-          <div className="connected-hub">
-            <span className="hub-node n1">
-              <Globe />
-              Your website
-            </span>
-            <span className="hub-node n2">
-              <Package />
-              Your inventory
-            </span>
-            <span className="hub-brand">
-              <Cross size={25} />
-            </span>
-            <span className="hub-node n3">
-              <ShieldCheck />
-              Your disclosures
-            </span>
-            <span className="hub-node n4">
-              <Users />
-              Your customers
-            </span>
-          </div>
+    <section className="counter-section">
+      <div className="container counter-layout">
+        <div className="counter-copy">
+          <p className="print-label">Stock enquiries</p>
+          <h2 data-moment="word-highlight">“Do you have this medicine?”</h2>
           <p>
-            <CircleCheck size={17} />
-            One simple platform. A more connected pharmacy.
+            Give customers a place to check before they call. Your website puts
+            pack sizes, availability and the last stock update beside your store
+            details.
           </p>
+          <a className="counter-link" href="#dashboard">
+            See how you manage stock <ArrowRight size={16} />
+          </a>
+        </div>
+        <div className="stock-slip">
+          <div className="slip-head">
+            <span>
+              <Cross size={17} /> LifeCare Medicals
+            </span>
+            <small>Sample inventory</small>
+          </div>
+          <table>
+            <caption>Example public stock listing</caption>
+            <thead>
+              <tr>
+                <th>Medicine</th>
+                <th>Pack</th>
+                <th>Availability</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ["Paracetamol 500 mg", "10 tablets", "In stock"],
+                ["ORS sachet", "1 sachet", "In stock"],
+                ["Saline nasal drops", "10 ml", "Out of stock"],
+              ].map(([name, pack, status]) => (
+                <tr key={name}>
+                  <th>{name}</th>
+                  <td>{pack}</td>
+                  <td>{status}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p>Last stock update · 10:42 am</p>
         </div>
       </div>
     </section>
   );
 }
 
+const productChapters = [
+  {
+    icon: Globe,
+    title: "Your pharmacy website",
+    description:
+      "Give customers your opening hours, directions and contact details in one place.",
+    details: [
+      "Mobile-friendly website",
+      "Custom domain or Kemisto address",
+      "Printable counter QR code",
+    ],
+    href: "#templates",
+    link: "Explore the templates",
+  },
+  {
+    icon: Package,
+    title: "Your medicine stock",
+    description:
+      "Publish a searchable stock list from the reports you already have at the counter.",
+    details: [
+      "Search by medicine name",
+      "Excel and CSV imports",
+      "Billing software sync roadmap",
+    ],
+    href: "#integrations",
+    link: "See inventory connections",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Your public profile",
+    description:
+      "Choose which pharmacy and pharmacist details your customers can see.",
+    details: [
+      "Drug licence and premises details",
+      "Registered pharmacist profiles",
+      "Information update reminders",
+    ],
+    href: "#transparency",
+    link: "View disclosure fields",
+  },
+];
 export function Features() {
   return (
-    <section className="section features-section" id="features">
-      <div className="container">
-        <SectionTitle
-          label="02 / MADE FOR THE EVERYDAY"
-          title="Everything Your Pharmacy Needs to Go Digital"
-          description="A pharmacy website, searchable stock and store information, managed together."
-        />
-        <div className="bento-grid">
-          <article className="feature-card website-feature">
-            <div className="feature-copy">
-              <span className="feature-icon">
-                <Globe />
-              </span>
-              <h3>Instant Pharmacy Website</h3>
-              <p>
-                Your own professional, mobile-friendly website. No code, no
-                complexity. Just your pharmacy, beautifully online.
-              </p>
-              <a href="#templates" className="text-button">
-                Find your look
-                <ArrowUpRight size={15} />
-              </a>
-            </div>
-            <div className="feature-browser">
-              <PharmacyPreview mini />
-            </div>
+    <section className="section container product-chapters" id="features">
+      <p className="print-label">Inside Kemisto</p>
+      <h2>From the counter to the web.</h2>
+      <div className="chapter-columns">
+        {productChapters.map(({ icon: Icon, ...item }) => (
+          <article key={item.title}>
+            <Icon size={30} strokeWidth={1.4} />
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+            <ul>
+              {item.details.map((detail) => (
+                <li key={detail}>{detail}</li>
+              ))}
+            </ul>
+            <a href={item.href}>
+              {item.link} <ArrowRight size={14} />
+            </a>
           </article>
-          <article className="feature-card inventory-feature">
-            <span className="feature-icon">
-              <Pill />
-            </span>
-            <h3>Medicine Stock Management</h3>
-            <p>
-              Help customers find medicines, pack sizes and availability before
-              they visit.
-            </p>
-            <div className="mini-inventory">
-              <div>
-                <b>Medicine inventory</b>
-                <span>Sample data</span>
-              </div>
-              <MedicineRows />
-            </div>
-          </article>
-          <article className="feature-card sync-feature">
-            <span className="feature-icon">
-              <RefreshCw />
-            </span>
-            <h3>Automatic Stock Synchronisation</h3>
-            <p>
-              Keep your website connected to supported billing software. Less
-              manual work, fresher information.
-            </p>
-            <div className="sync-mini-flow">
-              <span>
-                <Database />
-              </span>
-              <i />
-              <span className="green">
-                <Cross />
-              </span>
-              <i />
-              <span>
-                <Globe />
-              </span>
-            </div>
-            <div className="mini-status">
-              <span className="status-dot" />
-              Automatic sync · Planned capability
-              <CheckCheck size={15} />
-            </div>
-          </article>
-          <article className="feature-card licence-feature">
-            <span className="feature-icon">
-              <ShieldCheck />
-            </span>
-            <h3>Drug Licence Management</h3>
-            <p>
-              Give your licence details, holder information and registered
-              premises a clear home.
-            </p>
-            <div className="mini-document">
-              <div>
-                <ShieldCheck size={20} />
-                <b>Drug licence information</b>
-              </div>
-              <span>LICENCE HOLDER</span>
-              <strong>LifeCare Pharmacy · Sample</strong>
-              <div className="document-line" />
-              <div className="document-line short" />
-              <span className="document-label">
-                <Check size={12} />
-                Information published
-              </span>
-            </div>
-          </article>
-          <article className="feature-card pharmacist-feature">
-            <span className="feature-icon">
-              <Users />
-            </span>
-            <h3>Pharmacist Profiles</h3>
-            <p>Introduce the registered professionals behind your counter.</p>
-            <div className="profile-mini">
-              <div className="avatar">AP</div>
-              <div>
-                <b>
-                  A. Patil <span>Sample profile</span>
-                </b>
-                <small>B.Pharm · Registered pharmacist</small>
-                <span className="profile-tag">
-                  <FileCheck2 size={12} />
-                  Registration details
-                </span>
-              </div>
-            </div>
-          </article>
-          <article className="feature-card qr-feature">
-            <span className="feature-icon">
-              <Link2 />
-            </span>
-            <h3>Smart QR Code</h3>
-            <p>From your counter to your website. One simple scan.</p>
-            <div className="qr-feature-art">
-              <QR />
-              <div>
-                <span>
-                  YOUR PHARMACY.
-                  <br />
-                  ONE SCAN AWAY.
-                </span>
-                <ArrowUpRight size={25} />
-                <small>Illustrative QR</small>
-              </div>
-            </div>
-          </article>
-          <article className="feature-card slim-feature">
-            <span className="feature-icon">
-              <Bell />
-            </span>
-            <h3>Compliance Assistance</h3>
-            <p>
-              Helpful reminders for stock updates and incomplete pharmacy
-              information.
-            </p>
-            <div className="reminder-mini">
-              <span className="amber-dot" />
-              Add pharmacist registration details
-              <ChevronRight size={14} />
-            </div>
-          </article>
-          <article className="feature-card slim-feature">
-            <span className="feature-icon">
-              <Globe />
-            </span>
-            <h3>Custom Domain</h3>
-            <p>
-              Your name, front and centre. Use a Kemisto address or connect your
-              own domain.
-            </p>
-            <div className="domain-mini">
-              <Globe size={14} />
-              <b>yourpharmacy</b>.com
-              <Check size={14} />
-            </div>
-          </article>
-          <article className="feature-card slim-feature">
-            <span className="feature-icon">
-              <FileSpreadsheet />
-            </span>
-            <h3>Excel & CSV Import</h3>
-            <p>
-              Bring thousands of medicine records over from your existing stock
-              reports.
-            </p>
-            <div className="upload-mini">
-              <Upload size={16} />
-              <span>stock-report.xlsx</span>
-              <span className="file-tag">XLSX / CSV</span>
-            </div>
-          </article>
-        </div>
-        <p className="section-footnote">
-          Product interfaces show demonstration data. Publishing, imports and
-          automatic synchronisation require the live platform.
-        </p>
+        ))}
       </div>
     </section>
   );
@@ -614,9 +442,9 @@ export function Templates() {
         <div>
           <span className="studio-kicker">Website templates</span>
           <h2 id="templates-heading">
-            Beautiful websites.
+            A website to suit
             <br />
-            Made for your pharmacy.
+            your medical store.
           </h2>
         </div>
         <p>
@@ -868,7 +696,7 @@ export function PricingSection() {
       <div className="container">
         <SectionTitle
           label="08 / SMALL PLANS. ROOM TO GROW."
-          title="Simple Pricing. No Complicated Setup."
+          title="Choose a plan for your pharmacy."
           description="Choose the right start for your pharmacy. Grow at your own pace."
         />
         <Pricing />
@@ -886,41 +714,11 @@ export function AddressSection() {
 export function Testimonials() {
   return (
     <section className="section container testimonial-section" id="stories">
-      <div className="testimonial-heading">
-        <h2>A place for your pharmacy's story.</h2>
-        <p>
-          Real experiences belong here.
-          <br />
-          <span className="demo-outline">
-            TESTIMONIAL LAYOUT PREVIEW / NO CUSTOMER ENDORSEMENTS
-          </span>
-        </p>
-      </div>
-      <div className="testimonial-grid">
-        {[
-          ["Independent pharmacy", "A website that feels like your store."],
-          ["Retail medical store", "Medicine availability, easier to find."],
-          ["Pharmacy chain", "A connected presence for every branch."],
-        ].map(([category, title]) => (
-          <article key={category}>
-            <span className="story-category">{category}</span>
-            <h3 className="story-title">{title}</h3>
-            <div className="testimonial-author">
-              <div className="avatar">
-                <Users size={21} aria-hidden="true" />
-              </div>
-              <div>
-                <b>Pharmacy owner photograph</b>
-                <small>Medical store name / City</small>
-              </div>
-            </div>
-            <p className="story-label">
-              Customer feedback placeholder. Published with permission when
-              genuine stories are available.
-            </p>
-          </article>
-        ))}
-      </div>
+      <h2>From pharmacy owners</h2>
+      <p>
+        Customer stories will appear here once participating owners have shared
+        their experience.
+      </p>
     </section>
   );
 }

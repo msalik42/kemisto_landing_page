@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
-import "./reference.css";
+
 import "./templates.css";
+import "./dispensary.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://kemisto.com"),
   title: "Kemisto — Your Medical Store. Now Online.",
@@ -63,7 +64,7 @@ export default function RootLayout({
         />
         <link rel="modulepreload" href="/taste/moments/iris-opens/moment.js" />
       </head>
-      <body>
+      <body suppressHydrationWarning>
         {children}
         <Script
           id="kemisto-entrance"

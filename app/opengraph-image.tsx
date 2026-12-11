@@ -11,11 +11,11 @@ export default function Image() {
         display: "flex",
         flexDirection: "column",
         padding: 80,
-        background: "#edf7fc",
-        color: "#0b3679",
+        background: "#faf7ee",
+        color: "#183e32",
       }}
     >
-      <div style={{ fontSize: 32, color: "#125ca8", display: "flex" }}>
+      <div style={{ fontSize: 32, color: "#386649", display: "flex" }}>
         kemisto.com
       </div>
       <div
@@ -33,7 +33,7 @@ export default function Image() {
           fontSize: 70,
           fontWeight: 700,
           display: "flex",
-          color: "#125ca8",
+          color: "#386649",
         }}
       >
         Now Online.

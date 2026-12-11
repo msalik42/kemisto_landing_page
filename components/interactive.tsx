@@ -23,7 +23,7 @@ import {
   type FormEvent,
   type ReactNode,
 } from "react";
-import { Brand, PharmacyPreview, PhonePreview, StartLink, Tick } from "./ui";
+import { Brand, PharmacyPreview, PhonePreview, StartLink } from "./ui";
 type ModalState = {
   kind: "demo" | "signup" | "info" | "template";
   title: string;
@@ -316,77 +316,29 @@ export function Header() {
 export function HeroCopy() {
   const { hindi } = useContext(LanguageContext);
   return (
-    <div className="hero-copy" lang={hindi ? "hi" : "en"}>
-      <div className="hero-left">
-        <div className="hero-label">
-          <span className="india-mark">
-            <i />
-            <i />
-            <i />
-          </span>
-          {hindi
-            ? "भारतीय मेडिकल स्टोर के लिए बनाया गया"
-            : "Built for Indian medical stores"}
-        </div>
-        <h1>
-          {hindi ? (
-            <>
-              आपका मेडिकल स्टोर।
-              <br />
-              <span>अब ऑनलाइन।</span>
-            </>
-          ) : (
-            <>
-              <span className="hero-heading-first">
-                Your Medical
-                <br />
-                Store.
-              </span>
-              <br />
-              <span className="hero-mobile-ending">Now Online.</span>
-            </>
-          )}
-        </h1>
-        <p>
-          {hindi
-            ? "अपनी फार्मेसी की पेशेवर वेबसाइट बनाएँ, दवाओं की उपलब्धता और लाइसेंस की जानकारी दिखाएँ और अपना बिलिंग सॉफ्टवेयर जोड़ें — एक सरल प्लेटफॉर्म से।"
-            : "Launch your professional pharmacy website, publish medicine availability, display licence information and connect your existing billing software — all from one simple platform."}
-        </p>
-      </div>
-      <div className="hero-right">
-        <p className="hero-promise" aria-hidden="true">
-          {hindi ? (
-            "अब ऑनलाइन।"
-          ) : (
-            <>
-              Now
-              <br />
-              Online.
-            </>
-          )}
-        </p>
-        <div className="hero-buttons">
-          <StartLink>
-            {hindi
-              ? "अपनी फार्मेसी वेबसाइट बनाएँ"
-              : "Create Your Pharmacy Website"}
-          </StartLink>
-          <DemoButton>{hindi ? "डेमो देखें" : "View Live Demo"}</DemoButton>
-        </div>
-      </div>
-      <div className="hero-trust">
-        <Tick>{hindi ? "कोडिंग की ज़रूरत नहीं" : "No coding required"}</Tick>
-        <Tick>
-          {hindi ? "मोबाइल फ्रेंडली वेबसाइट" : "Mobile-friendly website"}
-        </Tick>
-        <Tick>
-          {hindi
-            ? "कनेक्ट होने पर स्वतः स्टॉक अपडेट"
-            : "Automatic stock updates when connected"}
-        </Tick>
-        <Tick>
-          {hindi ? "भारतीय फार्मेसियों के लिए" : "Built for Indian pharmacies"}
-        </Tick>
+    <div className="shop-intro" lang={hindi ? "hi" : "en"}>
+      <p className="print-label">
+        <span className="shop-cross" aria-hidden="true">
+          ✚
+        </span>
+        {hindi
+          ? "भारतीय मेडिकल स्टोर के लिए"
+          : "Built for Indian medical stores"}
+      </p>
+      <h1>
+        {hindi ? "आपका मेडिकल स्टोर।" : "Your medical store."}
+        <em>{hindi ? "अब ऑनलाइन।" : "Now online."}</em>
+      </h1>
+      <p className="shop-description">
+        {hindi
+          ? "अपनी वेबसाइट पर दवाओं की उपलब्धता, फार्मासिस्ट की जानकारी और दुकान का पता साझा करें।"
+          : "Show customers what’s on your shelves, who’s behind the counter and where to find you. All on your pharmacy’s own website."}
+      </p>
+      <div className="shop-actions">
+        <StartLink>
+          {hindi ? "अपनी वेबसाइट बनाएँ" : "Create your pharmacy website"}
+        </StartLink>
+        <DemoButton>{hindi ? "डेमो देखें" : "View live demo"}</DemoButton>
       </div>
       {hindi && (
         <small className="language-note">

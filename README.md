@@ -11,15 +11,9 @@ Production: `npm run build`, then `npm start`. Open http://localhost:3000.
 
 ## Design
 
-UI/UX Pro Max generated `design-system/kemisto/MASTER.md` using the brief's exact search intent and `--persist`. Detailed colour, typography, landing pattern, accessibility and Next.js searches informed the implementation. Brand-specific decisions are recorded in `design-system/kemisto/pages/landing.md`.
+The current page uses an original chemist storefront illustration, a sample public stock listing and three product chapters. The active styles are in `app/globals.css`, `app/templates.css` and `app/dispensary.css`. Headlines use Georgia and the interface uses the locally bundled Plus Jakarta Sans. The storefront is a static vector with a reduced-motion-aware entrance.
 
-The subsequent redesign uses the installed `design-taste-frontend` skill. Its actual layout dealer selected `collage`; its typography dealer selected Instrument Sans with DM Mono. Its brand command generated the warm neutral and emerald tokens in `design-system/kemisto/taste-brand.html`. The generated token block is used by `app/editorial.css`. Google Fonts loads these faces with swap; a local font supplies an offline fallback.
-
-The design uses large, left-aligned type, a typography-led hero, open comparison rows, a varied bento, a dark connection section, six distinct template previews, a legible dashboard and an open testimonial layout. The skill's original motion assets provide a hero entrance and two dealt moments, with reduced-motion and no-script fallbacks. No kit source was modified.
-
-`app/hero-motion.css` defines the responsive, centred text-only hero, with a controlled two-line headline, a narrower description, paired CTAs and a separate trust row. The right-hand product composition and its sync loop were removed at the user's request. The existing motion layer retains the headline, description and CTA entrance, with reduced-motion support.
-
-The brief takes precedence over skill defaults: its supplied headings, demo labels, FAQ accordion, modals, nine features and six named template styles are preserved. Page sections grow with their content instead of clipping the requested content into fixed-height screens.
+UI/UX Pro Max generated the master design system with the project search intent and the supported persist option. The pharmacy-specific decisions are in `design-system/kemisto/pages/dispensary.md`.
 
 ## Components and configuration
 
@@ -55,12 +49,3 @@ Authentication, account creation, lead delivery, subscription payments, medicine
 Integration cards show roadmap status, not active partnerships. Medicine rows, licence/profile details, timestamps, visits and stories are labelled demonstration data. Legal dialogs are demonstration notices; final policies must be supplied before a commercial launch.
 
 Research references: [Healthcare UX playbook](https://services.google.com/fh/files/events/pdf_auto_healthcare_playbook.pdf), [product-led SaaS layouts](https://design.dev/templates/landing-pages/saas-landing-page/), [Next.js App Router](https://nextjs.org/docs/app/getting-started/installation), [Taste Skill](https://github.com/Leonxlnx/taste-skill).
-
-
-## Video reference redesign
-
-Current styles live in `app/reference.css`, replacing the previous editorial/hero-motion imports. The supplied Celestia video informed the navy/white split hero, central glass capsule, blue product chapters, pill CTAs and large footer wordmark. `components/glass-capsule.jsx` dynamically loads Three.js with an SVG fallback, capped pixel ratio, pause control, reduced-motion/mobile still state and offscreen/background suspension. No external models or textures are requested.
-
-The final override is documented in `design-system/kemisto/pages/landing.md`; the UI/UX Pro Max design-system script was rerun with `--persist`. Desktop hero visually reviewed in native Chrome; the automated 1440/1920/768/375/390 and axe suite remains blocked by managed Windows `spawn EPERM`. No automated accessibility or viewport pass is claimed.
-
-Backend dependencies remain: authentication, pharmacy publishing, imports, sync connectors/agent, QR generation, domain availability, analytics and billing. Forms remain honest demonstrations. Original logo asset is still needed to replace the temporary wordmark.
