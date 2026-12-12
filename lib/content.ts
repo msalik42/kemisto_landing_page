@@ -1,3 +1,6 @@
+﻿// Reviewed against the current business admin and its visible navigation.
+export const adminUrl =
+  process.env.NEXT_PUBLIC_ADMIN_URL || "http://localhost:3001";
 export const navigation = [
   ["Home", "home"],
   ["Features", "features"],
@@ -11,139 +14,203 @@ export const plans = [
   {
     name: "Starter",
     year: 999,
-    month: 99,
-    description: "A professional home for your pharmacy.",
+    description: "Your website, pharmacy profile and stock list.",
     features: [
-      "Professional pharmacy website",
-      "Kemisto subdomain",
-      "Drug licence information",
-      "Pharmacist profiles",
-      "Excel / CSV inventory upload",
-      "Printable QR code",
-      "Mobile-friendly design",
+      "Pharmacy website and Kemisto subdomain",
+      "Public pharmacy and pharmacist details",
+      "Add, edit and delete medicines",
+      "Validated CSV stock imports",
+      "Branded QR downloads and printing",
     ],
   },
   {
     name: "Professional",
     year: 1999,
-    month: 199,
-    description: "Your pharmacy, always up to date.",
+    description: "The plan reference for a growing pharmacy.",
     features: [
       "Everything in Starter",
-      "Stock sync with supported software¹",
-      "Premium website templates",
-      "Custom branding",
-      "Inventory update reminders",
-      "Website analytics",
-      "Priority support",
+      "12 light and dark website designs",
+      "Store photograph and custom branding",
+      "Saved opening hours and location pin",
+      "Stock sync agent API · connectors planned",
     ],
   },
   {
     name: "Business",
     year: 3999,
-    month: 399,
-    description: "More control. More room to grow.",
+    description: "The plan reference for teams and branches.",
     features: [
       "Everything in Professional",
-      "Custom domain connection",
-      "Advanced reporting",
       "Multiple staff accounts",
-      "Extended customisation",
-      "Priority onboarding",
+      "Owner, Manager and Viewer access",
+      "Pharmacy branch management",
+      "Custom domain connection · coming soon",
     ],
   },
 ];
 export const templates = [
   {
     name: "Emerald Healthcare",
-    tone: "#047857",
+    tone: "#277852",
+    background: "#ffffff",
+    mode: "light",
     style: "emerald",
-    description:
-      "A green masthead opens onto a pale storefront panel. The medicine search sits just below the introduction.",
+    description: "A green header with clear stock listings.",
   },
   {
     name: "Clinical Blue",
-    tone: "#245ea2",
+    tone: "#28649a",
+    background: "#ffffff",
+    mode: "light",
     style: "clinical",
-    description:
-      "A slim blue rule marks the top of the page. An illustrated panel leads into your medicine list.",
+    description: "Blue accents and a structured pharmacy profile.",
   },
   {
     name: "Premium Teal",
-    tone: "#0f686d",
+    tone: "#17666a",
+    background: "#ffffff",
+    mode: "light",
     style: "teal",
-    description:
-      "A deep teal welcome panel frames a high-contrast medicine search button.",
+    description: "A deep teal introduction with generous spacing.",
   },
   {
     name: "Modern Purple",
-    tone: "#7553a0",
+    tone: "#75548f",
+    background: "#ffffff",
+    mode: "light",
     style: "purple",
-    description:
-      "An inset lavender panel gives the welcome message its own space above the stock list.",
+    description: "A lavender welcome panel and compact catalogue.",
   },
   {
     name: "Minimal Navy",
-    tone: "#20354f",
+    tone: "#273f59",
+    background: "#ffffff",
+    mode: "light",
     style: "navy",
-    description:
-      "A centred headline and open white space lead straight to medicine availability.",
+    description: "A simple centred introduction and white catalogue.",
   },
   {
     name: "Natural Olive",
-    tone: "#626c39",
+    tone: "#626b39",
+    background: "#ffffff",
+    mode: "light",
     style: "olive",
+    description: "Warm cream panels and olive typography.",
+  },
+  {
+    name: "Midnight Blue",
+    tone: "#9cc8ff",
+    background: "#101b2b",
+    mode: "dark",
+    style: "midnight",
     description:
-      "Soft olive shelves and a warm, cream header give your neighbourhood pharmacy a familiar feel.",
+      "A midnight canvas, pale blue accents and a photo-first introduction.",
+  },
+  {
+    name: "Forest After Dark",
+    tone: "#a8d5b0",
+    background: "#14201b",
+    mode: "dark",
+    style: "forest-night",
+    description:
+      "Deep forest surfaces with soft sage details and a framed store photo.",
+  },
+  {
+    name: "Plum Night",
+    tone: "#dab2ec",
+    background: "#241b2c",
+    mode: "dark",
+    style: "plum-night",
+    description: "Rich plum, lilac accents and an editorial introduction.",
+  },
+  {
+    name: "Warm Sand",
+    tone: "#84532f",
+    background: "#fcf8f1",
+    mode: "light",
+    style: "sand",
+    description: "Warm paper tones, generous spacing and a centred welcome.",
+  },
+  {
+    name: "Coastal Sky",
+    tone: "#17627e",
+    background: "#f7fbfd",
+    mode: "light",
+    style: "coastal",
+    description: "Airy blue surfaces with a structured, photo-led layout.",
+  },
+  {
+    name: "Slate Studio",
+    tone: "#465563",
+    background: "#f8fafc",
+    mode: "light",
+    style: "slate",
+    description: "Neutral slate, crisp typography and a compact introduction.",
   },
 ];
 export const faqs = [
   [
     "What is Kemisto?",
-    "Kemisto is a pharmacy website and inventory synchronisation platform designed for Indian medical stores. It brings your store profile, medicine availability and pharmacy disclosures together on one website.",
+    "Kemisto gives your pharmacy a public website and a business workspace for medicine stock, store information, licence details, pharmacist profiles, staff and branches. Customers can check availability and contact your store.",
   ],
   [
     "Do I need technical knowledge to create a website?",
-    "No coding is required. Choose a template, complete your pharmacy profile and preview your website before publishing.",
+    "No coding is needed. Create a business account, complete your store profile, choose one of 12 templates, add stock and publish. Preview your website before publishing.",
+  ],
+  [
+    "Can I add and edit medicines myself?",
+    "Yes. Owners and Managers can add, edit and delete medicines, including the stock code, pack size, quantity and price. Search and availability filters help you find records. You can also export stock as CSV.",
   ],
   [
     "Can I connect my existing billing software?",
-    "The planned Windows Sync Agent will support selected billing applications. All integrations on this demonstration are marked with their current status; none is presented as a live connection.",
+    "Billing-software connectors and the Windows Sync Agent remain planned. The inventory connection menu is currently hidden. For now, add medicines manually or import a CSV stock report; automatic billing-software updates are not available.",
   ],
   [
     "Can I upload medicine stock using Excel?",
-    "Excel and CSV import are planned product capabilities. This landing page demonstrates the import experience; production parsing, validation and storage require backend implementation.",
+    "Save your Excel stock report as CSV UTF-8 first. Direct .xlsx uploads are not supported. The admin accepts CSV files up to 1 MB and 10,000 rows, validates them, and shows a preview before import. Matching stock codes are updated and new medicines are added.",
   ],
   [
     "Do I need to change my current billing software?",
-    "No. Kemisto is designed to work alongside your existing billing workflow. Connection availability will depend on your software and version.",
+    "No. Keep using it for billing and export a stock report as CSV UTF-8 for Kemisto. Automatic connections depend on future software-specific implementations.",
   ],
   [
     "Can I use my own domain name?",
-    "Custom domain connection is included in the illustrative Business plan. Production domain verification and DNS provisioning are still required.",
+    "Custom domains are marked Coming soon in Website & profile. Use your Kemisto subdomain for now. Owners can change that address, with automatic availability checks and another check when saving. Reprint your QR materials after an address change.",
   ],
   [
     "Can customers purchase medicines through my website?",
-    "This demonstration is an availability and information website, with no checkout or medicine ordering. Availability is illustrative, not medical advice or a guarantee of supply.",
+    "The current website is for stock enquiries and pharmacy information. It has no medicine checkout, online payment or ordering flow. Customers should contact the pharmacy to confirm availability and supply.",
   ],
   [
     "How frequently is medicine stock updated?",
-    "Uploaded stock reflects your most recent import. Automatic updates will depend on the connected software, agent settings and connection status. A visible timestamp helps customers understand freshness.",
+    "Your website reflects saved medicine changes and completed CSV imports. There is no scheduled billing-software connection in the current workspace. Customers can see the inventory update timestamp.",
+  ],
+  [
+    "How do I download or print my pharmacy QR code?",
+    "Open Website > QR codes for the selected branch. Owners and Managers can save the heading, instructions and phone visibility. Published, unsuspended stores can download PNG or SVG files for the code or counter display, and print A5 or A4. Save a PDF through the browser print dialog. Viewers can export a saved display.",
+  ],
+  [
+    "Can I add a store photo, hours and location?",
+    "Each branch can have a JPG, PNG or WebP photo up to 2 MB. Set weekly hours in IST, including closed days, 24-hour opening, split shifts and overnight hours. Save a location pin using browser permission or manual coordinates; visitors can open the store map link.",
   ],
   [
     "Is my pharmacy’s business data secure?",
-    "Production security requires authenticated access, encrypted transport, access controls, backups and a published privacy policy. This demonstration does not upload or store pharmacy business data.",
+    "The workspace requires a business login. Server-side checks restrict access to the signed-in business and assigned role, and prevent conflicting updates from silently overwriting changes. Password changes revoke other sessions. Use HTTPS in production; protection also depends on deployment and operational setup.",
   ],
   [
     "Can I display multiple drug licences and pharmacists?",
-    "The proposed disclosure model supports configurable repeatable licence and pharmacist fields, so your public profile can reflect your pharmacy category.",
+    "Add multiple licence records and pharmacist profiles, including photographs and registration information. Visibility controls let you choose which records appear on the public website.",
   ],
   [
     "Does Kemisto guarantee regulatory compliance?",
-    "No. Kemisto helps organise and publish pharmacy information. Disclosure requirements may vary by state and pharmacy category; store owners remain responsible for verifying applicable obligations.",
+    "No. Kemisto helps organise and publish pharmacy information. Requirements may vary by state and pharmacy category. Store owners remain responsible for checking the rules that apply to their business.",
   ],
   [
     "Can I manage multiple pharmacy branches?",
-    "Multi-branch workflows can be discussed for pharmacy chains. Branch administration and commercial terms require a separate implementation and agreement.",
+    "Owners can add branches and switch between authorised pharmacies from the top bar. Each branch has its own website address, stock, profile, hours, photo, location and QR display.",
+  ],
+  [
+    "Can my team help manage the store?",
+    "Owners can invite Managers and Viewers. Managers can maintain permitted store information and stock; Viewers have read-only access and can export saved QR materials. Invitation and recovery emails depend on configured email delivery.",
   ],
 ];

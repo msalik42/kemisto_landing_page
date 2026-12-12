@@ -1,6 +1,6 @@
 # Kemisto landing page
 
-Next.js App Router, TypeScript, React and Lucide. The other project folders are untouched.
+Next.js App Router, TypeScript, React and Lucide. Product information is aligned with the business admin. All preview data on this page is illustrative.
 
 ```powershell
 npm ci
@@ -9,23 +9,31 @@ npm run dev
 
 Production: `npm run build`, then `npm start`. Open http://localhost:3000.
 
+Copy `.env.example` to `.env.local` to configure `NEXT_PUBLIC_ADMIN_URL`. It defaults to the existing local workspace at http://localhost:3001; set the deployed HTTPS admin URL before publishing. Login, Get Started and onboarding handoffs use this address. Account creation takes place in the admin, not on the landing page.
+
 ## Design
 
-The current page uses an original chemist storefront illustration, a sample public stock listing and three product chapters. The active styles are in `app/globals.css`, `app/templates.css` and `app/dispensary.css`. Headlines use Georgia and the interface uses the locally bundled Plus Jakarta Sans. The storefront is a static vector with a reduced-motion-aware entrance.
+The page uses the blue Open K identity, a matching chemist illustration, a sample public stock listing and six product chapters. The active styles are in `app/globals.css`, `app/templates.css` and `app/dispensary.css`. Headlines use Georgia and the interface uses the locally bundled Plus Jakarta Sans. Existing layout, spacing and motion are preserved.
 
 UI/UX Pro Max generated the master design system with the project search intent and the supported persist option. The pharmacy-specific decisions are in `design-system/kemisto/pages/dispensary.md`.
 
 ## Components and configuration
 
 - `components/sections.tsx`: all major page sections as reusable server components.
-- `components/interactive.tsx`: navigation, language introduction, pricing, templates, native dialogs, validation, address generation, FAQ, disclosure settings and QR demonstration download.
-- `components/ui.tsx`: shared wordmark fallback, buttons, SVG QR illustration, website/mobile previews and miniature product UI.
-- `lib/content.ts`: configurable annual/monthly demonstration prices, plan features, templates and FAQs.
+- `components/interactive.tsx`: navigation, language introduction, annual plan references, 12 templates, native dialogs, workspace handoffs, address generation, FAQ, disclosure previews and QR export guidance.
+- `components/ui.tsx`: approved logo, buttons, SVG QR illustration, light/dark website previews and miniature product UI.
+- `lib/content.ts`: admin URL, annual reference prices, plan notes, matching template definitions and FAQs.
 - `app/layout.tsx`, metadata image and metadata routes: SEO, Open Graph, canonical, robots and sitemap. Structured data is rendered in the page.
 
-No original Kemisto logo was present in the workspace. The text wordmark is a temporary fallback. Replace it in `Brand` with the original asset, preserving proportions and colours.
+Approved Open K artwork is in `public/branding/`, with matching favicons and social metadata. Source artwork and distribution scripts live in the separate `logo-design` repository.
+
+The dashboard section uses the supplied desktop product image at `public/kemisto-medicine-inventory.webp` (1448 × 1086). Lossless WebP reduces it from 1,593,787 to 925,910 bytes with identical decoded RGBA pixels. It is lazy-loaded, scales to its container and bypasses Next.js image recompression to retain lossless quality.
+
+The QR section follows the dashboard and uses the latest supplied image at `public/kemisto-qr-code-tools.webp` (1448 x 1086), with branch generation, PNG/SVG download and A5/A4 printing information. It is losslessly compressed from 1,629,801 to 904,764 bytes, with identical decoded RGBA pixels. It is responsive, lazy-loaded and served without further recompression.
 
 The Hindi selector translates navigation and the introduction; it clearly states that the detailed page remains in English. Full Hindi content remains to be supplied.
+
+The template section is a static 12+ template showcase with the supplied Emerald Healthcare desktop and mobile images visible together. There are no template-selection, preview or screen-switch buttons in this section. The main product-demo dialog still supports desktop/mobile previews. Files in `public/templates/` use exact lossless WebP (desktop: 913,494 bytes, 43.9% smaller; mobile: 1,147,766 bytes, 40.3% smaller), with original decoded RGBA pixels. Other product content and admin template selection are unchanged.
 
 ## Validation
 
@@ -40,11 +48,17 @@ npm run test:ui
 npm run audit:design
 ```
 
-The Playwright suite covers 1440, 1920, 768, 375 and 390px, axe accessibility, overflow, prices, filters, native dialog keyboard focus, FAQ, address generation, validation, disclosure configuration, mobile navigation, landscape, reduced motion, QR demonstration download, assets, anchors and metadata. It saves screenshots and an audit JSON under `test-results`.
+The Playwright suite covers 1440, 1920, 768, 375 and 390px, axe accessibility, overflow, annual plan references, all 12 templates, a dark preview, dialog keyboard focus, FAQ, address generation, workspace handoffs, disclosure previews, mobile navigation, landscape, reduced motion, QR guidance, assets, anchors and metadata. It saves screenshots and an audit JSON under `test-results`. The updated browser suite has not been run in this environment.
 
 ## Backend dependencies
 
-Authentication, account creation, lead delivery, subscription payments, medicine imports, storage, sync agents/connectors, publishing, analytics, domain provisioning, real address availability and scannable QR generation need production services. All currently unavailable actions explain their demonstration state. No account, payment, lead or business information is submitted.
+The existing admin/API implement business sign-in, medicine CRUD, CSV import/export, profile and photo editing, weekly IST schedules, location pins, publishing, editable subdomains with availability checks, 12 templates (nine light/three dark), branch and staff management, and branded QR export/printing. These are described as available workspace features, not fake landing-page submissions.
+
+The landing address generator remains a local illustration; it does not reserve or check an address. Disclosure toggles and sample QR graphics remain previews. The fake signup form and non-scannable download have been replaced by workspace handoffs and export guidance. Account operations and real QR generation occur in the admin.
+
+CSV requires UTF-8, at most 1 MB and 10,000 rows. Export Excel workbooks to CSV first; direct .xlsx imports are not supported. Billing connectors and the Windows agent are planned. Custom domains are Coming soon. Analytics, inventory connections, Support, Activity and Plan & invoices menu items are hidden in the current admin; recent activity remains on Overview. Email invitations and recovery need configured email delivery.
+
+Annual prices match the admin's configured reference values. Monthly values were removed because no monthly plan is configured there. No checkout is implemented here; the cards are informational and do not imply enforced feature entitlements. Final policies and commercial terms still need publication.
 
 Integration cards show roadmap status, not active partnerships. Medicine rows, licence/profile details, timestamps, visits and stories are labelled demonstration data. Legal dialogs are demonstration notices; final policies must be supplied before a commercial launch.
 

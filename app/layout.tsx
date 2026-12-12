@@ -5,17 +5,21 @@ import "./globals.css";
 import "./templates.css";
 import "./dispensary.css";
 export const metadata: Metadata = {
-  icons: { icon: "/icon.svg", shortcut: "/favicon.ico", apple: "/apple-touch-icon.png" },
+  icons: {
+    icon: "/icon.svg",
+    shortcut: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
+  },
   manifest: "/site.webmanifest",
   metadataBase: new URL("https://kemisto.com"),
   title: "Kemisto — Your Medical Store. Now Online.",
   description:
-    "Create your professional pharmacy website, publish medicine availability and keep your Indian medical store connected with Kemisto.",
+    "Create your pharmacy website with 12 templates. Manage medicines, CSV stock imports, store photos, opening hours, locations, team access, branches and printable QR displays.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "Kemisto — Your Medical Store. Now Online.",
     description:
-      "A professional website. Connected inventory. One simple platform for Indian pharmacies.",
+      "Your pharmacy website, medicine inventory, team and branch QR displays in one business workspace.",
     url: "https://kemisto.com",
     siteName: "Kemisto",
     locale: "en_IN",

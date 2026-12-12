@@ -1,19 +1,17 @@
 "use client";
-import { faqs, navigation, plans, templates } from "@/lib/content";
+import { adminUrl, faqs, navigation, plans, templates } from "@/lib/content";
 import {
   ArrowRight,
   ArrowUpRight,
   Check,
   Cross,
   ChevronDown,
-  Download,
   Globe,
   Menu,
   Monitor,
   Smartphone,
   Play,
-  Search,
-  ShieldCheck,
+  Info,
   X,
 } from "lucide-react";
 import {
@@ -27,6 +25,65 @@ import {
   type ReactNode,
 } from "react";
 import { Brand, PharmacyPreview, StartLink } from "./ui";
+import Image from "next/image";
+
+function TemplateScreen({
+  variant = "emerald",
+  mobile = false,
+}: {
+  variant?: string;
+  mobile?: boolean;
+}) {
+  if (variant !== "emerald") return <PharmacyPreview variant={variant} />;
+  return (
+    <Image
+      className="template-showcase-image"
+      src={
+        mobile
+          ? "/templates/emerald-healthcare-mobile.webp"
+          : "/templates/emerald-healthcare-desktop.webp"
+      }
+      alt={
+        mobile
+          ? "Emerald Healthcare mobile website showing LifeCare Pharmacy, medicine search, contact information, opening hours and directions"
+          : "Emerald Healthcare desktop website showing LifeCare Pharmacy, medicine availability, store information, hours and contact links"
+      }
+      width={mobile ? 852 : 1448}
+      height={mobile ? 1847 : 1086}
+      loading="lazy"
+      decoding="async"
+      unoptimized
+    />
+  );
+}
+
+function FullTemplatePreview({ variant }: { variant?: string }) {
+  const [mobile, setMobile] = useState(false);
+  return (
+    <>
+      <div
+        className="preview-mode"
+        role="group"
+        aria-label="Full preview screen size"
+      >
+        <button aria-pressed={!mobile} onClick={() => setMobile(false)}>
+          <Monitor size={16} />
+          Desktop
+        </button>
+        <button aria-pressed={mobile} onClick={() => setMobile(true)}>
+          <Smartphone size={16} />
+          Mobile
+        </button>
+      </div>
+      <div
+        className="studio-browser"
+        data-device={mobile ? "mobile" : "desktop"}
+      >
+        <TemplateScreen variant={variant} mobile={mobile} />
+      </div>
+    </>
+  );
+}
 type ModalState = {
   kind: "demo" | "signup" | "info" | "template";
   title: string;
@@ -41,11 +98,9 @@ export const LanguageContext = createContext({
 export function Experience({ children }: { children: ReactNode }) {
   const [modal, setModal] = useState<ModalState | null>(null);
   const [hindi, setHindi] = useState(false);
-  const [sent, setSent] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     if (modal) {
-      setSent(false);
       dialog.current?.showModal();
       const previous = document.body.style.overflow;
       document.body.style.overflow = "hidden";
@@ -96,7 +151,10 @@ export function Experience({ children }: { children: ReactNode }) {
                       } as CSSProperties
                     }
                   >
-                    <PharmacyPreview variant={modal.template} />
+                    <FullTemplatePreview
+                      key={modal.template || "emerald"}
+                      variant={modal.template}
+                    />
                   </div>
                   <p className="modal-note">
                     No medicine orders or payments are accepted in this
@@ -126,68 +184,27 @@ export function Experience({ children }: { children: ReactNode }) {
               ) : (
                 <>
                   <p>
-                    Explore the setup experience. This is a demonstration form;
-                    no account is created and your information is not sent or
-                    saved.
+                    Create your business account in the Kemisto workspace. This
+                    page does not collect account or payment details.
                   </p>
-                  {sent ? (
-                    <div className="form-success" role="status">
-                      <ShieldCheck size={30} />
-                      <h3>Your preview is ready to explore.</h3>
-                      <p>
-                        In the live product, your onboarding would continue
-                        here. No information has been submitted.
-                      </p>
-                      <button
-                        className="button primary"
-                        onClick={() =>
-                          setModal({
-                            kind: "demo",
-                            title: "Meet your pharmacy’s new website.",
-                          })
-                        }
-                      >
-                        Explore the website preview
-                        <ArrowRight size={16} />
-                      </button>
-                    </div>
-                  ) : (
-                    <form
-                      onSubmit={(e) => {
-                        e.preventDefault();
-                        setSent(true);
-                      }}
-                      className="setup-form"
-                    >
-                      <label htmlFor="store-name">Medical store name</label>
-                      <input
-                        id="store-name"
-                        name="store"
-                        required
-                        minLength={2}
-                        maxLength={100}
-                        autoComplete="organization"
-                        placeholder="e.g. LifeCare Pharmacy"
-                      />
-                      <label htmlFor="owner-email">Work email</label>
-                      <input
-                        id="owner-email"
-                        name="email"
-                        type="email"
-                        autoComplete="email"
-                        required
-                        placeholder="you@yourpharmacy.com"
-                      />
-                      <label className="checkbox-label">
-                        <input type="checkbox" required />I understand this is a
-                        demonstration, with no account registration.
-                      </label>
-                      <button className="button primary" type="submit">
-                        Continue to preview
-                        <ArrowRight size={17} />
-                      </button>
-                    </form>
-                  )}
+                  <ol className="onboarding-summary">
+                    <li>Register your pharmacy and complete its profile.</li>
+                    <li>
+                      Choose a website design, then add medicines or import CSV
+                      stock.
+                    </li>
+                    <li>
+                      Publish your website and download your branch QR display.
+                    </li>
+                  </ol>
+                  <p className="modal-note">
+                    Plan prices are a reference. Online checkout is not
+                    available here. Template choices are saved inside the
+                    workspace.
+                  </p>
+                  <a className="button primary" href={adminUrl}>
+                    Open business workspace <ArrowUpRight size={17} />
+                  </a>
                 </>
               )}
             </div>
@@ -269,13 +286,9 @@ export function Header() {
             </a>
           ))}
           <div className="mobile-actions">
-            <DemoButton
-              kind="info"
-              title="Login is coming with the live platform."
-              detail="Authentication is not connected in this design preview. No login credentials are collected."
-            >
+            <a className="login-link" href={adminUrl}>
               Login
-            </DemoButton>
+            </a>
             <StartLink />
           </div>
         </nav>
@@ -292,14 +305,9 @@ export function Header() {
             </select>
             <ChevronDown size={12} />
           </label>
-          <DemoButton
-            className="login-link"
-            kind="info"
-            title="Login is coming with the live platform."
-            detail="Authentication is not connected in this design preview. No login credentials are collected."
-          >
+          <a className="login-link" href={adminUrl}>
             Login
-          </DemoButton>
+          </a>
           <StartLink>{hindi ? "शुरू करें" : "Get Started"}</StartLink>
         </div>
         <button
@@ -352,21 +360,9 @@ export function HeroCopy() {
   );
 }
 export function Pricing() {
-  const [yearly, setYearly] = useState(true);
   return (
     <>
-      <div
-        className="billing-toggle"
-        role="group"
-        aria-label="Billing frequency"
-      >
-        <button aria-pressed={!yearly} onClick={() => setYearly(false)}>
-          Monthly
-        </button>
-        <button aria-pressed={yearly} onClick={() => setYearly(true)}>
-          Yearly <span>Better value</span>
-        </button>
-      </div>
+      <p className="pricing-note">Annual plan reference ? no online checkout</p>
       <div className="pricing-grid">
         {plans.map((plan, i) => (
           <article
@@ -381,11 +377,11 @@ export function Pricing() {
             <h3>{plan.name}</h3>
             <p>{plan.description}</p>
             <div className="price">
-              ₹{(yearly ? plan.year : plan.month).toLocaleString("en-IN")}
-              <span>/{yearly ? "year" : "month"}</span>
+              ₹{plan.year.toLocaleString("en-IN")}
+              <span>/year</span>
             </div>
             <small>
-              {yearly ? "Billed yearly" : "Billed monthly"} · Illustrative price
+              Annual reference price · Confirm terms before subscribing
             </small>
             <DemoButton
               kind="signup"
@@ -407,108 +403,41 @@ export function Pricing() {
         ))}
       </div>
       <p className="pricing-note">
-        Demonstration pricing and features. Final commercial terms may change. ¹
-        Sync depends on an implemented, supported connection.
+        Annual plan values from the admin. Plan and invoice controls are
+        currently hidden; payments are not collected here. Planned and
+        coming-soon features are not live. These cards do not define enforced
+        access limits.
       </p>
       <div className="chain-contact">
         <span>
-          More than one pharmacy? <strong>Let’s grow together.</strong>
+          More than one pharmacy?{" "}
+          <strong>Manage branches from one workspace.</strong>
         </span>
         <DemoButton
           kind="signup"
           title="Explore Kemisto for your pharmacy chain."
           className="text-button"
         >
-          Contact sales <ArrowUpRight size={16} />
+          Explore branch management <ArrowUpRight size={16} />
         </DemoButton>
       </div>
     </>
   );
 }
 export function TemplateGallery() {
-  const [active, setActive] = useState(0);
-  const [mobile, setMobile] = useState(false);
-  const template = templates[active];
   return (
-    <div className="template-gallery">
-      <div
-        className="template-samples"
-        role="group"
-        aria-label="Choose a pharmacy website template"
-      >
-        {templates.map((item, index) => (
-          <button
-            className="template-sample"
-            key={item.style}
-            aria-pressed={active === index}
-            aria-controls="template-showcase"
-            style={{ "--template-color": item.tone } as CSSProperties}
-            onClick={() => setActive(index)}
-          >
-            <span
-              aria-hidden="true"
-              className={`layout-sample sample-${item.style}`}
-            >
-              <i />
-              <b />
-              <i />
-            </span>
-            <span>{item.name}</span>
-          </button>
-        ))}
-      </div>
-      <article
-        className="template-proof"
-        id="template-showcase"
-        aria-labelledby="studio-template-name"
-        style={{ "--template-color": template.tone } as CSSProperties}
-      >
-        <div className="template-details">
-          <h3 id="studio-template-name" aria-live="polite" aria-atomic="true">
-            {template.name}
-          </h3>
-          <p>{template.description}</p>
-          <div className="template-actions">
-            <DemoButton
-              kind="signup"
-              title={`Get started with ${template.name}.`}
-              className="button primary"
-            >
-              Select template <ArrowRight size={16} />
-            </DemoButton>
-            <DemoButton
-              kind="template"
-              title={template.name}
-              template={template.style}
-              className="text-button"
-            >
-              <span className="sr-only">Preview {template.name}</span>
-              <span aria-hidden="true">Open full preview</span>
-              <ArrowUpRight size={16} />
-            </DemoButton>
-          </div>
-        </div>
-        <div className="template-worktop">
-          <div
-            className="preview-mode"
-            role="group"
-            aria-label="Preview screen size"
-          >
-            <button aria-pressed={!mobile} onClick={() => setMobile(false)}>
-              <Monitor size={16} /> Desktop
-            </button>
-            <button aria-pressed={mobile} onClick={() => setMobile(true)}>
-              <Smartphone size={16} /> Mobile
-            </button>
-          </div>
-          <div
-            className="studio-browser"
-            data-device={mobile ? "mobile" : "desktop"}
-          >
-            <PharmacyPreview variant={template.style} />
-          </div>
-        </div>
-      </article>
+    <div
+      className="template-device-showcase"
+      aria-label="Example pharmacy website on desktop and mobile"
+    >
+      <figure className="template-desktop-example">
+        <TemplateScreen variant="emerald" />
+        <figcaption>Your website on desktop</figcaption>
+      </figure>
+      <figure className="template-mobile-example">
+        <TemplateScreen variant="emerald" mobile />
+        <figcaption>The same website on mobile</figcaption>
+      </figure>
     </div>
   );
 }
@@ -527,50 +456,64 @@ export function WebsiteAddress() {
     e.preventDefault();
     setResult(
       slug
-        ? "Preview generated. Availability cannot be verified in this demonstration. No address has been reserved."
+        ? "Your address preview is ready. Availability is checked in the business workspace before you save. No address has been reserved here."
         : "Enter a store name with at least one English letter or number to generate a URL.",
     );
   }
   return (
-    <div className="address-card">
-      <div>
-        <h2>Choose your pharmacy’s website address.</h2>
+    <div className="address-card" aria-labelledby="website-address-heading">
+      <div className="address-intro">
+        <p className="print-label">Your store. Your own address.</p>
+        <h2 id="website-address-heading">
+          Choose your pharmacy’s website address.
+        </h2>
         <p>
-          Give your pharmacy a home your customers can find, remember and share.
+          A simple link to your store, stock and contact details. Easy to share
+          with customers, and ready for your counter’s QR display.
         </p>
+        <ul className="address-benefits">
+          <li>
+            <Check size={17} aria-hidden="true" />A Kemisto subdomain for your
+            pharmacy
+          </li>
+          <li>
+            <Check size={17} aria-hidden="true" />
+            Choose your address in the business workspace
+          </li>
+        </ul>
       </div>
-      <form onSubmit={check}>
+      <form className="address-form" onSubmit={check}>
         <label htmlFor="pharmacy-name">Your medical store name</label>
         <div className="address-input">
+          <Globe size={19} aria-hidden="true" />
           <input
             id="pharmacy-name"
             value={name}
             maxLength={100}
             required
             minLength={2}
+            placeholder="e.g. LifeCare Pharmacy"
+            autoComplete="organization"
+            aria-describedby="pharmacy-name-hint address-status"
             onChange={(e) => {
               setName(e.target.value);
               setResult("");
             }}
           />
-          <button
-            type="submit"
-            className="icon-button"
-            aria-label="Check website address"
-          >
-            <Search size={18} />
-          </button>
         </div>
-        <div className="url-preview">
-          <Globe size={18} />
-          <span>
-            <strong>{slug || "your-pharmacy"}</strong>.kemisto.com
-          </span>
+        <p className="address-field-hint" id="pharmacy-name-hint">
+          Start with your store name. Your suggested address appears below.
+        </p>
+        <div className="address-preview-panel">
+          <span className="address-preview-label">Your website could be</span>
+          <div className="url-preview" aria-live="polite" aria-atomic="true">
+            <Globe size={20} aria-hidden="true" />
+            <span>
+              <strong>{slug || "your-pharmacy"}</strong>.kemisto.com
+            </span>
+          </div>
         </div>
         <div className="address-actions">
-          <button className="button secondary" type="submit">
-            Check availability
-          </button>
           <DemoButton
             kind="signup"
             title={`Create ${slug || "your-pharmacy"}.kemisto.com`}
@@ -578,11 +521,17 @@ export function WebsiteAddress() {
           >
             Create Website
           </DemoButton>
+          <button className="button secondary" type="submit">
+            Preview address <ArrowRight size={16} aria-hidden="true" />
+          </button>
         </div>
-        <p className="address-hint" role="status">
-          {result ||
-            "Demonstration only. Address availability is not connected to a live service."}
-        </p>
+        <div className="address-status-note">
+          <Info size={17} aria-hidden="true" />
+          <p className="address-hint" id="address-status" role="status">
+            {result ||
+              "This is an address preview. The workspace checks availability automatically and again when the Owner saves the profile."}
+          </p>
+        </div>
       </form>
     </div>
   );
@@ -619,21 +568,10 @@ export function FAQ() {
 }
 export function DisclosureFields() {
   const [fields, setFields] = useState([
-    "Medical store information",
     "Drug licence details",
     "Registered pharmacist",
-    "Stock availability & update time",
-    "Contact details",
-    "Website URL & QR code",
   ]);
-  const all = [
-    "Medical store information",
-    "Drug licence details",
-    "Registered pharmacist",
-    "Stock availability & update time",
-    "Contact details",
-    "Website URL & QR code",
-  ];
+  const all = ["Drug licence details", "Registered pharmacist"];
   return (
     <fieldset className="disclosure-fields">
       <legend>
@@ -658,36 +596,11 @@ export function DisclosureFields() {
           </span>
         </label>
       ))}
-      <small>Preview settings only. Changes are not saved.</small>
+      <small>
+        Preview only; changes are not saved here. In the workspace, visibility
+        is set per licence and pharmacist record. Store details, stock,
+        timestamps and contact information form the public website.
+      </small>
     </fieldset>
-  );
-}
-export function DownloadQR() {
-  const open = useContext(DialogContext);
-  return (
-    <button
-      className="button secondary compact"
-      onClick={() => {
-        const svg =
-          '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240"><rect width="400" height="240" fill="#e6f9f2"/><text x="30" y="70" font-family="sans-serif" font-size="24" fill="#047857">Kemisto QR preview</text><text x="30" y="115" font-family="sans-serif" font-size="16">lifecare.kemisto.com</text><text x="30" y="165" font-family="sans-serif" font-size="13">Demonstration only. No live QR generated.</text></svg>';
-        const url = URL.createObjectURL(
-          new Blob([svg], { type: "image/svg+xml" }),
-        );
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "kemisto-qr-demonstration.svg";
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        open({
-          kind: "info",
-          title: "Your preview file has been downloaded.",
-          detail:
-            "The SVG is a labelled demonstration card, not a scannable pharmacy QR code. Live QR generation requires a published website address.",
-        });
-      }}
-    >
-      <Download size={14} />
-      Download QR preview
-    </button>
   );
 }

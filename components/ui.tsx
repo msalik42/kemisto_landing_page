@@ -9,10 +9,17 @@ import {
   Search,
   ShieldCheck,
 } from "lucide-react";
+import { adminUrl, templates } from "@/lib/content";
 export function Brand() {
   return (
     <a className="brand" href="#home" aria-label="Kemisto home">
-      <img className="kemisto-logo" src="/branding/kemisto-horizontal-primary.svg" alt="Kemisto.com" width={220} height={38} />
+      <img
+        className="kemisto-logo"
+        src="/branding/kemisto-horizontal-primary.svg"
+        alt="Kemisto.com"
+        width={220}
+        height={38}
+      />
     </a>
   );
 }
@@ -55,7 +62,7 @@ export function StartLink({
   return (
     <a
       className={`${className} btn ${className.includes("primary") ? "btn--primary" : "btn--secondary"}`}
-      href="#website-address"
+      href={adminUrl}
     >
       {children}
       <ArrowUpRight size={17} />
@@ -165,9 +172,18 @@ export function PharmacyPreview({
   variant?: string;
   mini?: boolean;
 }) {
+  const design =
+    templates.find((item) => item.style === variant) || templates[0];
   return (
     <div
       className={`pharmacy-preview ${variant} ${mini ? "mini" : ""}`}
+      data-mode={design.mode}
+      style={
+        {
+          "--template-color": design.tone,
+          "--preview-bg": design.background,
+        } as React.CSSProperties
+      }
       role="img"
       aria-label="Demonstration pharmacy website with searchable medicine availability, licence information and contact details."
     >
@@ -190,30 +206,48 @@ export function PharmacyPreview({
                   ? "Care for your neighbourhood."
                   : "Your health, our everyday commitment."}
           </h3>
-          <p>Trusted care for you and your family.</p>
+          <p>Store hours, medicine availability and directions.</p>
           <span className="preview-button">
             Find your medicine <Search size={11} />
           </span>
         </div>
-        <div className="medicine-art" aria-hidden="true">
-          <div className="box-medicine">
-            <Cross />
-            <b>
-              Daily
-              <br />
-              wellness
-            </b>
-            <span>CARE THAT COUNTS</span>
+        {[
+          "midnight",
+          "forest-night",
+          "plum-night",
+          "sand",
+          "coastal",
+          "slate",
+        ].includes(variant) ? (
+          <img
+            className="preview-storefront"
+            src="/pharmacy-front.svg"
+            alt="Illustrative pharmacy storefront; replace with your branch photo"
+            width={620}
+            height={456}
+            loading="lazy"
+          />
+        ) : (
+          <div className="medicine-art" aria-hidden="true">
+            <div className="box-medicine">
+              <Cross />
+              <b>
+                Daily
+                <br />
+                wellness
+              </b>
+              <span>CARE THAT COUNTS</span>
+            </div>
+            <div className="bottle">
+              <div />
+              <Cross size={23} />
+              <span>Vitamin C</span>
+              <small>DAILY CARE</small>
+            </div>
+            <div className="leaf l1" />
+            <div className="leaf l2" />
           </div>
-          <div className="bottle">
-            <div />
-            <Cross size={23} />
-            <span>Vitamin C</span>
-            <small>DAILY CARE</small>
-          </div>
-          <div className="leaf l1" />
-          <div className="leaf l2" />
-        </div>
+        )}
       </div>
       <div className="pharmacy-inventory">
         <div className="inventory-heading">
@@ -225,7 +259,7 @@ export function PharmacyPreview({
         </div>
         <div className="fake-search">
           <Search size={13} />
-          Search medicines, brands and more...
+          Search medicines by name...
         </div>
         <MedicineRows compact={mini} />
       </div>

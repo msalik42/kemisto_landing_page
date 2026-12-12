@@ -72,10 +72,14 @@ try {
         .filter((href) => !document.getElementById(href.slice(1))),
     );
   assert.deepEqual(brokenAnchors, []);
-  await page.getByRole("button", { name: "Monthly", exact: true }).click();
-  assert.match(await page.locator(".price-card").first().innerText(), /₹99/);
-  await page.getByRole("button", { name: /Yearly/ }).click();
-  assert.match(await page.locator(".price-card").first().innerText(), /₹999/);
+  assert.match(await page.locator(".price-card").first().innerText(), /999/);
+  assert.equal(
+    await page.getByRole("button", { name: "Monthly", exact: true }).count(),
+    0,
+  );
+  assert.ok(
+    await page.locator(".header-actions .login-link").getAttribute("href"),
+  );
   const faq = page.getByRole("button", {
     name: "Can I use my own domain name?",
   });
@@ -83,32 +87,17 @@ try {
   assert.equal(await faq.getAttribute("aria-expanded"), "true");
   await faq.click();
   assert.equal(await faq.getAttribute("aria-expanded"), "false");
-  const choices = page
-    .getByRole("group", { name: "Choose a pharmacy website template" })
-    .getByRole("button");
-  assert.equal(await choices.count(), 6);
-  await choices.nth(4).click();
-  assert.equal(await choices.nth(4).getAttribute("aria-pressed"), "true");
+  assert.equal(await page.locator("#templates button").count(), 0);
   assert.equal(
-    await page.locator("#studio-template-name").innerText(),
-    "Minimal Navy",
+    await page.locator("#templates .template-showcase-image").count(),
+    2,
   );
-  assert.ok(
-    await page.locator(".studio-browser .pharmacy-preview.navy").count(),
+  assert.match(
+    await page.locator("#templates-heading").innerText(),
+    /12\+ templates/,
   );
-  await page
-    .getByRole("button", { name: "Preview Minimal Navy", exact: true })
-    .click();
-  assert.equal(await page.locator("dialog").evaluate((d) => d.open), true);
-  assert.equal(
-    await page.locator("dialog #modal-title").innerText(),
-    "Minimal Navy",
-  );
-  await page.keyboard.press("Escape");
-  await choices.first().click();
-  await page
-    .getByRole("button", { name: "Preview Emerald Healthcare", exact: true })
-    .click();
+  const heroDemo = page.locator(".shop-actions button");
+  await heroDemo.click();
   assert.equal(await page.locator("dialog").evaluate((d) => d.open), true);
   for (let i = 0; i < 8; i++) {
     await page.keyboard.press("Tab");
@@ -120,9 +109,7 @@ try {
   await page.keyboard.press("Escape");
   assert.equal(await page.locator("dialog").evaluate((d) => d.open), false);
   assert.equal(
-    await page
-      .getByRole("button", { name: "Preview Emerald Healthcare", exact: true })
-      .evaluate((e) => e === document.activeElement),
+    await heroDemo.evaluate((e) => e === document.activeElement),
     true,
   );
   await page
@@ -133,25 +120,21 @@ try {
     "health-care.kemisto.com",
   );
   await page
-    .getByRole("button", { name: "Check availability", exact: true })
+    .getByRole("button", { name: "Preview address", exact: true })
     .click();
   assert.match(
     await page.locator(".address-hint").innerText(),
-    /cannot be verified/,
+    /No address has been reserved/,
   );
   await page
     .getByRole("button", { name: "Create Website", exact: true })
     .click();
-  const form = page.locator(".setup-form");
-  await form.getByRole("button", { name: "Continue to preview" }).click();
-  assert.equal(await form.evaluate((f) => f.checkValidity()), false);
-  await page
-    .getByLabel("Medical store name", { exact: true })
-    .fill("LifeCare Pharmacy");
-  await page.getByLabel("Work email").fill("demo@example.com");
-  await page.getByRole("checkbox", { name: /I understand/ }).check();
-  await form.getByRole("button", { name: "Continue to preview" }).click();
-  assert.ok(await page.locator(".form-success").isVisible());
+  assert.ok(
+    await page
+      .getByRole("link", { name: "Open business workspace", exact: true })
+      .isVisible(),
+  );
+  assert.equal(await page.locator(".setup-form").count(), 0);
   await page.keyboard.press("Escape");
   const disclosure = page.getByRole("checkbox", {
     name: /Drug licence details/,
@@ -196,20 +179,21 @@ try {
     ),
     "auto",
   );
-  const downloadButton = page.getByRole("button", {
-    name: "Download QR preview",
-    exact: true,
-  });
-  const [download] = await Promise.all([
-    page.waitForEvent("download"),
-    downloadButton.click(),
-  ]);
-  assert.equal(download.suggestedFilename(), "kemisto-qr-demonstration.svg");
-  await page.keyboard.press("Escape");
+  const productImage = page.locator(".dashboard-product img");
+  await productImage.scrollIntoViewIfNeeded();
+  await productImage.evaluate((image) => image.decode());
+  assert.equal(
+    await productImage.evaluate((image) => image.naturalWidth),
+    1448,
+  );
+  assert.equal(
+    await productImage.getAttribute("src"),
+    "/kemisto-medicine-inventory.webp",
+  );
   assert.deepEqual(errors, [], "No browser runtime errors");
   assert.deepEqual(missing, [], "No missing assets or HTTP errors");
   console.log(
-    "Passed: pricing, FAQ, template selection and modal, focus containment and restoration, URL generation, honest availability status, form validation, disclosure configuration, Hindi intro, mobile menu, landscape, reduced motion, QR preview download, SEO and anchor navigation.",
+    "Passed: annual plan references, FAQ, static 12+ template showcase and demo modal, focus containment and restoration, URL generation, honest availability status, business workspace handoff, disclosure configuration, Hindi intro, mobile menu, landscape, reduced motion, QR export guidance, SEO and anchor navigation.",
   );
   await writeFile(
     "test-results/ui-audit.json",

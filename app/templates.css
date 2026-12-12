@@ -1,7 +1,7 @@
 .studio-heading {
   display: grid;
   grid-template-columns: 1.1fr 1fr;
-  gap: 2rem;
+  gap: clamp(2rem, 5vw, 5rem);
   align-items: end;
   padding-bottom: 2rem;
 }
@@ -10,6 +10,90 @@
   font-size: var(--type-body);
   line-height: 1.65;
   justify-self: end;
+}
+.templates-section .studio-heading .print-label {
+  margin: 0 0 1rem;
+  max-width: none;
+  color: var(--theme-primary-hover);
+  font-size: var(--type-caption);
+}
+.studio-heading h2 {
+  margin: 0;
+}
+.studio-heading h2 > span {
+  color: var(--theme-primary-hover);
+}
+.templates-section .studio-description {
+  max-width: 43ch;
+  margin: 0 0 0.25rem;
+  color: var(--muted);
+  font-size: var(--type-lead);
+  line-height: 1.75;
+}
+.template-highlights {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.5rem;
+  margin: 0;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font-size: var(--type-ui);
+  line-height: 1.5;
+}
+.template-highlights li {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+.template-highlights svg {
+  color: var(--theme-primary-hover);
+  flex-shrink: 0;
+}
+.template-device-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.25fr);
+  align-items: end;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  padding: clamp(1rem, 3vw, 2.5rem);
+  background: var(--theme-soft);
+  border-block: 1px solid var(--line);
+}
+.template-device-showcase figure {
+  min-width: 0;
+  margin: 0;
+}
+.template-device-showcase figcaption {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: var(--type-ui);
+  line-height: 1.6;
+  text-align: center;
+}
+@media (max-width: 800px) {
+  .templates-section .studio-heading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+  .templates-section .studio-description {
+    justify-self: start;
+    max-width: 54ch;
+  }
+}
+@media (max-width: 600px) {
+  .template-device-showcase {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+  .template-mobile-example {
+    width: min(65%, 18rem);
+    justify-self: center;
+  }
+  .template-highlights {
+    gap: 0.875rem;
+    flex-direction: column;
+  }
 }
 .template-samples {
   display: grid;
@@ -163,6 +247,13 @@
   container-type: inline-size;
   width: 100%;
   color: var(--ink);
+}
+.template-showcase-image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
 }
 .studio-browser[data-device="mobile"] {
   max-width: 21rem;

@@ -1,47 +1,33 @@
 import {
-  Activity,
   ArrowRight,
   ArrowUpRight,
-  Bell,
   Check,
-  CircleCheck,
-  Cloud,
   Cross,
   Database,
   FileSpreadsheet,
   Globe,
-  LayoutDashboard,
   Monitor,
   Package,
-  Pill,
-  RefreshCw,
-  Settings2,
   ShieldCheck,
   Upload,
   Users,
   Wifi,
+  QrCode,
+  MapPin,
+  Building2,
+  Moon,
+  Palette,
 } from "lucide-react";
 import {
   DemoButton,
   DisclosureFields,
-  DownloadQR,
   FAQ,
   HeroCopy,
   Pricing,
   TemplateGallery,
   WebsiteAddress,
 } from "./interactive";
-import {
-  Brand,
-  BrowserBar,
-  Eyebrow,
-  PharmacyPreview,
-  PhonePreview,
-  QR,
-  SectionTitle,
-  StartLink,
-  Tick,
-} from "./ui";
+import { Brand, Eyebrow, QR, SectionTitle, StartLink, Tick } from "./ui";
 import Image from "next/image";
 
 export function Hero() {
@@ -127,8 +113,8 @@ const productChapters = [
       "Give customers your opening hours, directions and contact details in one place.",
     details: [
       "Mobile-friendly website",
-      "Custom domain or Kemisto address",
-      "Printable counter QR code",
+      "Editable Kemisto subdomain",
+      "12 website designs, including dark themes",
     ],
     href: "#templates",
     link: "Explore the templates",
@@ -137,14 +123,14 @@ const productChapters = [
     icon: Package,
     title: "Your medicine stock",
     description:
-      "Publish a searchable stock list from the reports you already have at the counter.",
+      "Add and maintain medicines yourself, or import an existing stock report.",
     details: [
-      "Search by medicine name",
-      "Excel and CSV imports",
-      "Billing software sync roadmap",
+      "Add, edit, delete and search medicines",
+      "CSV UTF-8 import and CSV export",
+      "Pack sizes, quantities and prices",
     ],
     href: "#integrations",
-    link: "See inventory connections",
+    link: "See how stock imports work",
   },
   {
     icon: ShieldCheck,
@@ -154,10 +140,49 @@ const productChapters = [
     details: [
       "Drug licence and premises details",
       "Registered pharmacist profiles",
-      "Information update reminders",
+      "Choose which records are public",
     ],
     href: "#transparency",
     link: "View disclosure fields",
+  },
+  {
+    icon: QrCode,
+    title: "A QR for every branch",
+    description:
+      "Give customers a counter display that opens the right pharmacy website.",
+    details: [
+      "Save heading, instructions and phone visibility",
+      "Download PNG or SVG",
+      "Print A5 or A4; save PDF from the print dialog",
+    ],
+    href: "#store-qr",
+    link: "See QR downloads and printing",
+  },
+  {
+    icon: MapPin,
+    title: "Make your store easy to find",
+    description:
+      "Show your pharmacy as it is, with a real photograph, reliable hours and a map link.",
+    details: [
+      "Branch photo: JPG, PNG or WebP",
+      "Weekly hours, split shifts and overnight closing",
+      "Capture or manually enter a location pin",
+    ],
+    href: "#transparency",
+    link: "Explore your public profile",
+  },
+  {
+    icon: Building2,
+    title: "Bring your team and branches",
+    description:
+      "Switch between authorised pharmacies without mixing their stock or public details.",
+    details: [
+      "Owner, Manager and Viewer roles",
+      "Invite staff to the business",
+      "Separate branch websites, stock and QR displays",
+    ],
+    href: "#faqs",
+    link: "Read about team access",
   },
 ];
 export function Features() {
@@ -207,7 +232,7 @@ export function HowItWorks() {
     {
       icon: ShieldCheck,
       title: "Complete Your Profile",
-      text: "Add your drug licence and registered pharmacist information.",
+      text: "Add a store photo, weekly hours, location, licences and pharmacist details.",
       preview: (
         <>
           <div className="step-check">
@@ -229,12 +254,12 @@ export function HowItWorks() {
     },
     {
       icon: Upload,
-      title: "Upload or Connect Inventory",
-      text: "Import Excel/CSV files or connect supported billing software.",
+      title: "Add or Import Medicines",
+      text: "Add medicines individually or upload a validated CSV UTF-8 stock report.",
       preview: (
         <div className="step-upload">
           <FileSpreadsheet size={24} />
-          <b>pharmacy-stock.xlsx</b>
+          <b>pharmacy-stock.csv</b>
           <span>2,458 sample records</span>
           <div className="progress-track">
             <i />
@@ -245,7 +270,7 @@ export function HowItWorks() {
     {
       icon: Globe,
       title: "Publish Your Website",
-      text: "Get your pharmacy website URL and printable QR code.",
+      text: "Publish your Kemisto address, then download or print your branch QR display.",
       preview: (
         <div className="step-publish">
           <QR small />
@@ -293,26 +318,28 @@ export function Integrations() {
       <div className="container">
         <div className="integration-top">
           <div>
-            <Eyebrow>KEEP WHAT WORKS. CONNECT WHAT’S NEXT.</Eyebrow>
+            <Eyebrow>YOUR REPORT. YOUR STOCK. YOUR WEBSITE.</Eyebrow>
             <h2>
-              Your Existing Billing Software.
+              Keep your billing software.
               <br />
-              <span>Connected.</span>
+              <span>Bring your stock report.</span>
             </h2>
             <p>
-              Keep using the billing software you already know. Kemisto brings
-              supported inventory information to your website.
+              Export your stock report from Excel as CSV UTF-8. Review the
+              validated rows in Kemisto before adding new medicines or updating
+              matching stock codes.
             </p>
             <p className="integration-honesty">
               <span className="amber-dot" />
-              Integration roadmap · Connections are not live in this demo.
+              CSV import is available. Automatic billing-software connections
+              are planned.
             </p>
           </div>
           <div className="sync-agent">
             <div className="agent-title">
               <span>
                 <Monitor size={15} />
-                Kemisto Sync Agent
+                Import stock
               </span>
               <span>− &nbsp; □ &nbsp; ×</span>
             </div>
@@ -322,30 +349,28 @@ export function Integrations() {
                   <Wifi size={19} />
                 </span>
                 <div>
-                  <b>Connected to your pharmacy</b>
-                  <small>Illustrative Windows agent interface</small>
+                  <b>Review before you import</b>
+                  <small>Sample of the current CSV import workflow</small>
                 </div>
                 <span className="sample-tag">DEMO</span>
               </div>
               <dl>
                 <div>
-                  <dt>Last successful sync</dt>
-                  <dd>Today, 10:42 AM</dd>
+                  <dt>Accepted file</dt>
+                  <dd>CSV UTF-8 · up to 1 MB</dd>
                 </div>
                 <div>
-                  <dt>Medicine records synchronised</dt>
-                  <dd>2,458 records</dd>
+                  <dt>Maximum import size</dt>
+                  <dd>10,000 medicine rows</dd>
                 </div>
                 <div>
-                  <dt>Automatic sync</dt>
-                  <dd>
-                    Every 15 minutes <span className="static-toggle" />
-                  </dd>
+                  <dt>Matching stock codes</dt>
+                  <dd>Update existing records</dd>
                 </div>
               </dl>
               <div className="agent-footer">
                 <span className="status-dot" />
-                Sample connection status<span>v1.0 preview</span>
+                Preview, validate, then import<span>Sample interface</span>
               </div>
             </div>
           </div>
@@ -380,13 +405,13 @@ export function Integrations() {
             {
               name: "Microsoft Excel",
               short: "X",
-              label: "Import preview",
+              label: "Export as CSV UTF-8",
               class: "excel",
             },
             {
               name: "CSV",
               short: ".csv",
-              label: "Import preview",
+              label: "Available ? validated import",
               class: "csv",
             },
             {
@@ -405,9 +430,9 @@ export function Integrations() {
         </div>
         <div className="workflow">
           {[
-            [Database, "Billing Software"],
-            [RefreshCw, "Kemisto Sync Agent"],
-            [Cloud, "Kemisto Cloud"],
+            [FileSpreadsheet, "CSV stock report"],
+            [ShieldCheck, "Validate & preview"],
+            [Package, "Saved medicine stock"],
             [Globe, "Pharmacy Website"],
           ].map(([Icon, label], i) => {
             const Component = Icon as typeof Database;
@@ -423,8 +448,10 @@ export function Integrations() {
           })}
         </div>
         <p className="section-footnote">
-          Roadmap illustration. Import and connection availability will be
-          confirmed by software and version at onboarding.
+          CSV imports are available now. Direct .xlsx uploads, the Windows Sync
+          Agent and billing-software connectors are not available in the current
+          admin. Software names above describe the roadmap, not active
+          partnerships.
         </p>
       </div>
     </section>
@@ -439,12 +466,34 @@ export function Templates() {
       aria-labelledby="templates-heading"
     >
       <div className="studio-heading">
-        <h2 id="templates-heading">Choose your pharmacy website.</h2>
-        <p>
-          Explore six designs with the same sample pharmacy. Switch between
-          desktop and mobile to see how each one fits your store.
+        <div className="studio-intro">
+          <p className="print-label">Your website, your identity</p>
+          <h2 id="templates-heading">
+            12+ templates.
+            <br />
+            <span>Made for your pharmacy.</span>
+          </h2>
+        </div>
+        <p className="studio-description">
+          Find a look that feels like your store, from simple light layouts to
+          rich dark designs. Your name, colours and pharmacy details make it
+          yours.
         </p>
       </div>
+      <ul className="template-highlights" aria-label="Website design features">
+        <li>
+          <Moon size={19} aria-hidden="true" />
+          Light and dark designs
+        </li>
+        <li>
+          <Monitor size={19} aria-hidden="true" />
+          Made for every screen
+        </li>
+        <li>
+          <Palette size={19} aria-hidden="true" />
+          Your name and colours
+        </li>
+      </ul>
       <TemplateGallery />
     </section>
   );
@@ -457,191 +506,70 @@ export function Dashboard() {
         <SectionTitle
           label="06 / A CLEARER VIEW OF YOUR DAY"
           title="Manage Everything From One Dashboard"
-          description="Your website, stock, pharmacy details and activity. Finally, on the same page."
+          description="Switch branches, maintain stock and manage your public pharmacy information from one business workspace."
         />
-        <div className="dashboard-frame">
-          <BrowserBar address="app.kemisto.com/dashboard" />
-          <div className="dashboard-layout">
-            <aside className="dashboard-sidebar">
-              <div className="dashboard-brand">
-                <img className="kemisto-logo" src="/branding/kemisto-horizontal-primary.svg" alt="Kemisto.com" width={220} height={38} />
-              </div>
-              <span className="sidebar-label">WORKSPACE PREVIEW</span>
-              {[
-                [LayoutDashboard, "Overview"],
-                [Globe, "My website"],
-                [Pill, "Medicine inventory"],
-                [RefreshCw, "Stock sync"],
-                [ShieldCheck, "Pharmacy details"],
-                [Users, "Pharmacists"],
-                [Activity, "Analytics"],
-                [Settings2, "Settings"],
-              ].map(([Icon, label], i) => {
-                const Component = Icon as typeof Globe;
-                return (
-                  <div
-                    className={`sidebar-item ${i === 0 ? "selected" : ""}`}
-                    key={String(label)}
-                  >
-                    <Component size={15} />
-                    {String(label)}
-                  </div>
-                );
-              })}
-              <div className="sidebar-store">
-                <span className="store-avatar">LP</span>
-                <span>
-                  <b>LifeCare Pharmacy</b>
-                  <small>Pune, Maharashtra</small>
-                </span>
-              </div>
-            </aside>
-            <div className="dashboard-main">
-              <div className="dashboard-topline">
-                <span>
-                  Workspace / <b>Overview</b>
-                </span>
-                <span>
-                  <span className="status-dot" />
-                  Website published · Demo{" "}
-                  <span className="store-avatar">AP</span>
-                </span>
-              </div>
-              <div className="dashboard-heading">
-                <div>
-                  <h3>A good day to care, LifeCare.</h3>
-                  <p>Here’s what’s happening with your pharmacy today.</p>
-                </div>
-                <DemoButton className="button secondary compact">
-                  View website
-                  <ArrowUpRight size={13} />
-                </DemoButton>
-              </div>
-              <div className="dashboard-stats">
-                {[
-                  ["Total medicines", "2,458", "In your inventory", Package],
-                  ["In stock", "2,312", "94% of inventory", Pill],
-                  ["Out of stock", "146", "Review availability", Bell],
-                  [
-                    "Last inventory sync",
-                    "10:42 AM",
-                    "Sample sync completed",
-                    RefreshCw,
-                  ],
-                ].map(([label, value, sub, Icon], i) => {
-                  const Component = Icon as typeof Globe;
-                  return (
-                    <div className="stat" key={String(label)}>
-                      <span>
-                        {String(label)}
-                        <Component size={15} />
-                      </span>
-                      <strong>{String(value)}</strong>
-                      <small className={i === 1 ? "green-text" : ""}>
-                        {String(sub)}
-                      </small>
-                    </div>
-                  );
-                })}
-              </div>
-              <div className="dashboard-middle">
-                <div className="analytics-panel">
-                  <div className="panel-heading">
-                    <b>Website visits</b>
-                    <span>Last 7 days · Sample</span>
-                  </div>
-                  <div className="analytics-number">
-                    248 <span>Illustrative visits</span>
-                  </div>
-                  <div
-                    className="chart"
-                    role="img"
-                    aria-label="Sample website visits: Monday 22, Tuesday 31, Wednesday 26, Thursday 43, Friday 35, Saturday 52, Sunday 39. Total 248."
-                  >
-                    <div className="chart-bars">
-                      {[22, 31, 26, 43, 35, 52, 39].map((v, i) => (
-                        <div key={i}>
-                          <span style={{ height: `${v * 1.7}px` }} />
-                          <small>
-                            {
-                              ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][
-                                i
-                              ]
-                            }
-                          </small>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-                <div className="profile-status">
-                  <div className="panel-heading">
-                    <b>Pharmacy profile</b>
-                    <span>Preview</span>
-                  </div>
-                  {[
-                    ["Drug licence details", "Information added", ShieldCheck],
-                    ["Registered pharmacist", "A. Patil · B.Pharm", Users],
-                    ["Website status", "Published · Sample", Globe],
-                  ].map(([label, sub, Icon]) => {
-                    const Component = Icon as typeof Globe;
-                    return (
-                      <div className="profile-status-row" key={String(label)}>
-                        <Component size={16} />
-                        <span>
-                          <b>{String(label)}</b>
-                          <small>{String(sub)}</small>
-                        </span>
-                        <CircleCheck size={14} />
-                      </div>
-                    );
-                  })}
-                  <div className="dashboard-qr">
-                    <QR small />
-                    <span>
-                      <b>Your pharmacy QR</b>
-                      <small>Illustrative · Not scannable</small>
-                    </span>
-                  </div>
-                  <DownloadQR />
-                </div>
-              </div>
-              <div className="activity-panel">
-                <div className="panel-heading">
-                  <b>Recent sync activity</b>
-                  <span>Sample activity log</span>
-                </div>
-                <div className="activity-row">
-                  <span className="check-circle">
-                    <Check size={12} />
-                  </span>
-                  <span>
-                    <b>Inventory synchronisation completed</b>
-                    <small>2,458 medicine records processed</small>
-                  </span>
-                  <span>Today, 10:42 AM</span>
-                  <span className="success-tag">Completed</span>
-                </div>
-                <div className="activity-row">
-                  <span className="check-circle">
-                    <Check size={12} />
-                  </span>
-                  <span>
-                    <b>Website availability refreshed</b>
-                    <small>Public inventory updated from sample stock</small>
-                  </span>
-                  <span>Today, 10:43 AM</span>
-                  <span className="success-tag">Published</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <p className="section-footnote">
-          A real interface design with illustrative data. Account management,
-          publishing and analytics are not connected.
-        </p>
+        <figure className="dashboard-product">
+          <Image
+            src="/kemisto-medicine-inventory.webp"
+            alt="Kemisto business workspace showing pharmacy selection, medicine inventory, stock filters, CSV export and medicine management on a desktop monitor"
+            width={1448}
+            height={1086}
+            loading="lazy"
+            decoding="async"
+            unoptimized
+          />
+          <figcaption>
+            Medicine inventory in the Kemisto business workspace.
+          </figcaption>
+        </figure>
       </div>
+    </section>
+  );
+}
+
+export function StoreQR() {
+  return (
+    <section
+      className="section container qr-showcase"
+      id="store-qr"
+      aria-labelledby="store-qr-heading"
+    >
+      <div className="qr-showcase-heading">
+        <div>
+          <p className="print-label">Create. Download. Print.</p>
+          <h2 id="store-qr-heading">Generate a QR code for your store.</h2>
+        </div>
+        <div>
+          <p>
+            Give every branch its own branded counter display. Customers scan it
+            to open that store’s medicine availability and contact details.
+          </p>
+          <div className="qr-showcase-capabilities">
+            <Tick>A separate QR for each branch</Tick>
+            <Tick>Download PNG or SVG</Tick>
+            <Tick>Print in A5 or A4</Tick>
+          </div>
+          <StartLink>Create your store QR</StartLink>
+          <p className="qr-showcase-note">
+            Publish your store, save your display, then download or print it
+            from Website &gt; QR codes.
+          </p>
+        </div>
+      </div>
+      <figure className="dashboard-product">
+        <Image
+          src="/kemisto-qr-code-tools.webp"
+          alt="Kemisto QR tools showing branch website details, custom counter display settings and a printable branded QR preview"
+          width={1448}
+          height={1086}
+          loading="lazy"
+          decoding="async"
+          unoptimized
+        />
+        <figcaption>
+          QR management and counter display preview · Sample pharmacy
+        </figcaption>
+      </figure>
     </section>
   );
 }
@@ -665,7 +593,7 @@ export function Transparency() {
         <div className="transparency-points">
           <Tick>Clear, organised public information</Tick>
           <Tick>Inventory timestamps customers can see</Tick>
-          <Tick>Disclosure fields you can configure</Tick>
+          <Tick>Choose public licence and pharmacist records</Tick>
         </div>
         <div className="regulatory-note">
           <ShieldCheck size={20} />
@@ -703,13 +631,59 @@ export function AddressSection() {
   );
 }
 export function Testimonials() {
+  const examples = [
+    {
+      quote:
+        "Customers can check medicine availability before calling. That means fewer stock enquiries and more time for the people at our counter.",
+      store: "Independent pharmacy",
+      city: "Pune",
+    },
+    {
+      quote:
+        "Our photo, opening hours and map location give customers a clear picture of the store before they visit. It feels like our own website.",
+      store: "Neighbourhood medical store",
+      city: "Lucknow",
+    },
+    {
+      quote:
+        "Each branch has its own stock list and QR display. Our team can keep the details organised from one business workspace.",
+      store: "Multi-branch pharmacy",
+      city: "Bengaluru",
+    },
+  ];
   return (
-    <section className="section container testimonial-section" id="stories">
-      <h2>From pharmacy owners</h2>
-      <p>
-        Customer stories will appear here once participating owners have shared
-        their experience.
+    <section
+      className="section container testimonial-section"
+      id="stories"
+      aria-labelledby="stories-heading"
+    >
+      <p className="print-label">Illustrative stories</p>
+      <h2 id="stories-heading">From pharmacy owners</h2>
+      <p className="testimonial-disclosure">
+        Fictional examples to illustrate the product. These are not real
+        customer testimonials.
       </p>
+      <div className="sample-testimonials">
+        {examples.map((example) => (
+          <figure className="sample-testimonial" key={example.store}>
+            <span className="sample-story-label">Fictional example</span>
+            <blockquote>
+              <p>“{example.quote}”</p>
+            </blockquote>
+            <figcaption>
+              <span className="sample-story-icon" aria-hidden="true">
+                <Building2 size={20} />
+              </span>
+              <span>
+                <strong>{example.store}</strong>
+                <span className="sample-story-city">
+                  Sample profile · {example.city}
+                </span>
+              </span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
     </section>
   );
 }
@@ -740,9 +714,13 @@ export function FAQSection() {
 
 export function FinalCTA() {
   return (
-    <section className="container final-cta">
-      <div>
-        <h2>
+    <section
+      className="container final-cta"
+      aria-labelledby="final-cta-heading"
+    >
+      <div className="final-cta-copy">
+        <p className="print-label">A digital home for your pharmacy</p>
+        <h2 id="final-cta-heading">
           Take Your Medical Store
           <br />
           <span>Online Today.</span>
@@ -762,17 +740,24 @@ export function FinalCTA() {
             <ArrowUpRight size={15} />
           </DemoButton>
         </div>
-        <span className="cta-small">
-          <Check size={13} />
-          Simple setup. Your identity. A more connected pharmacy.
-        </span>
       </div>
-      <div className="final-preview">
-        <PharmacyPreview mini />
-        <div className="final-phone">
-          <PhonePreview />
-        </div>
-      </div>
+      <ul
+        className="cta-benefits"
+        aria-label="Included with your pharmacy website"
+      >
+        <li>
+          <Check size={17} aria-hidden="true" />
+          No coding required
+        </li>
+        <li>
+          <Check size={17} aria-hidden="true" />
+          Mobile-friendly website
+        </li>
+        <li>
+          <Check size={17} aria-hidden="true" />
+          Your store’s branded QR
+        </li>
+      </ul>
     </section>
   );
 }
@@ -784,6 +769,7 @@ export function Footer() {
       links: [
         ["Features", "features"],
         ["Website Templates", "templates"],
+        ["QR Codes", "store-qr"],
         ["Inventory Management", "features"],
         ["Integrations", "integrations"],
         ["Pricing", "pricing"],
@@ -819,9 +805,9 @@ export function Footer() {
   ];
   const messages: Record<string, string> = {
     about:
-      "Kemisto is being designed to help Indian pharmacies create a professional online presence and publish medicine availability. This website is a product demonstration.",
+      "Kemisto provides a business workspace and public websites for Indian pharmacies, with stock management, CSV imports, branch profiles, team access and printable QR displays. Previews on this page use illustrative data.",
     contact:
-      "Contact and sales enquiry delivery will be available when the live platform is connected. The demonstration form does not send messages.",
+      "This landing page does not submit sales enquiries. Open the business workspace to create an account or manage your pharmacy. A public contact channel has not been configured here.",
     careers: "No open positions have been published in this demonstration.",
     partners:
       "Billing software and pharmacy partnerships are planned. No listed integration implies an active partnership.",

@@ -2,6 +2,7 @@ import { Experience, Header } from "@/components/interactive";
 import {
   AddressSection,
   Dashboard,
+  StoreQR,
   FAQSection,
   Features,
   FinalCTA,
@@ -30,6 +31,7 @@ export default function Home() {
         <Integrations />
         <Templates />
         <Dashboard />
+        <StoreQR />
         <Transparency />
         <PricingSection />
         <AddressSection />
@@ -49,7 +51,7 @@ export default function Home() {
             applicationCategory: "BusinessApplication",
             operatingSystem: "Web",
             description:
-              "Pharmacy website and inventory synchronisation platform for Indian medical stores. Product demonstration; availability and commercial plans are illustrative.",
+              "Pharmacy websites and business stock management for Indian medical stores, with validated CSV imports, store profiles, weekly hours, locations, branches, team access and QR downloads. Billing-software connectors and custom domains are not yet available. Page previews use sample data.",
           }),
         }}
       />
