@@ -12,12 +12,7 @@ import {
 export function Brand() {
   return (
     <a className="brand" href="#home" aria-label="Kemisto home">
-      <span className="brand-symbol">
-        <Cross size={24} strokeWidth={2.8} />
-      </span>
-      <span>
-        kemisto<span className="brand-com">.com</span>
-      </span>
+      <img className="kemisto-logo" src="/branding/kemisto-horizontal-primary.svg" alt="Kemisto.com" width={220} height={38} />
     </a>
   );
 }

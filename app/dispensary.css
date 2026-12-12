@@ -1,17 +1,29 @@
 :root {
-  --paper: #faf7ee;
-  --forest: #183e32;
-  --herb: #386649;
-  --line: #c9cdba;
-  --primary: #285739;
-  --primary-hover: #193e29;
-  --mint: #e7eddc;
-  --ink: #22392e;
-  --navy: #234b39;
-  --muted: #526156;
-  --border: #cdd2c3;
-  --surface: #f4f3e9;
-  --panel: #345440;
+  --theme-primary: #1e40af;
+  --theme-primary-hover: #1e3a8a;
+  --theme-dark: #0b1d3a;
+  --theme-ink: #172b4d;
+  --theme-muted: #475569;
+  --theme-border: #cbd5e1;
+  --theme-soft: #eff6ff;
+  --theme-page: #f8fafc;
+  --theme-on-dark: #f8fafc;
+  --theme-dark-muted: #cbdcf5;
+  --theme-dark-hover: #18365e;
+
+  --paper: var(--theme-page);
+  --forest: var(--theme-dark);
+  --herb: var(--theme-primary-hover);
+  --line: var(--theme-border);
+  --primary: var(--theme-primary);
+  --primary-hover: var(--theme-primary-hover);
+  --mint: var(--theme-soft);
+  --ink: var(--theme-ink);
+  --navy: var(--theme-ink);
+  --muted: var(--theme-muted);
+  --border: var(--theme-border);
+  --surface: #ffffff;
+  --panel: var(--theme-dark-hover);
   --font-body: Jakarta, Arial, sans-serif;
   --display: Georgia, "Times New Roman", serif;
   --type-hero: clamp(2.9375rem, 1.75rem + 3.5vw, 5.1875rem);
@@ -29,8 +41,8 @@ body {
 }
 .site-header {
   background: #fff;
-  border-bottom: 1px solid #e4e8e3;
-  box-shadow: 0 4px 12px -5px rgb(24 62 50 / 20%);
+  border-bottom: 1px solid var(--theme-soft);
+  box-shadow: 0 4px 12px -5px rgb(20 45 85 / 20%);
 }
 .header-inner {
   max-width: 1280px;
@@ -166,7 +178,7 @@ body {
 }
 .counter-section {
   background: var(--forest);
-  color: #faf7ee;
+  color: var(--theme-page);
 }
 .counter-layout {
   display: grid;
@@ -176,7 +188,7 @@ body {
   padding-block: 60px;
 }
 .counter-section .print-label {
-  color: #cddcbd;
+  color: var(--theme-dark-muted);
 }
 .counter-layout h2,
 .product-chapters h2 {
@@ -185,12 +197,12 @@ body {
   margin: 14px 0 18px;
 }
 .counter-copy h2 {
-  --ink: #faf7ee;
-  --bg: #cddcbd;
+  --ink: var(--theme-page);
+  --bg: var(--theme-dark-muted);
   color: var(--ink);
 }
 .counter-copy > p:not(.print-label) {
-  color: #dde4d9;
+  color: var(--theme-dark-muted);
   font-size: var(--type-body);
   max-width: 48ch;
 }
@@ -207,14 +219,14 @@ body {
 }
 .counter-link {
   margin-top: 14px;
-  color: #faf7ee;
+  color: var(--theme-page);
 }
 .stock-slip {
   color: var(--forest);
-  background: #f7f1df;
+  background: #ffffff;
   padding: 24px 26px;
   border-top: 5px double var(--herb);
-  box-shadow: 5px 5px 0 #102d25;
+  box-shadow: 5px 5px 0 var(--theme-dark);
 }
 .slip-head {
   display: flex;
@@ -321,14 +333,14 @@ body {
 .integrations-section,
 .dashboard-section,
 .faq-section {
-  background: #edf0e5;
+  background: var(--theme-soft);
 }
 .final-cta {
   background: var(--forest);
   border-radius: 4px;
 }
 .pricing-section {
-  background: #efeadd;
+  background: var(--theme-soft);
 }
 .price-card,
 .price-card.recommended,
@@ -363,7 +375,7 @@ body {
   padding-top: clamp(28px, 4vw, 48px);
 }
 :focus-visible {
-  outline: 3px solid #9e6222;
+  outline: 3px solid var(--theme-primary);
   outline-offset: 3px;
 }
 @media (max-width: 850px) {
@@ -521,3 +533,26 @@ body {
     padding-block: 1rem;
   }
 }
+
+/* Approved Open K artwork. Intrinsic proportions are preserved at all widths. */
+img.kemisto-logo {
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  height: auto;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+.kemisto-powered {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  text-decoration: none;
+}
+.kemisto-powered:focus-visible { outline: 3px solid var(--theme-primary); outline-offset: 4px; }
+
+.brand { flex-shrink: 0; }
+.dashboard-brand img.kemisto-logo { width: 100%; max-width: 220px; }
+@media (max-width: 400px) { .site-header .brand img.kemisto-logo { width: 180px; } }

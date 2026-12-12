@@ -464,8 +464,7 @@ export function Dashboard() {
           <div className="dashboard-layout">
             <aside className="dashboard-sidebar">
               <div className="dashboard-brand">
-                <Cross size={21} />
-                kemisto
+                <img className="kemisto-logo" src="/branding/kemisto-horizontal-primary.svg" alt="Kemisto.com" width={220} height={38} />
               </div>
               <span className="sidebar-label">WORKSPACE PREVIEW</span>
               {[

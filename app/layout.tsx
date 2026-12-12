@@ -5,6 +5,8 @@ import "./globals.css";
 import "./templates.css";
 import "./dispensary.css";
 export const metadata: Metadata = {
+  icons: { icon: "/icon.svg", shortcut: "/favicon.ico", apple: "/apple-touch-icon.png" },
+  manifest: "/site.webmanifest",
   metadataBase: new URL("https://kemisto.com"),
   title: "Kemisto — Your Medical Store. Now Online.",
   description:
