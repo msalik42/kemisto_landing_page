@@ -4,6 +4,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
+  Cross,
   ChevronDown,
   Download,
   Globe,
@@ -321,7 +322,7 @@ export function HeroCopy() {
     <div className="shop-intro" lang={hindi ? "hi" : "en"}>
       <p className="print-label">
         <span className="shop-cross" aria-hidden="true">
-          ✚
+          <Cross size={18} aria-hidden="true" />
         </span>
         {hindi
           ? "भारतीय मेडिकल स्टोर के लिए"
