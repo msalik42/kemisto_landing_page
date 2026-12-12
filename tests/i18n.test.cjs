@@ -1,0 +1,132 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const Module = require("node:module");
+const ts = require("typescript");
+const React = require("react");
+const { renderToStaticMarkup } = require("react-dom/server");
+const root = path.resolve(__dirname, "..");
+// Compile the actual TS/TSX components for React rendering, without a browser or application server.
+const resolveFilename = Module._resolveFilename;
+Module._resolveFilename = function (request, ...args) {
+  return resolveFilename.call(
+    this,
+    request.startsWith("@/") ? path.join(root, request.slice(2)) : request,
+    ...args,
+  );
+};
+for (const extension of [".ts", ".tsx"]) {
+  Module._extensions[extension] = (module, filename) => {
+    const result = ts.transpileModule(fs.readFileSync(filename, "utf8"), {
+      compilerOptions: {
+        module: ts.ModuleKind.CommonJS,
+        jsx: ts.JsxEmit.ReactJSX,
+        target: ts.ScriptTarget.ES2022,
+        esModuleInterop: true,
+      },
+    });
+    module._compile(result.outputText, filename);
+  };
+}
+const { translate } = require("../lib/i18n.ts");
+const catalogue = require("../lib/hi.json");
+const { LanguageContext, Localized } = require("../components/language.tsx");
+const sections = require("../components/sections.tsx");
+const { faqs, plans, templates } = require("../lib/content.ts");
+function render(children, hindi) {
+  return renderToStaticMarkup(
+    React.createElement(
+      LanguageContext.Provider,
+      { value: { hindi, setHindi() {} } },
+      React.createElement(Localized, null, children),
+    ),
+  );
+}
+test("Hindi catalogue covers every FAQ, plan feature and template description", () => {
+  for (const source of [
+    ...faqs.flat(),
+    ...plans.flatMap((p) => [p.name, p.description, ...p.features]),
+    ...templates.map((t) => t.description),
+  ]) {
+    assert.notEqual(translate(source, "hi"), source, source);
+    assert.match(translate(source, "hi"), /[\u0900-\u097f]/u, source);
+  }
+});
+test("all page sections render with Hindi copy and return to English", () => {
+  const children = [
+    "Hero",
+    "ProblemSolution",
+    "Features",
+    "HowItWorks",
+    "Integrations",
+    "Templates",
+    "Dashboard",
+    "StoreQR",
+    "Transparency",
+    "PricingSection",
+    "AddressSection",
+    "Testimonials",
+    "FAQSection",
+    "FinalCTA",
+    "Footer",
+  ].map((name) => React.cloneElement(sections[name](), { key: name }));
+  const hindi = render(children, true);
+  const english = render(children, false);
+  for (const source of [
+    "From the counter to the web.",
+    "Manage Everything From One Dashboard",
+    "Generate a QR code for your store.",
+    "Choose your pharmacy’s website address.",
+    "Fictional example",
+    "Questions from pharmacy owners.",
+    "Privacy Policy",
+    "Create Website",
+  ]) {
+    assert(hindi.includes(translate(source, "hi")), source);
+    assert(
+      english.includes(source.replaceAll("’", "&#x27;")) ||
+        english.includes(source),
+      source,
+    );
+  }
+  assert(!hindi.includes("Customer stories will appear here"));
+});
+test("labels and descriptions translate while identifiers, URLs and entered names remain intact", () => {
+  const node = React.createElement(
+    "label",
+    { htmlFor: "store-name" },
+    "Your medical store name",
+    React.createElement("input", {
+      id: "store-name",
+      placeholder: "e.g. LifeCare Pharmacy",
+      "aria-label": "Your medical store name",
+      defaultValue: "LifeCare Pharmacy",
+    }),
+    React.createElement(
+      "a",
+      { href: "https://lifecare.kemisto.com/" },
+      "Create Website",
+    ),
+  );
+  const html = render(node, true);
+  assert(html.includes('id="store-name"'));
+  assert(html.includes('value="LifeCare Pharmacy"'));
+  assert(html.includes('href="https://lifecare.kemisto.com/"'));
+  assert(html.includes(translate("Your medical store name", "hi")));
+  assert(html.includes(translate("e.g. LifeCare Pharmacy", "hi")));
+});
+test("translated dialog copy can switch back and dynamic titles retain their parameters", () => {
+  const source = "Make this pharmacy website yours.";
+  assert.equal(translate(translate(source, "hi"), "en"), source);
+  assert.match(translate("Explore the Business plan.", "hi"), /बिज़नेस/);
+  assert(
+    translate("Create lifecare.kemisto.com", "hi").includes(
+      "lifecare.kemisto.com",
+    ),
+  );
+  for (const [source, hindi] of Object.entries(catalogue)) {
+    assert(source.trim() && hindi.trim());
+    assert.match(hindi, /[\u0900-\u097f]/u, source);
+  }
+});

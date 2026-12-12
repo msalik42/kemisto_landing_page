@@ -143,8 +143,33 @@ try {
   assert.equal(await disclosure.isChecked(), false);
   await disclosure.check();
   await page.getByLabel("Language", { exact: true }).selectOption("hi");
+  await page.waitForFunction(() => document.documentElement.lang === "hi");
   assert.match(await page.locator("h1").innerText(), /अब ऑनलाइन/);
-  await page.getByLabel("Language", { exact: true }).selectOption("en");
+  assert.match(await page.locator("#features h2").innerText(), /काउंटर/);
+  assert.match(await page.locator("#faqs h2").first().innerText(), /सवाल/);
+  assert.match(await page.locator("#website-address h2").innerText(), /पता/);
+  assert.ok(
+    await page
+      .getByRole("button", { name: "Kemisto क्या है?", exact: true })
+      .count(),
+  );
+  assert.ok(
+    await page
+      .getByRole("button", { name: "गोपनीयता नीति", exact: true })
+      .count(),
+  );
+  await page.reload({ waitUntil: "networkidle" });
+  await page.waitForFunction(() => document.documentElement.lang === "hi");
+  assert.equal(
+    await page.locator(".language-selector select").inputValue(),
+    "hi",
+  );
+  await page.locator(".language-selector select").selectOption("en");
+  await page.waitForFunction(() => document.documentElement.lang === "en");
+  assert.match(
+    await page.locator("#features h2").innerText(),
+    /From the counter/,
+  );
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole("button", { name: "Open menu", exact: true }).click();
   assert.equal(

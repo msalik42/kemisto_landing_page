@@ -19,7 +19,7 @@ UI/UX Pro Max generated the master design system with the project search intent 
 
 ## Components and configuration
 
-- `components/sections.tsx`: all major page sections as reusable server components.
+- `components/sections.tsx`: reusable, locale-aware sections, pre-rendered by Next.js and updated through React when the language changes.
 - `components/interactive.tsx`: navigation, language introduction, annual plan references, 12 templates, native dialogs, workspace handoffs, address generation, FAQ, disclosure previews and QR export guidance.
 - `components/ui.tsx`: approved logo, buttons, SVG QR illustration, light/dark website previews and miniature product UI.
 - `lib/content.ts`: admin URL, annual reference prices, plan notes, matching template definitions and FAQs.
@@ -31,7 +31,9 @@ The dashboard section uses the supplied desktop product image at `public/kemisto
 
 The QR section follows the dashboard and uses the latest supplied image at `public/kemisto-qr-code-tools.webp` (1448 x 1086), with branch generation, PNG/SVG download and A5/A4 printing information. It is losslessly compressed from 1,629,801 to 904,764 bytes, with identical decoded RGBA pixels. It is responsive, lazy-loaded and served without further recompression.
 
-The Hindi selector translates navigation and the introduction; it clearly states that the detailed page remains in English. Full Hindi content remains to be supplied.
+English/Hindi now applies across the full landing page: sections, FAQs, plans, forms, buttons, dialogs, footer, image descriptions and accessible labels. `lib/hi.json` is the central Hindi catalogue; `lib/i18n.ts` handles lookup/interpolated dialog titles, and `components/language.tsx` supplies React translation boundaries. The choice is saved in localStorage, restored after hydration and reflected in the document language and title. Storage being disabled does not prevent switching. Links, typed store names and generated subdomains remain intact. Branding, software names and text embedded in the supplied screenshots remain in their original form; image descriptions are translated. The external text-splitting animation is disabled on translated headings so it cannot overwrite React's content; whole-element entrance animation remains.
+
+Run `npm run test:i18n` for catalogue coverage, React-rendered Hindi/English sections, translated form labels, preserved input/URL values and dialog-title round trips. The browser suite also checks page-wide switching and persistence across reloads; it still requires an available browser host.
 
 The template section is a static 12+ template showcase with the supplied Emerald Healthcare desktop and mobile images visible together. There are no template-selection, preview or screen-switch buttons in this section. The main product-demo dialog still supports desktop/mobile previews. Files in `public/templates/` use exact lossless WebP (desktop: 913,494 bytes, 43.9% smaller; mobile: 1,147,766 bytes, 40.3% smaller), with original decoded RGBA pixels. Other product content and admin template selection are unchanged.
 

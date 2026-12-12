@@ -21,6 +21,7 @@ playwright-report/
 .taste-skill/
 .npm-cache/
 .npm-logs/
+.localization/
 
 # Editor and operating system files
 .idea/

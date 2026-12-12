@@ -39,6 +39,20 @@
 body {
   background: var(--paper);
 }
+/* Devanagari uses native-script fallbacks and avoids cramped Latin letter spacing. */
+html[lang="hi"] {
+  --font-body: "Nirmala UI", "Noto Sans Devanagari", Mangal, Arial, sans-serif;
+  --font-heading: var(--font-body);
+  --display: var(--font-body);
+}
+html[lang="hi"] :is(h1, h2, h3, .print-label, .eyebrow) {
+  letter-spacing: normal;
+  line-height: 1.4;
+}
+html[lang="hi"] :is(.button, .nav-links a) {
+  line-height: 1.5;
+  white-space: normal;
+}
 .site-header {
   background: #fff;
   border-bottom: 1px solid var(--theme-soft);
