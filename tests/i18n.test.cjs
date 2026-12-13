@@ -43,6 +43,26 @@ function render(children, hindi) {
     ),
   );
 }
+test("footer links have unique sibling keys even when destinations repeat", () => {
+  function verify(node) {
+    if (Array.isArray(node)) {
+      const keys = new Set();
+      for (const child of node) {
+        if (React.isValidElement(child) && child.key !== null) {
+          assert(!keys.has(child.key), `Duplicate sibling key: ${child.key}`);
+          keys.add(child.key);
+        }
+        verify(child);
+      }
+    } else if (React.isValidElement(node)) verify(node.props.children);
+  }
+  verify(sections.Footer());
+  for (const hindi of [false, true]) {
+    const html = render(sections.Footer(), hindi);
+    assert.equal((html.match(/href="#features"/g) || []).length, 2);
+    assert(html.includes('href="#store-qr"'));
+  }
+});
 test("Hindi catalogue covers every FAQ, plan feature and template description", () => {
   for (const source of [
     ...faqs.flat(),

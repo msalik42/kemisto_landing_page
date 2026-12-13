@@ -915,11 +915,12 @@ export function Footer() {
                   [
                     "features",
                     "templates",
+                    "store-qr",
                     "integrations",
                     "pricing",
                     "faqs",
                   ].includes(id) ? (
-                    <a href={`#${id}`} key={id}>
+                    <a href={`#${id}`} key={`${g.name}:${label}`}>
                       {label}
                     </a>
                   ) : (
@@ -928,7 +929,7 @@ export function Footer() {
                       title={label}
                       detail={messages[id]}
                       className="footer-link"
-                      key={id}
+                      key={`${g.name}:${label}`}
                     >
                       {label}
                     </DemoButton>
