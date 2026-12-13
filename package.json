@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit",
     "test:ui": "node tests/ui.mjs",
     "test:i18n": "node --test --test-isolation=none tests/i18n.test.cjs",
+    "test:search": "node --test --test-isolation=none tests/medicine-search.test.cjs",
     "skills:design": "npx skills add Leonxlnx/taste-skill --skill design-taste-frontend --agent codex --yes",
     "audit:design": "node .agents/skills/design-taste-frontend/scripts/consistency.mjs http://localhost:3000/ --widths 1440,1920,768,375,390 --profile .taste-skill/chrome-manual --page software"
   },

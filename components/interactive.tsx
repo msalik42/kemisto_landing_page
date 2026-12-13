@@ -101,7 +101,13 @@ type ModalState = {
 };
 const DialogContext = createContext<(state: ModalState) => void>(() => {});
 export { LanguageContext } from "./language";
-export function Experience({ children }: { children: ReactNode }) {
+export function Experience({
+  children,
+  pageTitle,
+}: {
+  children: ReactNode;
+  pageTitle?: "search";
+}) {
   const [modal, setModal] = useState<ModalState | null>(null);
   const [hindi, setHindi] = useState(false);
   const [languageReady, setLanguageReady] = useState(false);
@@ -118,15 +124,20 @@ export function Experience({ children }: { children: ReactNode }) {
     if (!languageReady) return;
     const language = hindi ? "hi" : "en";
     document.documentElement.lang = language;
-    document.title = hindi
-      ? "Kemisto — आपका मेडिकल स्टोर। अब ऑनलाइन।"
-      : "Kemisto — Your Medical Store. Now Online.";
+    document.title =
+      pageTitle === "search"
+        ? hindi
+          ? "दवा खोजें | Kemisto"
+          : "Find medicine near you | Kemisto"
+        : hindi
+          ? "Kemisto — आपका मेडिकल स्टोर। अब ऑनलाइन।"
+          : "Kemisto — Your Medical Store. Now Online.";
     try {
       localStorage.setItem("kemisto-language", language);
     } catch {
       /* Language remains available for this visit. */
     }
-  }, [hindi, languageReady]);
+  }, [hindi, languageReady, pageTitle]);
   useEffect(() => {
     if (modal) {
       dialog.current?.showModal();
@@ -287,7 +298,7 @@ export function DemoButton({
     </Localized>
   );
 }
-export function Header() {
+export function Header({ homePage = true }: { homePage?: boolean } = {}) {
   const [menu, setMenu] = useState(false);
   const { hindi, setHindi } = useContext(LanguageContext);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -309,7 +320,11 @@ export function Header() {
               }}
             >
               {navigation.map(([name, id]) => (
-                <a key={id} href={`#${id}`} onClick={() => setMenu(false)}>
+                <a
+                  key={id}
+                  href={`${homePage ? "" : "/"}#${id}`}
+                  onClick={() => setMenu(false)}
+                >
                   {name}
                 </a>
               ))}

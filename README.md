@@ -65,3 +65,17 @@ Annual prices match the admin's configured reference values. Monthly values were
 Integration cards show roadmap status, not active partnerships. Medicine rows, licence/profile details, timestamps, visits and stories are labelled demonstration data. Legal dialogs are demonstration notices; final policies must be supplied before a commercial launch.
 
 Research references: [Healthcare UX playbook](https://services.google.com/fh/files/events/pdf_auto_healthcare_playbook.pdf), [product-led SaaS layouts](https://design.dev/templates/landing-pages/saas-landing-page/), [Next.js App Router](https://nextjs.org/docs/app/getting-started/installation), [Taste Skill](https://github.com/Leonxlnx/taste-skill).
+
+## Find medicine and nearby pharmacies
+
+The homepage includes a consumer medicine search above the existing pharmacy-owner sections. Submitting a medicine name opens `/search?q=...`, where visitors can search by city/area or explicitly share their location. Numbered pagination shows eight pharmacies per page. Radius options are 5, 10, 25 and 50 km.
+
+Search reads real public pharmacy inventory through `POST /api/medicine-search` and the Node API. Only published, unsuspended pharmacies with a matching in-stock medicine are included. Cards show matching packs/prices, stock-update times and store website/call/directions links. Storefront links preserve wildcard subdomains and the development frontend port. Known development fixtures are labelled sample pharmacies.
+
+Nearby sorting requires a saved map location in the pharmacy's Admin profile. Unmapped stores are excluded from distance-based results and remain discoverable by city/area. Results without visitor coordinates show no invented distances. Coordinates are requested only by **Use my location**, held in memory across client navigation, and sent in a POST body. Refresh clears them; they are not written to URLs, browser storage or cookies. Permission denial, timeouts and insecure contexts retain city search as a fallback. Browser location requires HTTPS in production (localhost works for development).
+
+Set server-only `API_URL` to the Node API and `LANDING_ORIGIN` to the exact deployed landing origin (scheme + hostname + port, no trailing slash). See `.env.example`. The API proxy does not forward authentication cookies, returns no-cache responses and restricts request size and origin. The search page has `noindex` metadata and no-referrer headers. Existing landing sections remain static; search results are fetched fresh after a visitor's query/location choice. No geocoding provider or paid maps key is required.
+
+Components: `components/medicine-search.tsx`, `components/medicine-location.tsx`. Design tokens/layout: `app/medicine-search.css` and the persisted `design-system/kemisto/pages/medicine-search.md`. New search UI supports the existing English/Hindi selector.
+
+Validation: `npm run test:search`, `npm run test:i18n`, `npm run typecheck`, `npm run build`. API unit tests and an optional rolled-back MySQL integration check cover stock visibility, coordinate sorting and literal wildcard matching. See the API README for the database check command.

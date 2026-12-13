@@ -4,6 +4,8 @@ import "./globals.css";
 
 import "./templates.css";
 import "./dispensary.css";
+import "./medicine-search.css";
+import { MedicineLocationProvider } from "@/components/medicine-location";
 export const metadata: Metadata = {
   icons: {
     icon: "/icon.svg",
@@ -71,7 +73,7 @@ export default function RootLayout({
         <link rel="modulepreload" href="/taste/moments/iris-opens/moment.js" />
       </head>
       <body suppressHydrationWarning>
-        {children}
+        <MedicineLocationProvider>{children}</MedicineLocationProvider>
         <Script
           id="kemisto-entrance"
           strategy="beforeInteractive"

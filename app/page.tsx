@@ -1,4 +1,5 @@
 import { Experience, Header } from "@/components/interactive";
+import { MedicineFinder } from "@/components/medicine-search";
 import {
   AddressSection,
   Dashboard,
@@ -24,6 +25,7 @@ export default function Home() {
       </a>
       <Header />
       <main id="main-content">
+        <MedicineFinder />
         <Hero />
         <ProblemSolution />
         <Features />

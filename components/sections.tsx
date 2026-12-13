@@ -827,7 +827,7 @@ export function FinalCTA() {
   );
 }
 
-export function Footer() {
+export function Footer({ homePage = true }: { homePage?: boolean } = {}) {
   const groups = [
     {
       name: "Product",
@@ -920,7 +920,10 @@ export function Footer() {
                     "pricing",
                     "faqs",
                   ].includes(id) ? (
-                    <a href={`#${id}`} key={`${g.name}:${label}`}>
+                    <a
+                      href={`${homePage ? "" : "/"}#${id}`}
+                      key={`${g.name}:${label}`}
+                    >
                       {label}
                     </a>
                   ) : (
