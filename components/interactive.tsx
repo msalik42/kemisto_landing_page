@@ -1,6 +1,6 @@
 "use client";
 import { Localized, LanguageContext } from "./language";
-import { adminUrl, faqs, navigation, plans } from "@/lib/content";
+import { adminUrl, faqs, navigation, pharmacyPlan } from "@/lib/content";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -332,73 +332,86 @@ export function HeroCopy() {
   );
 }
 export function Pricing() {
+  const amount = (value: number) => `\u20b9${value.toLocaleString("en-IN")}`;
   return (
     <Localized>
-      {
-        <>
-          <p className="pricing-note">
-            Annual plan reference · no online checkout
+      <article className="complete-plan" aria-labelledby="complete-plan-title">
+        <div className="complete-plan-promotion" aria-label="Promotional offer">
+          <div>
+            <p className="promotion-eyebrow">Limited launch offer</p>
+            <p className="promotion-headline">
+              {pharmacyPlan.promotion.headline}
+            </p>
+            <p className="promotion-eligibility">
+              {pharmacyPlan.promotion.eligibility}
+            </p>
+          </div>
+          <span className="promotion-separator" aria-hidden="true" />
+          <p className="promotion-terms">{pharmacyPlan.promotion.terms}</p>
+        </div>
+        <div className="complete-plan-price">
+          <p className="complete-plan-label">
+            One plan. Every current feature.
           </p>
-          <div className="pricing-grid">
-            {plans.map((plan, i) => (
-              <article
-                key={plan.name}
-                className={`price-card ${i === 1 ? "recommended" : ""}`}
-              >
-                {i === 1 && (
-                  <div className="recommended-label">
-                    Recommended for your pharmacy
-                  </div>
-                )}
-                <h3>{plan.name}</h3>
-                <p>{plan.description}</p>
-                <div className="price">
-                  ₹{plan.year.toLocaleString("en-IN")}
-                  <span>/year</span>
-                </div>
-                <small>
-                  Annual reference price · Confirm terms before subscribing
-                </small>
-                <DialogButton
-                  kind="signup"
-                  title={`Explore the ${plan.name} plan.`}
-                  className={i === 1 ? "button primary" : "button secondary"}
-                >
-                  {`Choose ${plan.name}`}
-                </DialogButton>
-                <div className="plan-divider" />
-                <ul>
-                  {plan.features.map((feature) => (
-                    <li key={feature}>
-                      <Check size={15} />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-              </article>
+          <h3 id="complete-plan-title">{pharmacyPlan.name}</h3>
+          <p className="complete-plan-description">
+            {pharmacyPlan.description}
+          </p>
+          <div className="complete-plan-intro">
+            <span>First year</span>
+            <p>
+              <strong>{amount(pharmacyPlan.introductoryMonthly)}</strong>
+              <span>/month</span>
+            </p>
+            <span>No monthly subscription fee for the first year.</span>
+          </div>
+          <div className="complete-plan-registration">
+            <span>One-time registration</span>
+            <strong>{amount(pharmacyPlan.registrationFee)}</strong>
+          </div>
+          <p className="complete-plan-first-year">
+            <span>Total for the first year</span>
+            <strong>
+              {amount(
+                pharmacyPlan.registrationFee +
+                  pharmacyPlan.introductoryMonthly *
+                    pharmacyPlan.introductoryMonths,
+              )}
+            </strong>
+          </p>
+          <div className="complete-plan-renewal">
+            <h4>From year two</h4>
+            <p>
+              <strong>{amount(pharmacyPlan.renewalMonthly)}</strong>
+              <span>/month per branch</span>
+            </p>
+            <span>Monthly renewal for each pharmacy branch.</span>
+          </div>
+          <StartLink>Get Started</StartLink>
+        </div>
+        <div className="complete-plan-features">
+          <h4>Everything you need to run your pharmacy online.</h4>
+          <p className="complete-plan-feature-intro">
+            All current features are included from day one.
+          </p>
+          <ul>
+            {pharmacyPlan.features.map((feature) => (
+              <li key={feature}>
+                <Check size={18} aria-hidden="true" />
+                <span>{feature}</span>
+              </li>
             ))}
-          </div>
-          <p className="pricing-note">
-            Annual plan values from the admin. Plan and invoice controls are
-            currently hidden; payments are not collected here. Planned and
-            coming-soon features are not live. These cards do not define
-            enforced access limits.
+          </ul>
+          <p className="complete-plan-roadmap">
+            Automatic billing-software connections and custom domains are coming
+            soon.
           </p>
-          <div className="chain-contact">
-            <span>
-              More than one pharmacy?{" "}
-              <strong>Manage branches from one workspace.</strong>
-            </span>
-            <DialogButton
-              kind="signup"
-              title="Explore Kemisto for your pharmacy chain."
-              className="text-button"
-            >
-              Explore branch management <ArrowUpRight size={16} />
-            </DialogButton>
-          </div>
-        </>
-      }
+          <p className="complete-plan-payment-note">
+            Registration and subscription payments are not collected on this
+            page.
+          </p>
+        </div>
+      </article>
     </Localized>
   );
 }

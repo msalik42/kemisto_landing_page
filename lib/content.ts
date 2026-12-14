@@ -10,44 +10,34 @@ export const navigation = [
   ["Pricing", "pricing"],
   ["FAQs", "faqs"],
 ];
-export const plans = [
-  {
-    name: "Starter",
-    year: 999,
-    description: "Your website, pharmacy profile and stock list.",
-    features: [
-      "Pharmacy website and Kemisto subdomain",
-      "Public pharmacy and pharmacist details",
-      "Add, edit and delete medicines",
-      "Validated CSV stock imports",
-      "Branded QR downloads and printing",
-    ],
+export const pharmacyPlan = {
+  name: "Kemisto Complete",
+  description: "Every current feature for your pharmacy, in one plan.",
+  registrationFee: 500,
+  introductoryMonthly: 0,
+  introductoryMonths: 12,
+  renewalMonthly: 299,
+  promotion: {
+    headline: "First-year subscription free",
+    eligibility: "For the first 1,000 stores only.",
+    terms:
+      "Register now to take advantage of this offer. It may be withdrawn for new registrations. A one-time registration fee applies; eligibility is confirmed during onboarding.",
   },
-  {
-    name: "Professional",
-    year: 1999,
-    description: "The plan reference for a growing pharmacy.",
-    features: [
-      "Everything in Starter",
-      "12 light and dark website designs",
-      "Store photograph and custom branding",
-      "Saved opening hours and location pin",
-      "Stock sync agent API · connectors planned",
-    ],
-  },
-  {
-    name: "Business",
-    year: 3999,
-    description: "The plan reference for teams and branches.",
-    features: [
-      "Everything in Professional",
-      "Multiple staff accounts",
-      "Owner, Manager and Viewer access",
-      "Pharmacy branch management",
-      "Custom domain connection · coming soon",
-    ],
-  },
-];
+  features: [
+    "Professional pharmacy website and Kemisto subdomain",
+    "12 light and dark website templates",
+    "Store photo and custom branding",
+    "Weekly hours and store location",
+    "Searchable medicine availability",
+    "Add, edit and delete medicines",
+    "CSV stock import and export",
+    "Drug licences and pharmacist profiles",
+    "Branded QR downloads and printing",
+    "Website publishing and stock timestamps",
+    "Staff accounts with role-based access",
+    "Multiple pharmacy branch management",
+  ],
+};
 export const templates = [
   {
     name: "Emerald Healthcare",

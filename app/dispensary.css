@@ -581,8 +581,6 @@ html[data-type="software"]
 .pricing-section {
   background: var(--theme-soft);
 }
-.price-card,
-.price-card.recommended,
 .address-card,
 .disclosure-fields,
 .integration-card,
@@ -592,10 +590,6 @@ html[data-type="software"]
 }
 .integration-card {
   border-color: var(--line);
-}
-.recommended-label {
-  background: var(--forest);
-  color: white;
 }
 .testimonial-section {
   padding-block: 32px;
@@ -1305,5 +1299,296 @@ img.kemisto-logo {
   }
   .qr-showcase h2 {
     max-width: 22ch;
+  }
+}
+
+/* A single plan: offer above, charges on navy, included features on white. */
+.complete-plan {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr);
+  max-width: 1120px;
+  margin: 0 auto;
+  border: 1px solid var(--theme-border);
+  border-radius: 8px;
+  background: var(--white);
+  overflow: hidden;
+  box-shadow: 0 16px 40px -28px rgb(11 29 58 / 25%);
+}
+.complete-plan-promotion {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+  align-items: center;
+  gap: 20px 32px;
+  padding: 32px 40px;
+  background: var(--white);
+  border-bottom: 1px solid var(--theme-border);
+}
+.promotion-separator {
+  width: 1px;
+  align-self: stretch;
+  background: var(--theme-border);
+}
+.promotion-eyebrow {
+  margin: 0 0 10px;
+  color: var(--primary);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.promotion-headline {
+  margin: 0;
+  color: var(--theme-dark);
+  font-size: clamp(1.375rem, 1rem + 0.8vw, 1.75rem);
+  line-height: 1.35;
+  font-weight: 700;
+}
+.promotion-eligibility {
+  margin: 8px 0 0;
+  color: var(--primary);
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.promotion-terms {
+  margin: 0;
+  max-width: 55ch;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.75;
+}
+.complete-plan-price {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 40px;
+  background: var(--theme-dark);
+  color: var(--theme-on-dark);
+}
+.complete-plan-label {
+  margin: 0 0 12px;
+  color: var(--theme-dark-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.complete-plan h3 {
+  margin: 0 0 14px;
+  color: var(--theme-on-dark);
+  font: 400 clamp(1.75rem, 1.5rem + 0.5vw, 2rem)/1.2 var(--display);
+  letter-spacing: normal;
+}
+.complete-plan-description {
+  margin: 0;
+  color: var(--theme-dark-muted);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+.complete-plan-intro {
+  margin-top: 32px;
+}
+.complete-plan-intro > span:first-child {
+  color: var(--theme-on-dark);
+  font-size: 1rem;
+  font-weight: 600;
+}
+.complete-plan-intro > p {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 10px 0;
+  color: var(--theme-dark-muted);
+}
+.complete-plan-intro strong {
+  color: var(--theme-on-dark);
+  font-size: clamp(4rem, 4vw + 1rem, 5rem);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.complete-plan-intro > span:last-child {
+  display: block;
+  color: var(--theme-dark-muted);
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+.complete-plan-registration,
+.complete-plan-first-year {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.complete-plan-registration {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #365071;
+  font-size: 1rem;
+}
+.complete-plan-registration strong {
+  color: var(--theme-on-dark);
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+.complete-plan-first-year {
+  margin: 10px 0 28px;
+  color: var(--theme-dark-muted);
+  font-size: 0.875rem;
+}
+.complete-plan-first-year strong {
+  color: var(--theme-on-dark);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.complete-plan-renewal {
+  margin-bottom: 28px;
+  padding: 20px;
+  background: var(--theme-dark-hover);
+  border: 1px solid #365071;
+  border-radius: 4px;
+}
+.complete-plan-renewal h4 {
+  margin: 0 0 10px;
+  color: var(--theme-dark-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.complete-plan-renewal p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px;
+  margin: 0 0 8px;
+  color: var(--theme-dark-muted);
+  font-size: 0.875rem;
+}
+.complete-plan-renewal strong {
+  color: var(--theme-on-dark);
+  font-size: 1.75rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.complete-plan-renewal > span {
+  display: block;
+  color: var(--theme-dark-muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+html[data-type="software"] .complete-plan-price > .button.primary {
+  width: 100%;
+  min-height: 50px;
+  margin-top: auto;
+  justify-content: center;
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--theme-dark);
+  box-shadow: none;
+}
+html[data-type="software"]
+  .complete-plan-price
+  > .button.primary:not(:disabled):is(:hover, :focus-visible) {
+  background: #dbeafe;
+  border-color: #dbeafe;
+  color: var(--theme-dark);
+}
+.complete-plan-price :focus-visible {
+  outline-color: var(--white);
+}
+.complete-plan-features {
+  min-width: 0;
+  padding: 40px;
+}
+.complete-plan-features h4 {
+  margin: 0 0 14px;
+  color: var(--theme-dark);
+  font: 400 clamp(1.5rem, 1.25rem + 0.6vw, 2rem)/1.25 var(--display);
+  letter-spacing: -0.02em;
+}
+.complete-plan-feature-intro {
+  margin: 0 0 28px;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.complete-plan-features ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 24px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.complete-plan-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.complete-plan-features li svg {
+  flex-shrink: 0;
+  margin-top: 4px;
+  color: var(--primary);
+}
+.complete-plan-roadmap {
+  margin: 32px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--theme-border);
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+.complete-plan-payment-note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+@media (max-width: 1000px) {
+  .complete-plan {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+  .complete-plan-price,
+  .complete-plan-features {
+    padding: 32px;
+  }
+  .complete-plan-features ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .complete-plan-promotion {
+    padding: 28px 32px;
+    gap: 24px;
+  }
+}
+@media (max-width: 680px) {
+  .complete-plan {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .complete-plan-promotion {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 24px;
+  }
+  .promotion-separator {
+    width: 100%;
+    height: 1px;
+  }
+  .complete-plan-price,
+  .complete-plan-features {
+    padding: 28px 24px;
+  }
+  .complete-plan-intro strong {
+    font-size: 4rem;
+  }
+  .complete-plan-renewal {
+    padding: 18px;
+  }
+  .complete-plan-features ul {
+    gap: 18px;
   }
 }

@@ -574,9 +574,9 @@ export function PricingSection() {
         <section className="section pricing-section" id="pricing">
           <div className="container">
             <SectionTitle
-              label="08 / SMALL PLANS. ROOM TO GROW."
-              title="Choose a plan for your pharmacy."
-              description="Choose the right start for your pharmacy. Grow at your own pace."
+              label="08 / ONE SIMPLE PLAN."
+              title="One plan. Your whole pharmacy online."
+              description="Start with a one-time registration. Your first year has no monthly subscription fee."
             />
             <Pricing />
           </div>
