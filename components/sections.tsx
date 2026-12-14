@@ -32,6 +32,7 @@ import {
 } from "./interactive";
 import { Brand, Eyebrow, QR, SectionTitle, StartLink, Tick } from "./ui";
 import Image from "next/image";
+import FindMedicineLink from "./find-medicine-link";
 
 export function Hero() {
   return (
@@ -41,19 +42,28 @@ export function Hero() {
           <div className="container shop-spread">
             <HeroCopy />
             <figure className="store-plate">
-              <Image
-                src="/pharmacy-front-review.webp"
-                alt="Illustration of LifeCare Medicals, a neighbourhood chemist with a striped awning and stocked shelves"
-                width={1448}
-                height={1086}
-                sizes="(max-width: 760px) 100vw, (max-width: 1280px) 50vw, 620px"
-                unoptimized
-                priority
-              />
+              <div className="store-plate-art">
+                <Image
+                  src="/pharmacy-front-review.webp"
+                  alt="Illustration of LifeCare Medicals, a neighbourhood chemist with a striped awning and stocked shelves"
+                  width={1448}
+                  height={1086}
+                  sizes="(max-width: 900px) 100vw, (max-width: 1280px) 55vw, 680px"
+                  unoptimized
+                  priority
+                />
+              </div>
               <figcaption>
                 <span>LifeCare Medicals</span>Illustrative pharmacy
               </figcaption>
             </figure>
+          </div>
+          <div className="container shop-visitor-row">
+            <p>
+              <MapPin size={19} aria-hidden="true" />
+              <span>Looking for a medicine?</span>
+            </p>
+            <FindMedicineLink />
           </div>
         </section>
       }

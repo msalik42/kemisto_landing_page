@@ -23,7 +23,6 @@ import {
 } from "react";
 import { Brand, StartLink } from "./ui";
 import Image from "next/image";
-import FindMedicineLink from "./find-medicine-link";
 
 function TemplateScreen({ mobile = false }: { mobile?: boolean }) {
   return (
@@ -313,8 +312,20 @@ export function HeroCopy() {
             <StartLink>
               {hindi ? "अपनी वेबसाइट बनाएँ" : "Create your pharmacy website"}
             </StartLink>
+            <a className="shop-feature-link" href="#features">
+              Explore features <ArrowRight size={17} aria-hidden="true" />
+            </a>
           </div>
-          <FindMedicineLink />
+          <ul className="shop-reassurance" aria-label="Website benefits">
+            <li>
+              <Check size={16} aria-hidden="true" />
+              No coding required
+            </li>
+            <li>
+              <Check size={16} aria-hidden="true" />
+              Mobile-friendly website
+            </li>
+          </ul>
         </div>
       }
     </Localized>
