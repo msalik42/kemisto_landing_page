@@ -12,9 +12,6 @@ import {
   Monitor,
   Package,
   ShieldCheck,
-  Upload,
-  Users,
-  Wifi,
   QrCode,
   MapPin,
   Building2,
@@ -30,7 +27,7 @@ import {
   TemplateGallery,
   WebsiteAddress,
 } from "./interactive";
-import { Brand, Eyebrow, QR, SectionTitle, StartLink, Tick } from "./ui";
+import { Brand, Eyebrow, SectionTitle, StartLink, Tick } from "./ui";
 import Image from "next/image";
 import FindMedicineLink from "./find-medicine-link";
 
@@ -241,100 +238,42 @@ export function Features() {
 export function HowItWorks() {
   const steps = [
     {
-      icon: Cross,
       title: "Register Your Pharmacy",
       text: "Enter your medical store information.",
-      preview: (
-        <>
-          <span className="form-mini-label">Medical store name</span>
-          <div className="form-mini-input">
-            LifeCare Pharmacy
-            <Check size={13} />
-          </div>
-          <span className="form-mini-label">City</span>
-          <div className="form-mini-input">Pune, Maharashtra</div>
-        </>
-      ),
     },
     {
-      icon: ShieldCheck,
       title: "Complete Your Profile",
       text: "Add a store photo, weekly hours, location, licences and pharmacist details.",
-      preview: (
-        <>
-          <div className="step-check">
-            <ShieldCheck size={18} />
-            <span>
-              Drug licence details<b>Added to profile</b>
-            </span>
-            <Check size={14} />
-          </div>
-          <div className="step-check">
-            <Users size={18} />
-            <span>
-              Registered pharmacist<b>Profile completed</b>
-            </span>
-            <Check size={14} />
-          </div>
-        </>
-      ),
     },
     {
-      icon: Upload,
       title: "Add or Import Medicines",
       text: "Add medicines individually or upload a validated CSV UTF-8 stock report.",
-      preview: (
-        <div className="step-upload">
-          <FileSpreadsheet size={24} />
-          <b>pharmacy-stock.csv</b>
-          <span>2,458 sample records</span>
-          <div className="progress-track">
-            <i />
-          </div>
-        </div>
-      ),
     },
     {
-      icon: Globe,
       title: "Publish Your Website",
       text: "Publish your Kemisto address, then download or print your branch QR display.",
-      preview: (
-        <div className="step-publish">
-          <QR small />
-          <b>lifecare.kemisto.com</b>
-          <span>
-            <Check size={12} />
-            Ready to publish · Preview
-          </span>
-        </div>
-      ),
     },
   ];
   return (
     <Localized>
-      {
-        <section className="section container" id="how-it-works">
-          <SectionTitle
-            label="03 / FOUR STEPS. YOUR OWN WEBSITE."
-            title="Go Online in Four Simple Steps"
-            description="A straightforward start. A professional result."
-          />
-          <div className="steps-grid">
-            {steps.map((s, i) => (
-              <article className="step" key={s.title}>
-                <div className="step-number">
-                  <span>0{i + 1}</span>
-                  <div />
-                  <s.icon size={18} />
-                </div>
-                <div className="step-preview">{s.preview}</div>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-      }
+      <section className="section container" id="how-it-works">
+        <SectionTitle
+          label="03 / FOUR STEPS. YOUR OWN WEBSITE."
+          title="Go Online in Four Simple Steps"
+          description="A straightforward start. A professional result."
+        />
+        <ol className="setup-steps" role="list">
+          {steps.map((step, index) => (
+            <li className="setup-step" key={step.title}>
+              <span className="setup-step-number" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
     </Localized>
   );
 }
@@ -367,45 +306,6 @@ export function Integrations() {
                   CSV import is available. Automatic billing-software
                   connections are planned.
                 </p>
-              </div>
-              <div className="sync-agent">
-                <div className="agent-title">
-                  <span>
-                    <Monitor size={15} />
-                    Import stock
-                  </span>
-                  <span>− &nbsp; □ &nbsp; ×</span>
-                </div>
-                <div className="agent-body">
-                  <div className="agent-status">
-                    <span className="round-icon">
-                      <Wifi size={19} />
-                    </span>
-                    <div>
-                      <b>Review before you import</b>
-                      <small>Sample of the current CSV import workflow</small>
-                    </div>
-                    <span className="sample-tag">DEMO</span>
-                  </div>
-                  <dl>
-                    <div>
-                      <dt>Accepted file</dt>
-                      <dd>CSV UTF-8 · up to 1 MB</dd>
-                    </div>
-                    <div>
-                      <dt>Maximum import size</dt>
-                      <dd>10,000 medicine rows</dd>
-                    </div>
-                    <div>
-                      <dt>Matching stock codes</dt>
-                      <dd>Update existing records</dd>
-                    </div>
-                  </dl>
-                  <div className="agent-footer">
-                    <span className="status-dot" />
-                    Preview, validate, then import<span>Sample interface</span>
-                  </div>
-                </div>
               </div>
             </div>
             <div className="integration-grid">

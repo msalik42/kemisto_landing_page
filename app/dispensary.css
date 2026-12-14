@@ -556,6 +556,19 @@ html[data-type="software"]
   font-size: var(--type-section);
   line-height: 1.08;
 }
+.integration-top > div:first-child > p {
+  max-width: 65ch;
+  font-size: var(--type-body);
+  line-height: 1.75;
+}
+.integration-top p.integration-honesty {
+  font-size: var(--type-ui);
+  align-items: flex-start;
+}
+.integration-honesty .amber-dot {
+  flex-shrink: 0;
+  margin-top: 7px;
+}
 .integrations-section,
 .dashboard-section,
 .faq-section {
@@ -571,7 +584,6 @@ html[data-type="software"]
 .price-card,
 .price-card.recommended,
 .address-card,
-.step-preview,
 .disclosure-fields,
 .integration-card,
 .dashboard-frame {
@@ -728,28 +740,55 @@ html[data-type="software"]
   }
 }
 
-/* Let the walkthrough reflow before its example fields become cramped. */
-.steps-grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: 2rem 1.5rem;
+/* A short, readable explanation of each setup step. */
+.setup-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-.step-preview {
-  height: auto;
-  min-height: 13rem;
-  padding: 1.125rem;
+.setup-step {
+  padding: 28px 24px;
+  background: var(--white);
+  border: 1px solid var(--theme-border);
+  border-radius: 6px;
 }
-.form-mini-input:last-child {
-  margin-bottom: 0;
+.setup-step-number {
+  display: block;
+  margin-bottom: 28px;
+  color: var(--primary);
+  font: 400 2rem/1 var(--display);
 }
-.step-publish .qr {
-  width: 3.5rem;
-  height: 3.5rem;
+.setup-step h3 {
+  margin: 0 0 12px;
+  font: 600 1.125rem/1.45 var(--font-body);
+  letter-spacing: normal;
+  color: var(--theme-dark);
 }
-.step h3 {
-  line-height: 1.32;
+.setup-step p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--muted);
 }
-.step > p {
-  line-height: 1.6;
+@media (max-width: 1100px) {
+  .setup-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .setup-steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .setup-step {
+    padding: 24px;
+  }
+  .setup-step-number {
+    margin-bottom: 20px;
+  }
 }
 .stock-slip thead th,
 .counter-layout .stock-slip > p,
@@ -811,14 +850,6 @@ html[data-type="software"]
   }
   .dashboard-main {
     padding-inline: 0.875rem;
-  }
-  .step-preview {
-    min-height: 0;
-    padding: 1.25rem;
-  }
-  .step-upload,
-  .step-publish {
-    padding-block: 1rem;
   }
 }
 
