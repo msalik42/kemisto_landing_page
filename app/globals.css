@@ -411,16 +411,21 @@ ul {
   pointer-events: none;
 }
 .login-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 0;
   background: transparent;
   min-height: 44px;
   font-size: var(--type-control);
   font-weight: 600;
+  line-height: 1.5;
 }
 .header-actions .button {
   min-height: 40px;
   padding: 10px 15px;
   font-size: var(--type-control);
+  line-height: 1.5;
   white-space: nowrap;
 }
 .mobile-toggle,
