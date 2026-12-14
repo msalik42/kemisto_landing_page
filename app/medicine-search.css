@@ -1,26 +1,12 @@
-.medicine-finder {
-  background: #fff;
-  border-bottom: 1px solid var(--theme-border);
-  padding: 32px 0;
+.shop-customer-search {
+  margin-top: 20px;
 }
-.medicine-finder-layout {
-  display: grid;
-  grid-template-columns: minmax(240px, 0.8fr) minmax(0, 2fr);
-  gap: 36px;
-  align-items: start;
-}
-.medicine-finder-copy .print-label {
-  margin: 0 0 8px;
-}
-.medicine-finder-copy h2 {
-  font: 400 clamp(25px, 2.3vw, 32px)/1.16 var(--display);
-  margin: 0 0 10px;
-  color: var(--theme-dark);
-}
-.medicine-finder-copy > p:last-child {
-  margin: 0;
+.find-medicine-link {
+  max-width: 100%;
   font-size: var(--type-ui);
-  color: var(--theme-muted);
+  gap: 8px;
+  white-space: normal;
+  text-align: center;
 }
 .medicine-search-form {
   display: block;
@@ -125,16 +111,6 @@
   margin: 4px 0 0;
   color: #b42318;
   font-size: var(--type-control);
-}
-.medicine-owners-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  min-height: 44px;
-  color: var(--theme-muted);
-  font-size: var(--type-caption);
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 .medicine-search-page {
   background: var(--theme-page);
@@ -465,19 +441,7 @@
     animation: none;
   }
 }
-@media (max-width: 1000px) {
-  .medicine-finder-layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-  }
-  .medicine-finder-copy > p:last-child {
-    max-width: 55ch;
-  }
-}
 @media (max-width: 620px) {
-  .medicine-finder {
-    padding: 28px 0;
-  }
   .medicine-search-fields {
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
@@ -535,8 +499,5 @@
   }
   .medicine-location-help {
     margin-bottom: 6px;
-  }
-  .medicine-owners-link {
-    min-height: 44px;
   }
 }

@@ -8,7 +8,7 @@ The existing user-selected blue theme takes precedence over generated palette/st
 
 ## Layout
 
-A compact consumer search strip precedes the existing pharmacy-owner hero. Label the visitor intent clearly. Desktop: explanatory copy at left, labelled medicine/city fields and one search CTA at right. Mobile: stack fields and keep a full-width CTA. Results use a readable 1120px maximum container and one column of practical pharmacy rows, with medicine pack/price/availability, update time and contact actions.
+The homepage hero has one simple outlined consumer button, Find a medical store near me, below its existing pharmacy-owner actions. It links to /search; do not show search inputs or an extra strip above the hero. On the search page, use labelled medicine/city fields with one search CTA; stack these fields on mobile. Results use a readable 1120px maximum container and one column of practical pharmacy rows, with medicine pack/price/availability, update time and contact actions.
 
 ## Interaction and accessibility
 

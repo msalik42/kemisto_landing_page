@@ -207,32 +207,6 @@ export function MedicineSearchForm({
     </form>
   );
 }
-export function MedicineFinder() {
-  const { t } = useCopy();
-  return (
-    <section
-      className="medicine-finder"
-      id="find-medicine"
-      aria-labelledby="medicine-finder-title"
-    >
-      <div className="container medicine-finder-layout">
-        <div className="medicine-finder-copy">
-          <p className="print-label">{t("For customers")}</p>
-          <h2 id="medicine-finder-title">{t("Find medicines near you.")}</h2>
-          <p>{t("Search medicine availability at local pharmacies.")}</p>
-        </div>
-        <div>
-          <MedicineSearchForm />
-          <a className="medicine-owners-link" href="#home">
-            {t("Own a pharmacy? Put your store online")}
-            <ArrowUpRight size={15} aria-hidden="true" />
-          </a>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function PharmacyResult({ store }: { store: MedicineStore }) {
   const { t, hindi } = useCopy();
   const distance =
@@ -420,7 +394,7 @@ export function MedicineResults() {
   const pages = result ? pageNumbers(result.page, result.totalPages) : [];
   return (
     <div className="container medicine-results-layout">
-      <Link href="/" className="medicine-back-link">
+      <Link href="/" scroll={false} className="medicine-back-link">
         <ArrowLeft size={16} aria-hidden="true" />
         {t("Back to home")}
       </Link>

@@ -21,7 +21,7 @@ import {
   Palette,
 } from "lucide-react";
 import {
-  DemoButton,
+  DialogButton,
   DisclosureFields,
   FAQ,
   HeroCopy,
@@ -756,14 +756,14 @@ export function FAQSection() {
                 Everything else you’d like to know about taking your pharmacy
                 online.
               </p>
-              <DemoButton
+              <DialogButton
                 kind="signup"
                 title="Tell us about your pharmacy."
                 className="text-button"
               >
                 Still have a question?
                 <ArrowUpRight size={16} />
-              </DemoButton>
+              </DialogButton>
             </div>
             <FAQ />
           </div>
@@ -794,14 +794,6 @@ export function FinalCTA() {
             </p>
             <div className="hero-buttons">
               <StartLink>Get Started Now</StartLink>
-              <DemoButton
-                className="button dark-secondary"
-                kind="signup"
-                title="Explore a Kemisto demo for your pharmacy."
-              >
-                Request a Demo
-                <ArrowUpRight size={15} />
-              </DemoButton>
             </div>
           </div>
           <ul
@@ -927,7 +919,7 @@ export function Footer({ homePage = true }: { homePage?: boolean } = {}) {
                       {label}
                     </a>
                   ) : (
-                    <DemoButton
+                    <DialogButton
                       kind="info"
                       title={label}
                       detail={messages[id]}
@@ -935,7 +927,7 @@ export function Footer({ homePage = true }: { homePage?: boolean } = {}) {
                       key={`${g.name}:${label}`}
                     >
                       {label}
-                    </DemoButton>
+                    </DialogButton>
                   ),
                 )}
               </div>

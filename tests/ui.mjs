@@ -96,8 +96,11 @@ try {
     await page.locator("#templates-heading").innerText(),
     /12\+ templates/,
   );
-  const heroDemo = page.locator(".shop-actions button");
-  await heroDemo.click();
+  const infoDialogTrigger = page.getByRole("button", {
+    name: "Privacy Policy",
+    exact: true,
+  });
+  await infoDialogTrigger.click();
   assert.equal(await page.locator("dialog").evaluate((d) => d.open), true);
   for (let i = 0; i < 8; i++) {
     await page.keyboard.press("Tab");
@@ -109,7 +112,7 @@ try {
   await page.keyboard.press("Escape");
   assert.equal(await page.locator("dialog").evaluate((d) => d.open), false);
   assert.equal(
-    await heroDemo.evaluate((e) => e === document.activeElement),
+    await infoDialogTrigger.evaluate((e) => e === document.activeElement),
     true,
   );
   await page
@@ -218,7 +221,7 @@ try {
   assert.deepEqual(errors, [], "No browser runtime errors");
   assert.deepEqual(missing, [], "No missing assets or HTTP errors");
   console.log(
-    "Passed: annual plan references, FAQ, static 12+ template showcase and demo modal, focus containment and restoration, URL generation, honest availability status, business workspace handoff, disclosure configuration, Hindi intro, mobile menu, landscape, reduced motion, QR export guidance, SEO and anchor navigation.",
+    "Passed: annual plan references, FAQ, static 12+ template showcase and information modal, focus containment and restoration, URL generation, honest availability status, business workspace handoff, disclosure configuration, Hindi intro, mobile menu, landscape, reduced motion, QR export guidance, SEO and anchor navigation.",
   );
   await writeFile(
     "test-results/ui-audit.json",

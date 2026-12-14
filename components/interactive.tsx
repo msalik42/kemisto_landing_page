@@ -1,6 +1,6 @@
 "use client";
 import { Localized, LanguageContext } from "./language";
-import { adminUrl, faqs, navigation, plans, templates } from "@/lib/content";
+import { adminUrl, faqs, navigation, plans } from "@/lib/content";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -9,9 +9,6 @@ import {
   ChevronDown,
   Globe,
   Menu,
-  Monitor,
-  Smartphone,
-  Play,
   Info,
   X,
 } from "lucide-react";
@@ -21,21 +18,14 @@ import {
   useEffect,
   useRef,
   useState,
-  type CSSProperties,
   type FormEvent,
   type ReactNode,
 } from "react";
-import { Brand, PharmacyPreview, StartLink } from "./ui";
+import { Brand, StartLink } from "./ui";
 import Image from "next/image";
+import FindMedicineLink from "./find-medicine-link";
 
-function TemplateScreen({
-  variant = "emerald",
-  mobile = false,
-}: {
-  variant?: string;
-  mobile?: boolean;
-}) {
-  if (variant !== "emerald") return <PharmacyPreview variant={variant} />;
+function TemplateScreen({ mobile = false }: { mobile?: boolean }) {
   return (
     <Localized>
       {
@@ -62,41 +52,9 @@ function TemplateScreen({
   );
 }
 
-function FullTemplatePreview({ variant }: { variant?: string }) {
-  const [mobile, setMobile] = useState(false);
-  return (
-    <Localized>
-      {
-        <>
-          <div
-            className="preview-mode"
-            role="group"
-            aria-label="Full preview screen size"
-          >
-            <button aria-pressed={!mobile} onClick={() => setMobile(false)}>
-              <Monitor size={16} />
-              Desktop
-            </button>
-            <button aria-pressed={mobile} onClick={() => setMobile(true)}>
-              <Smartphone size={16} />
-              Mobile
-            </button>
-          </div>
-          <div
-            className="studio-browser"
-            data-device={mobile ? "mobile" : "desktop"}
-          >
-            <TemplateScreen variant={variant} mobile={mobile} />
-          </div>
-        </>
-      }
-    </Localized>
-  );
-}
 type ModalState = {
-  kind: "demo" | "signup" | "info" | "template";
+  kind: "signup" | "info";
   title: string;
-  template?: string;
   detail?: string;
 };
 const DialogContext = createContext<(state: ModalState) => void>(() => {});
@@ -158,7 +116,7 @@ export function Experience({
         <Localized>
           <dialog
             ref={dialog}
-            className={`modal ${modal?.kind === "template" || modal?.kind === "demo" ? "wide-modal" : ""}`}
+            className="modal"
             onCancel={close}
             onClick={(e) => {
               if (e.target === e.currentTarget) close();
@@ -174,47 +132,9 @@ export function Experience({
             </button>
             {modal && (
               <div className="modal-content">
-                <span className="eyebrow">KEMISTO PRODUCT PREVIEW</span>
+                <span className="eyebrow">KEMISTO</span>
                 <h2 id="modal-title">{modal.title}</h2>
-                {modal.kind === "demo" || modal.kind === "template" ? (
-                  <>
-                    <p>
-                      This interactive design preview uses sample pharmacy
-                      information. Stock, licences and QR codes are
-                      illustrative.
-                    </p>
-                    <div
-                      style={
-                        {
-                          "--template-color":
-                            templates.find((t) => t.style === modal.template)
-                              ?.tone || "#047857",
-                        } as CSSProperties
-                      }
-                    >
-                      <FullTemplatePreview
-                        key={modal.template || "emerald"}
-                        variant={modal.template}
-                      />
-                    </div>
-                    <p className="modal-note">
-                      No medicine orders or payments are accepted in this
-                      demonstration.
-                    </p>
-                    <button
-                      className="button primary"
-                      onClick={() =>
-                        setModal({
-                          kind: "signup",
-                          title: "Make this pharmacy website yours.",
-                        })
-                      }
-                    >
-                      Use this template
-                      <ArrowRight size={17} />
-                    </button>
-                  </>
-                ) : modal.kind === "info" ? (
+                {modal.kind === "info" ? (
                   <>
                     <p>{modal.detail}</p>
                     <button className="button primary" onClick={close}>
@@ -257,20 +177,18 @@ export function Experience({
     </LanguageContext.Provider>
   );
 }
-export function DemoButton({
-  children = "View Live Demo",
+export function DialogButton({
+  children = "Get started",
   className = "button secondary",
-  kind = "demo",
+  kind = "signup",
   title,
   detail,
-  template,
 }: {
   children?: ReactNode;
   className?: string;
   kind?: ModalState["kind"];
   title?: string;
   detail?: string;
-  template?: string;
 }) {
   const open = useContext(DialogContext);
   return (
@@ -283,16 +201,11 @@ export function DemoButton({
               kind,
               title: title || "Meet your pharmacy’s new website.",
               detail,
-              template,
             })
           }
         >
           {children}
-          {kind === "demo" ? (
-            <Play size={15} />
-          ) : kind === "signup" ? (
-            <ArrowUpRight size={16} />
-          ) : null}
+          {kind === "signup" ? <ArrowUpRight size={16} /> : null}
         </button>
       }
     </Localized>
@@ -396,8 +309,8 @@ export function HeroCopy() {
             <StartLink>
               {hindi ? "अपनी वेबसाइट बनाएँ" : "Create your pharmacy website"}
             </StartLink>
-            <DemoButton>{hindi ? "डेमो देखें" : "View live demo"}</DemoButton>
           </div>
+          <FindMedicineLink />
         </div>
       }
     </Localized>
@@ -431,13 +344,13 @@ export function Pricing() {
                 <small>
                   Annual reference price · Confirm terms before subscribing
                 </small>
-                <DemoButton
+                <DialogButton
                   kind="signup"
                   title={`Explore the ${plan.name} plan.`}
                   className={i === 1 ? "button primary" : "button secondary"}
                 >
                   {`Choose ${plan.name}`}
-                </DemoButton>
+                </DialogButton>
                 <div className="plan-divider" />
                 <ul>
                   {plan.features.map((feature) => (
@@ -461,13 +374,13 @@ export function Pricing() {
               More than one pharmacy?{" "}
               <strong>Manage branches from one workspace.</strong>
             </span>
-            <DemoButton
+            <DialogButton
               kind="signup"
               title="Explore Kemisto for your pharmacy chain."
               className="text-button"
             >
               Explore branch management <ArrowUpRight size={16} />
-            </DemoButton>
+            </DialogButton>
           </div>
         </>
       }
@@ -483,11 +396,11 @@ export function TemplateGallery() {
           aria-label="Example pharmacy website on desktop and mobile"
         >
           <figure className="template-desktop-example">
-            <TemplateScreen variant="emerald" />
+            <TemplateScreen />
             <figcaption>Your website on desktop</figcaption>
           </figure>
           <figure className="template-mobile-example">
-            <TemplateScreen variant="emerald" mobile />
+            <TemplateScreen mobile />
             <figcaption>The same website on mobile</figcaption>
           </figure>
         </div>
@@ -576,13 +489,13 @@ export function WebsiteAddress() {
               </div>
             </div>
             <div className="address-actions">
-              <DemoButton
+              <DialogButton
                 kind="signup"
                 title={`Create ${slug || "your-pharmacy"}.kemisto.com`}
                 className="button primary"
               >
                 Create Website
-              </DemoButton>
+              </DialogButton>
               <button className="button secondary" type="submit">
                 Preview address <ArrowRight size={16} aria-hidden="true" />
               </button>

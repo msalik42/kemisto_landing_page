@@ -3053,9 +3053,6 @@ ul {
   background: #061225a8;
   backdrop-filter: blur(4px);
 }
-.wide-modal {
-  max-width: 680px;
-}
 .modal-content {
   padding: 36px;
 }
