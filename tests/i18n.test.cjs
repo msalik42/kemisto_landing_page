@@ -150,3 +150,21 @@ test("translated dialog copy can switch back and dynamic titles retain their par
     assert.match(hindi, /[\u0900-\u097f]/u, source);
   }
 });
+
+test("partner application renders labelled contact controls in English and Hindi, with city selection pending real data", () => {
+  const Partner = require("../components/partner-application.tsx").default;
+  const dictionary = require("../lib/partner-hi.json");
+  const english = render(React.createElement(Partner), false),
+    hindi = render(React.createElement(Partner), true);
+  assert(english.includes("Help your city&#x27;s pharmacies get online."));
+  assert(hindi.includes(dictionary["Help your city's pharmacies get online."]));
+  assert(english.includes("Full name"));
+  assert(hindi.includes(dictionary["Full name"]));
+  assert(english.includes('autoComplete="tel-national"'));
+  assert(english.includes('value="Uttar Pradesh"'));
+  assert(english.includes("Loading cities..."));
+  assert(!english.includes("Application received"));
+  const footer = render(sections.Footer({ homePage: false }), true);
+  assert(footer.includes('href="/become-a-partner"'));
+  assert(footer.includes(catalogue["Become a Partner"]));
+});

@@ -64,7 +64,7 @@ export function Experience({
   pageTitle,
 }: {
   children: ReactNode;
-  pageTitle?: "search";
+  pageTitle?: "search" | "partner";
 }) {
   const [modal, setModal] = useState<ModalState | null>(null);
   const [hindi, setHindi] = useState(false);
@@ -83,13 +83,17 @@ export function Experience({
     const language = hindi ? "hi" : "en";
     document.documentElement.lang = language;
     document.title =
-      pageTitle === "search"
+      pageTitle === "partner"
         ? hindi
-          ? "दवा खोजें | Kemisto"
-          : "Find medicine near you | Kemisto"
-        : hindi
-          ? "Kemisto — आपका मेडिकल स्टोर। अब ऑनलाइन।"
-          : "Kemisto — Your Medical Store. Now Online.";
+          ? "पार्टनर बनें | Kemisto"
+          : "Become a Partner | Kemisto"
+        : pageTitle === "search"
+          ? hindi
+            ? "दवा खोजें | Kemisto"
+            : "Find medicine near you | Kemisto"
+          : hindi
+            ? "Kemisto — आपका मेडिकल स्टोर। अब ऑनलाइन।"
+            : "Kemisto — Your Medical Store. Now Online.";
     try {
       localStorage.setItem("kemisto-language", language);
     } catch {
@@ -220,7 +224,7 @@ export function Header({ homePage = true }: { homePage?: boolean } = {}) {
       {
         <header className="site-header" lang={hindi ? "hi" : "en"}>
           <div className="header-inner">
-            <Brand />
+            <Brand homePage={homePage} />
             <nav
               className={menu ? "nav-links open" : "nav-links"}
               id="main-navigation"

@@ -5,6 +5,7 @@ import "./globals.css";
 import "./templates.css";
 import "./dispensary.css";
 import "./medicine-search.css";
+import "./partner.css";
 import { MedicineLocationProvider } from "@/components/medicine-location";
 import NavigationScroll from "@/components/navigation-scroll";
 export const metadata: Metadata = {

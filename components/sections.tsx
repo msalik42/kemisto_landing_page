@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { Localized } from "./language";
 import {
   ArrowRight,
@@ -838,7 +839,7 @@ export function Footer({ homePage = true }: { homePage?: boolean } = {}) {
         ["About Us", "about"],
         ["Contact", "contact"],
         ["Careers", "careers"],
-        ["Partners", "partners"],
+        ["Become a Partner", "partners"],
       ],
     },
     {
@@ -866,13 +867,11 @@ export function Footer({ homePage = true }: { homePage?: boolean } = {}) {
     contact:
       "This landing page does not submit sales enquiries. Open the business workspace to create an account or manage your pharmacy. A public contact channel has not been configured here.",
     careers: "No open positions have been published in this demonstration.",
-    partners:
-      "Billing software and pharmacy partnerships are planned. No listed integration implies an active partnership.",
     help: "The live help centre is in preparation. The FAQs on this page explain current capabilities and planned functionality.",
     docs: "Documentation for setup, inventory import, supported connections and publishing will be available with the live platform.",
     blog: "Articles and pharmacy product updates will be published here when available.",
     privacy:
-      "This demonstration does not submit or store form data and uses no analytics or tracking cookies. Your hosting provider may log requests. A final privacy policy must be supplied before production data collection.",
+      "Partner applications store the contact details, location and work information you submit so Kemisto can review your application and contact you about interviews. Your language preference is saved in your browser. Hosting providers may log requests.",
     terms:
       "This is a demonstration website. Prices, capabilities and plans are illustrative, with no commercial offer or contract formed. Final terms must be supplied before a commercial launch.",
     refund:
@@ -886,7 +885,7 @@ export function Footer({ homePage = true }: { homePage?: boolean } = {}) {
         <footer className="site-footer container">
           <div className="footer-top">
             <div className="footer-brand">
-              <Brand />
+              <Brand homePage={homePage} />
               <p>
                 A digital home for your pharmacy.
                 <br />A simpler way to stay connected.
@@ -918,6 +917,10 @@ export function Footer({ homePage = true }: { homePage?: boolean } = {}) {
                     >
                       {label}
                     </a>
+                  ) : id === "partners" ? (
+                    <Link href="/become-a-partner" key={`${g.name}:${label}`}>
+                      {label}
+                    </Link>
                   ) : (
                     <DialogButton
                       kind="info"
@@ -938,7 +941,7 @@ export function Footer({ homePage = true }: { homePage?: boolean } = {}) {
               © {new Date().getFullYear()} Kemisto.com. All rights reserved.
             </span>
 
-            <a href="#home">
+            <a href={homePage ? "#home" : "#main-content"}>
               Back to top
               <ArrowUpRight size={14} />
             </a>

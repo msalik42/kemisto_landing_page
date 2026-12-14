@@ -11,11 +11,15 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { adminUrl, templates } from "@/lib/content";
-export function Brand() {
+export function Brand({ homePage = true }: { homePage?: boolean }) {
   return (
     <Localized>
       {
-        <a className="brand" href="#home" aria-label="Kemisto home">
+        <a
+          className="brand"
+          href={homePage ? "#home" : "/"}
+          aria-label="Kemisto home"
+        >
           <img
             className="kemisto-logo"
             src="/branding/kemisto-horizontal-primary.svg"
