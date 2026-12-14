@@ -100,7 +100,7 @@ test("all page sections render with Hindi copy and return to English", () => {
     "Manage Everything From One Dashboard",
     "Generate a QR code for your store.",
     "Choose your pharmacy’s website address.",
-    "Fictional example",
+    "Sample stories illustrating how Kemisto can help pharmacies. These are not customer testimonials.",
     "Questions from pharmacy owners.",
     "Privacy Policy",
     "Create Website",

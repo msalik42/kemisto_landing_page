@@ -15,6 +15,7 @@ import {
   QrCode,
   MapPin,
   Building2,
+  Heart,
   Moon,
   Palette,
 } from "lucide-react";
@@ -602,7 +603,7 @@ export function Testimonials() {
       quote:
         "Customers can check medicine availability before calling. That means fewer stock enquiries and more time for the people at our counter.",
       store: "Independent pharmacy",
-      city: "Pune",
+      city: "Kanpur",
     },
     {
       quote:
@@ -614,7 +615,7 @@ export function Testimonials() {
       quote:
         "Each branch has its own stock list and QR display. Our team can keep the details organised from one business workspace.",
       store: "Multi-branch pharmacy",
-      city: "Bengaluru",
+      city: "Varanasi",
     },
   ];
   return (
@@ -628,13 +629,12 @@ export function Testimonials() {
           <p className="print-label">Illustrative stories</p>
           <h2 id="stories-heading">From pharmacy owners</h2>
           <p className="testimonial-disclosure">
-            Fictional examples to illustrate the product. These are not real
-            customer testimonials.
+            Sample stories illustrating how Kemisto can help pharmacies. These
+            are not customer testimonials.
           </p>
           <div className="sample-testimonials">
             {examples.map((example) => (
               <figure className="sample-testimonial" key={example.store}>
-                <span className="sample-story-label">Fictional example</span>
                 <blockquote>
                   <p>“{example.quote}”</p>
                 </blockquote>
@@ -852,7 +852,19 @@ export function Footer({ homePage = true }: { homePage?: boolean } = {}) {
             <span>
               © {new Date().getFullYear()} Kemisto.com. All rights reserved.
             </span>
-
+            <div className="footer-credits">
+              <span className="footer-made-with">
+                <Heart size={15} aria-hidden="true" />
+                Made with Love in India
+              </span>
+              <a
+                href="https://codvista.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Developed by</span> <strong>CodVista.com</strong>
+              </a>
+            </div>
             <a href={homePage ? "#home" : "#main-content"}>
               Back to top
               <ArrowUpRight size={14} />

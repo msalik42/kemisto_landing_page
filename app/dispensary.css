@@ -630,11 +630,6 @@ html[data-type="software"]
   border-radius: 4px;
   background: #fff;
 }
-.sample-story-label {
-  color: var(--muted);
-  font-size: var(--type-caption);
-  line-height: 1.5;
-}
 .sample-testimonial blockquote {
   margin: 1rem 0 1.75rem;
 }
@@ -1590,5 +1585,47 @@ html[data-type="software"]
   }
   .complete-plan-features ul {
     gap: 18px;
+  }
+}
+
+.footer-bottom {
+  flex-wrap: wrap;
+}
+.footer-credits {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  margin-left: auto;
+}
+.footer-made-with {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.footer-made-with svg {
+  color: var(--primary);
+}
+.footer-credits > a {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-height: 44px;
+  text-underline-offset: 4px;
+}
+.footer-credits > a strong {
+  color: var(--theme-dark);
+  font-weight: 600;
+}
+.footer-credits > a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 680px) {
+  .footer-credits {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    gap: 0 20px;
   }
 }
