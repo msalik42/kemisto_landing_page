@@ -42,10 +42,12 @@ export function Hero() {
             <HeroCopy />
             <figure className="store-plate">
               <Image
-                src="/pharmacy-front.svg"
+                src="/pharmacy-front-review.webp"
                 alt="Illustration of LifeCare Medicals, a neighbourhood chemist with a striped awning and stocked shelves"
-                width={620}
-                height={456}
+                width={1448}
+                height={1086}
+                sizes="(max-width: 760px) 100vw, (max-width: 1280px) 50vw, 620px"
+                unoptimized
                 priority
               />
               <figcaption>
