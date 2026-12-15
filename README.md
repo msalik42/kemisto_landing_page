@@ -79,3 +79,8 @@ Set server-only `API_URL` to the Node API and `LANDING_ORIGIN` to the exact depl
 Components: `components/medicine-search.tsx`, `components/medicine-location.tsx`. Design tokens/layout: `app/medicine-search.css` and the persisted `design-system/kemisto/pages/medicine-search.md`. New search UI supports the existing English/Hindi selector.
 
 Validation: `npm run test:search`, `npm run test:i18n`, `npm run typecheck`, `npm run build`. API unit tests and an optional rolled-back MySQL integration check cover stock visibility, coordinate sorting and literal wildcard matching. See the API README for the database check command.
+
+
+## Permanent QR redirects
+
+`/q/:code` is a dynamic, no-store route backed by the API's public resolver. Ready codes return HTTP 302 to the mapped branch's current subdomain. Unassigned codes show an activation message; unknown/disabled/unavailable codes never redirect. Set `STOREFRONT_BASE_DOMAIN=kemisto.com` in production (localhost for development) to match the API's `BASE_DOMAIN`; it is an explicit redirect allowlist. API access uses `API_URL`; scans do not require a customer account and do not load the marketing page. The route sends noindex/nofollow and no-referrer headers.
