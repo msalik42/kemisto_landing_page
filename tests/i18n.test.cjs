@@ -171,19 +171,22 @@ test("partner application renders labelled contact controls in English and Hindi
   assert(footer.includes(catalogue["Become a Partner"]));
 });
 
-test("single pricing plan separates first-year registration from per-branch monthly renewal", () => {
+test("single pricing plan shows six free months and per-branch fees from month seven", () => {
   const html = render(sections.PricingSection(), false);
   assert.equal((html.match(/class="complete-plan"/g) || []).length, 1);
   assert(html.includes("Kemisto Complete"));
   assert(!html.includes("Currently active"));
   assert(!html.includes("promotion-status"));
-  assert(html.includes("First year"));
+  assert.equal(pharmacyPlan.introductoryMonths, 6);
+  assert(html.includes("First 6 months"));
+  assert(html.includes("Total for the first 6 months per branch"));
+  assert(!/first.year|year two|12 months/i.test(html));
   for (const text of Object.values(pharmacyPlan.promotion))
     assert(html.includes(text));
   assert(html.includes("\u20b90"));
-  assert(html.includes("One-time registration"));
+  assert(html.includes("One-time registration per branch"));
   assert(html.includes("\u20b9500"));
-  assert(html.includes("From year two"));
+  assert(html.includes("From month 7"));
   assert(html.includes("\u20b9299"));
   assert(html.includes("/month per branch"));
   assert(!html.includes("2,999"));
@@ -192,8 +195,11 @@ test("single pricing plan separates first-year registration from per-branch mont
   for (const feature of pharmacyPlan.features) assert(html.includes(feature));
   const hi = render(sections.PricingSection(), true);
   for (const text of [
-    "One-time registration",
-    "From year two",
+    "First 6 months",
+    "Total for the first 6 months per branch",
+    "No monthly subscription fee for the first 6 months.",
+    "One-time registration per branch",
+    "From month 7",
     "/month per branch",
     ...Object.values(pharmacyPlan.promotion),
   ])

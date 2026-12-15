@@ -577,7 +577,7 @@ export function PricingSection() {
             <SectionTitle
               label="08 / ONE SIMPLE PLAN."
               title="One plan. Your whole pharmacy online."
-              description="Start with a one-time registration. Your first year has no monthly subscription fee."
+              description="Start with a one-time registration per branch. Your first 6 months have no monthly subscription fee."
             />
             <Pricing />
           </div>

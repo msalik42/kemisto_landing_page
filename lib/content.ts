@@ -15,13 +15,13 @@ export const pharmacyPlan = {
   description: "Every current feature for your pharmacy, in one plan.",
   registrationFee: 500,
   introductoryMonthly: 0,
-  introductoryMonths: 12,
+  introductoryMonths: 6,
   renewalMonthly: 299,
   promotion: {
-    headline: "First-year subscription free",
+    headline: "First 6 months subscription free",
     eligibility: "For the first 1,000 stores only.",
     terms:
-      "Register now to take advantage of this offer. It may be withdrawn for new registrations. A one-time registration fee applies; eligibility is confirmed during onboarding.",
+      "Register now to take advantage of this offer. It may be withdrawn for new registrations. A one-time registration fee of INR 500 per branch applies; eligibility is confirmed during onboarding.",
   },
   features: [
     "Professional pharmacy website and Kemisto subdomain",

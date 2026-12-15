@@ -358,19 +358,19 @@ export function Pricing() {
             {pharmacyPlan.description}
           </p>
           <div className="complete-plan-intro">
-            <span>First year</span>
+            <span>First 6 months</span>
             <p>
               <strong>{amount(pharmacyPlan.introductoryMonthly)}</strong>
               <span>/month</span>
             </p>
-            <span>No monthly subscription fee for the first year.</span>
+            <span>No monthly subscription fee for the first 6 months.</span>
           </div>
           <div className="complete-plan-registration">
-            <span>One-time registration</span>
+            <span>One-time registration per branch</span>
             <strong>{amount(pharmacyPlan.registrationFee)}</strong>
           </div>
-          <p className="complete-plan-first-year">
-            <span>Total for the first year</span>
+          <p className="complete-plan-intro-total">
+            <span>Total for the first 6 months per branch</span>
             <strong>
               {amount(
                 pharmacyPlan.registrationFee +
@@ -380,7 +380,7 @@ export function Pricing() {
             </strong>
           </p>
           <div className="complete-plan-renewal">
-            <h4>From year two</h4>
+            <h4>From month 7</h4>
             <p>
               <strong>{amount(pharmacyPlan.renewalMonthly)}</strong>
               <span>/month per branch</span>

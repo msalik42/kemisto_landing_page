@@ -1410,7 +1410,7 @@ img.kemisto-logo {
   line-height: 1.65;
 }
 .complete-plan-registration,
-.complete-plan-first-year {
+.complete-plan-intro-total {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -1428,12 +1428,12 @@ img.kemisto-logo {
   font-size: 1.25rem;
   font-variant-numeric: tabular-nums;
 }
-.complete-plan-first-year {
+.complete-plan-intro-total {
   margin: 10px 0 28px;
   color: var(--theme-dark-muted);
   font-size: 0.875rem;
 }
-.complete-plan-first-year strong {
+.complete-plan-intro-total strong {
   color: var(--theme-on-dark);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
