@@ -43,7 +43,7 @@ const {
   pageNumbers,
   storeDirections,
 } = require("../lib/medicine-search.ts");
-const { MedicineFinder } = require("../components/medicine-search.tsx");
+const { MedicineSearchForm } = require("../components/medicine-search.tsx");
 const {
   MedicineLocationProvider,
 } = require("../components/medicine-location.tsx");
@@ -100,7 +100,7 @@ test("directions use public store coordinates, with a readable address fallback"
     "LifeCare, Market Road, Pune",
   );
 });
-test("home search renders in both languages with accessible fields and no server geolocation access", () => {
+test("search page form renders in both languages with accessible fields and no server geolocation access", () => {
   for (const hindi of [false, true]) {
     const html = renderToStaticMarkup(
       React.createElement(
@@ -109,12 +109,11 @@ test("home search renders in both languages with accessible fields and no server
         React.createElement(
           MedicineLocationProvider,
           null,
-          React.createElement(MedicineFinder),
+          React.createElement(MedicineSearchForm),
         ),
       ),
     );
     for (const text of [
-      "Find medicines near you.",
       "Medicine name",
       "City or area (optional)",
       "Find stores",
@@ -124,5 +123,26 @@ test("home search renders in both languages with accessible fields and no server
     assert(html.includes('name="q"'));
     assert(html.includes('name="city"'));
     assert(html.includes('type="submit"'));
+  }
+});
+
+const FindMedicineLink =
+  require("../components/find-medicine-link.tsx").default;
+test("homepage medicine entry is a simple localized link without input fields", () => {
+  for (const hindi of [false, true]) {
+    const html = renderToStaticMarkup(
+      React.createElement(
+        LanguageContext.Provider,
+        { value: { hindi, setHindi() {} } },
+        React.createElement(FindMedicineLink),
+      ),
+    );
+    assert(html.includes('href="/search"'));
+    assert(!html.includes("<input"));
+    assert(
+      hindi
+        ? /[\u0900-\u097f]/u.test(html)
+        : html.includes("Find a medical store near me"),
+    );
   }
 });

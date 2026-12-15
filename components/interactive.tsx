@@ -1,6 +1,6 @@
 "use client";
 import { Localized, LanguageContext } from "./language";
-import { adminUrl, faqs, navigation, plans, templates } from "@/lib/content";
+import { adminUrl, faqs, navigation, pharmacyPlan } from "@/lib/content";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -9,9 +9,6 @@ import {
   ChevronDown,
   Globe,
   Menu,
-  Monitor,
-  Smartphone,
-  Play,
   Info,
   X,
 } from "lucide-react";
@@ -21,21 +18,13 @@ import {
   useEffect,
   useRef,
   useState,
-  type CSSProperties,
   type FormEvent,
   type ReactNode,
 } from "react";
-import { Brand, PharmacyPreview, StartLink } from "./ui";
+import { Brand, StartLink } from "./ui";
 import Image from "next/image";
 
-function TemplateScreen({
-  variant = "emerald",
-  mobile = false,
-}: {
-  variant?: string;
-  mobile?: boolean;
-}) {
-  if (variant !== "emerald") return <PharmacyPreview variant={variant} />;
+function TemplateScreen({ mobile = false }: { mobile?: boolean }) {
   return (
     <Localized>
       {
@@ -62,41 +51,9 @@ function TemplateScreen({
   );
 }
 
-function FullTemplatePreview({ variant }: { variant?: string }) {
-  const [mobile, setMobile] = useState(false);
-  return (
-    <Localized>
-      {
-        <>
-          <div
-            className="preview-mode"
-            role="group"
-            aria-label="Full preview screen size"
-          >
-            <button aria-pressed={!mobile} onClick={() => setMobile(false)}>
-              <Monitor size={16} />
-              Desktop
-            </button>
-            <button aria-pressed={mobile} onClick={() => setMobile(true)}>
-              <Smartphone size={16} />
-              Mobile
-            </button>
-          </div>
-          <div
-            className="studio-browser"
-            data-device={mobile ? "mobile" : "desktop"}
-          >
-            <TemplateScreen variant={variant} mobile={mobile} />
-          </div>
-        </>
-      }
-    </Localized>
-  );
-}
 type ModalState = {
-  kind: "demo" | "signup" | "info" | "template";
+  kind: "signup" | "info";
   title: string;
-  template?: string;
   detail?: string;
 };
 const DialogContext = createContext<(state: ModalState) => void>(() => {});
@@ -106,7 +63,7 @@ export function Experience({
   pageTitle,
 }: {
   children: ReactNode;
-  pageTitle?: "search";
+  pageTitle?: "search" | "partner";
 }) {
   const [modal, setModal] = useState<ModalState | null>(null);
   const [hindi, setHindi] = useState(false);
@@ -125,13 +82,17 @@ export function Experience({
     const language = hindi ? "hi" : "en";
     document.documentElement.lang = language;
     document.title =
-      pageTitle === "search"
+      pageTitle === "partner"
         ? hindi
-          ? "दवा खोजें | Kemisto"
-          : "Find medicine near you | Kemisto"
-        : hindi
-          ? "Kemisto — आपका मेडिकल स्टोर। अब ऑनलाइन।"
-          : "Kemisto — Your Medical Store. Now Online.";
+          ? "पार्टनर बनें | Kemisto"
+          : "Become a Partner | Kemisto"
+        : pageTitle === "search"
+          ? hindi
+            ? "दवा खोजें | Kemisto"
+            : "Find medicine near you | Kemisto"
+          : hindi
+            ? "Kemisto — आपका मेडिकल स्टोर। अब ऑनलाइन।"
+            : "Kemisto — Your Medical Store. Now Online.";
     try {
       localStorage.setItem("kemisto-language", language);
     } catch {
@@ -158,7 +119,7 @@ export function Experience({
         <Localized>
           <dialog
             ref={dialog}
-            className={`modal ${modal?.kind === "template" || modal?.kind === "demo" ? "wide-modal" : ""}`}
+            className="modal"
             onCancel={close}
             onClick={(e) => {
               if (e.target === e.currentTarget) close();
@@ -174,47 +135,9 @@ export function Experience({
             </button>
             {modal && (
               <div className="modal-content">
-                <span className="eyebrow">KEMISTO PRODUCT PREVIEW</span>
+                <span className="eyebrow">KEMISTO</span>
                 <h2 id="modal-title">{modal.title}</h2>
-                {modal.kind === "demo" || modal.kind === "template" ? (
-                  <>
-                    <p>
-                      This interactive design preview uses sample pharmacy
-                      information. Stock, licences and QR codes are
-                      illustrative.
-                    </p>
-                    <div
-                      style={
-                        {
-                          "--template-color":
-                            templates.find((t) => t.style === modal.template)
-                              ?.tone || "#047857",
-                        } as CSSProperties
-                      }
-                    >
-                      <FullTemplatePreview
-                        key={modal.template || "emerald"}
-                        variant={modal.template}
-                      />
-                    </div>
-                    <p className="modal-note">
-                      No medicine orders or payments are accepted in this
-                      demonstration.
-                    </p>
-                    <button
-                      className="button primary"
-                      onClick={() =>
-                        setModal({
-                          kind: "signup",
-                          title: "Make this pharmacy website yours.",
-                        })
-                      }
-                    >
-                      Use this template
-                      <ArrowRight size={17} />
-                    </button>
-                  </>
-                ) : modal.kind === "info" ? (
+                {modal.kind === "info" ? (
                   <>
                     <p>{modal.detail}</p>
                     <button className="button primary" onClick={close}>
@@ -257,20 +180,18 @@ export function Experience({
     </LanguageContext.Provider>
   );
 }
-export function DemoButton({
-  children = "View Live Demo",
+export function DialogButton({
+  children = "Get started",
   className = "button secondary",
-  kind = "demo",
+  kind = "signup",
   title,
   detail,
-  template,
 }: {
   children?: ReactNode;
   className?: string;
   kind?: ModalState["kind"];
   title?: string;
   detail?: string;
-  template?: string;
 }) {
   const open = useContext(DialogContext);
   return (
@@ -283,16 +204,11 @@ export function DemoButton({
               kind,
               title: title || "Meet your pharmacy’s new website.",
               detail,
-              template,
             })
           }
         >
           {children}
-          {kind === "demo" ? (
-            <Play size={15} />
-          ) : kind === "signup" ? (
-            <ArrowUpRight size={16} />
-          ) : null}
+          {kind === "signup" ? <ArrowUpRight size={16} /> : null}
         </button>
       }
     </Localized>
@@ -307,7 +223,7 @@ export function Header({ homePage = true }: { homePage?: boolean } = {}) {
       {
         <header className="site-header" lang={hindi ? "hi" : "en"}>
           <div className="header-inner">
-            <Brand />
+            <Brand homePage={homePage} />
             <nav
               className={menu ? "nav-links open" : "nav-links"}
               id="main-navigation"
@@ -396,81 +312,106 @@ export function HeroCopy() {
             <StartLink>
               {hindi ? "अपनी वेबसाइट बनाएँ" : "Create your pharmacy website"}
             </StartLink>
-            <DemoButton>{hindi ? "डेमो देखें" : "View live demo"}</DemoButton>
+            <a className="shop-feature-link" href="#features">
+              Explore features <ArrowRight size={17} aria-hidden="true" />
+            </a>
           </div>
+          <ul className="shop-reassurance" aria-label="Website benefits">
+            <li>
+              <Check size={16} aria-hidden="true" />
+              No coding required
+            </li>
+            <li>
+              <Check size={16} aria-hidden="true" />
+              Mobile-friendly website
+            </li>
+          </ul>
         </div>
       }
     </Localized>
   );
 }
 export function Pricing() {
+  const amount = (value: number) => `\u20b9${value.toLocaleString("en-IN")}`;
   return (
     <Localized>
-      {
-        <>
-          <p className="pricing-note">
-            Annual plan reference · no online checkout
+      <article className="complete-plan" aria-labelledby="complete-plan-title">
+        <div className="complete-plan-promotion" aria-label="Promotional offer">
+          <div>
+            <p className="promotion-eyebrow">Limited launch offer</p>
+            <p className="promotion-headline">
+              {pharmacyPlan.promotion.headline}
+            </p>
+            <p className="promotion-eligibility">
+              {pharmacyPlan.promotion.eligibility}
+            </p>
+          </div>
+          <span className="promotion-separator" aria-hidden="true" />
+          <p className="promotion-terms">{pharmacyPlan.promotion.terms}</p>
+        </div>
+        <div className="complete-plan-price">
+          <p className="complete-plan-label">
+            One plan. Every current feature.
           </p>
-          <div className="pricing-grid">
-            {plans.map((plan, i) => (
-              <article
-                key={plan.name}
-                className={`price-card ${i === 1 ? "recommended" : ""}`}
-              >
-                {i === 1 && (
-                  <div className="recommended-label">
-                    Recommended for your pharmacy
-                  </div>
-                )}
-                <h3>{plan.name}</h3>
-                <p>{plan.description}</p>
-                <div className="price">
-                  ₹{plan.year.toLocaleString("en-IN")}
-                  <span>/year</span>
-                </div>
-                <small>
-                  Annual reference price · Confirm terms before subscribing
-                </small>
-                <DemoButton
-                  kind="signup"
-                  title={`Explore the ${plan.name} plan.`}
-                  className={i === 1 ? "button primary" : "button secondary"}
-                >
-                  {`Choose ${plan.name}`}
-                </DemoButton>
-                <div className="plan-divider" />
-                <ul>
-                  {plan.features.map((feature) => (
-                    <li key={feature}>
-                      <Check size={15} />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-              </article>
+          <h3 id="complete-plan-title">{pharmacyPlan.name}</h3>
+          <p className="complete-plan-description">
+            {pharmacyPlan.description}
+          </p>
+          <div className="complete-plan-intro">
+            <span>First year</span>
+            <p>
+              <strong>{amount(pharmacyPlan.introductoryMonthly)}</strong>
+              <span>/month</span>
+            </p>
+            <span>No monthly subscription fee for the first year.</span>
+          </div>
+          <div className="complete-plan-registration">
+            <span>One-time registration</span>
+            <strong>{amount(pharmacyPlan.registrationFee)}</strong>
+          </div>
+          <p className="complete-plan-first-year">
+            <span>Total for the first year</span>
+            <strong>
+              {amount(
+                pharmacyPlan.registrationFee +
+                  pharmacyPlan.introductoryMonthly *
+                    pharmacyPlan.introductoryMonths,
+              )}
+            </strong>
+          </p>
+          <div className="complete-plan-renewal">
+            <h4>From year two</h4>
+            <p>
+              <strong>{amount(pharmacyPlan.renewalMonthly)}</strong>
+              <span>/month per branch</span>
+            </p>
+            <span>Monthly renewal for each pharmacy branch.</span>
+          </div>
+          <StartLink>Get Started</StartLink>
+        </div>
+        <div className="complete-plan-features">
+          <h4>Everything you need to run your pharmacy online.</h4>
+          <p className="complete-plan-feature-intro">
+            All current features are included from day one.
+          </p>
+          <ul>
+            {pharmacyPlan.features.map((feature) => (
+              <li key={feature}>
+                <Check size={18} aria-hidden="true" />
+                <span>{feature}</span>
+              </li>
             ))}
-          </div>
-          <p className="pricing-note">
-            Annual plan values from the admin. Plan and invoice controls are
-            currently hidden; payments are not collected here. Planned and
-            coming-soon features are not live. These cards do not define
-            enforced access limits.
+          </ul>
+          <p className="complete-plan-roadmap">
+            Automatic billing-software connections and custom domains are coming
+            soon.
           </p>
-          <div className="chain-contact">
-            <span>
-              More than one pharmacy?{" "}
-              <strong>Manage branches from one workspace.</strong>
-            </span>
-            <DemoButton
-              kind="signup"
-              title="Explore Kemisto for your pharmacy chain."
-              className="text-button"
-            >
-              Explore branch management <ArrowUpRight size={16} />
-            </DemoButton>
-          </div>
-        </>
-      }
+          <p className="complete-plan-payment-note">
+            Registration and subscription payments are not collected on this
+            page.
+          </p>
+        </div>
+      </article>
     </Localized>
   );
 }
@@ -483,11 +424,11 @@ export function TemplateGallery() {
           aria-label="Example pharmacy website on desktop and mobile"
         >
           <figure className="template-desktop-example">
-            <TemplateScreen variant="emerald" />
+            <TemplateScreen />
             <figcaption>Your website on desktop</figcaption>
           </figure>
           <figure className="template-mobile-example">
-            <TemplateScreen variant="emerald" mobile />
+            <TemplateScreen mobile />
             <figcaption>The same website on mobile</figcaption>
           </figure>
         </div>
@@ -576,13 +517,13 @@ export function WebsiteAddress() {
               </div>
             </div>
             <div className="address-actions">
-              <DemoButton
+              <DialogButton
                 kind="signup"
                 title={`Create ${slug || "your-pharmacy"}.kemisto.com`}
                 className="button primary"
               >
                 Create Website
-              </DemoButton>
+              </DialogButton>
               <button className="button secondary" type="submit">
                 Preview address <ArrowRight size={16} aria-hidden="true" />
               </button>

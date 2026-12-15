@@ -216,89 +216,12 @@
   border-radius: 5px;
   min-width: 0;
 }
-.preview-mode {
-  display: flex;
-  justify-content: center;
-  gap: 0.25rem;
-  margin: 0 auto 1rem;
-  width: fit-content;
-  background: #fff;
-  border: 1px solid var(--line);
-  padding: 3px;
-  border-radius: 5px;
-}
-.preview-mode button {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0 0.85rem;
-  min-height: 44px;
-  background: white;
-  color: var(--ink);
-  font-size: var(--type-control);
-  border-radius: 3px;
-}
-.preview-mode button[aria-pressed="true"] {
-  background: var(--forest);
-  color: white;
-}
-.studio-browser {
-  margin: auto;
-  container-type: inline-size;
-  width: 100%;
-  color: var(--ink);
-}
 .template-showcase-image {
   display: block;
   width: 100%;
   max-width: 100%;
   height: auto;
   object-fit: contain;
-}
-.studio-browser[data-device="mobile"] {
-  max-width: 21rem;
-}
-.studio-browser .pharmacy-preview {
-  width: 100%;
-  min-width: 0;
-  max-width: none;
-  transform: none;
-}
-.studio-browser .browser-bar,
-.studio-browser .micro-label,
-.studio-browser .pharmacy-nav > span,
-.studio-browser .inventory-heading small,
-.studio-browser .medicine-row small,
-.studio-browser .stock,
-.studio-browser .pharmacy-bottom {
-  font-size: 0.75rem;
-}
-.studio-browser .pharmacy-banner p,
-.studio-browser .preview-button,
-.studio-browser .fake-search,
-.studio-browser .medicine-row strong {
-  font-size: 0.875rem;
-}
-.studio-browser .inventory-heading > b,
-.studio-browser .pharmacy-nav > b {
-  font-size: 1rem;
-}
-.studio-browser .inventory-heading,
-.studio-browser .pharmacy-bottom {
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-@container (max-width:26rem) {
-  .studio-browser .pharmacy-banner {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .studio-browser .medicine-art,
-  .studio-browser .pharmacy-nav > span {
-    display: none;
-  }
-  .studio-browser .pharmacy-banner h3 {
-    font-size: 1.5rem;
-  }
 }
 @media (max-width: 800px) {
   .template-samples {

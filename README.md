@@ -35,7 +35,7 @@ English/Hindi now applies across the full landing page: sections, FAQs, plans, f
 
 Run `npm run test:i18n` for catalogue coverage, React-rendered Hindi/English sections, translated form labels, preserved input/URL values and dialog-title round trips. The browser suite also checks page-wide switching and persistence across reloads; it still requires an available browser host.
 
-The template section is a static 12+ template showcase with the supplied Emerald Healthcare desktop and mobile images visible together. There are no template-selection, preview or screen-switch buttons in this section. The main product-demo dialog still supports desktop/mobile previews. Files in `public/templates/` use exact lossless WebP (desktop: 913,494 bytes, 43.9% smaller; mobile: 1,147,766 bytes, 40.3% smaller), with original decoded RGBA pixels. Other product content and admin template selection are unchanged.
+The template section is a static 12+ template showcase with the supplied Emerald Healthcare desktop and mobile images visible together. There are no template-selection, preview or screen-switch buttons in this section. The live-demo button and its preview modal have been removed; signup and information dialogs remain. Files in `public/templates/` use exact lossless WebP (desktop: 913,494 bytes, 43.9% smaller; mobile: 1,147,766 bytes, 40.3% smaller), with original decoded RGBA pixels. Other product content and admin template selection are unchanged.
 
 ## Validation
 
@@ -68,7 +68,7 @@ Research references: [Healthcare UX playbook](https://services.google.com/fh/fil
 
 ## Find medicine and nearby pharmacies
 
-The homepage includes a consumer medicine search above the existing pharmacy-owner sections. Submitting a medicine name opens `/search?q=...`, where visitors can search by city/area or explicitly share their location. Numbered pagination shows eight pharmacies per page. Radius options are 5, 10, 25 and 50 km.
+The homepage hero includes a simple **Find a medical store near me** button. It opens `/search`, where visitors enter a medicine name. Submitting the search updates `/search?q=...`, where visitors can search by city/area or explicitly share their location. Numbered pagination shows eight pharmacies per page. Radius options are 5, 10, 25 and 50 km.
 
 Search reads real public pharmacy inventory through `POST /api/medicine-search` and the Node API. Only published, unsuspended pharmacies with a matching in-stock medicine are included. Cards show matching packs/prices, stock-update times and store website/call/directions links. Storefront links preserve wildcard subdomains and the development frontend port. Known development fixtures are labelled sample pharmacies.
 

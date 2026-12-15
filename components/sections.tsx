@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { Localized } from "./language";
 import {
   ArrowRight,
@@ -11,17 +12,15 @@ import {
   Monitor,
   Package,
   ShieldCheck,
-  Upload,
-  Users,
-  Wifi,
   QrCode,
   MapPin,
   Building2,
+  Heart,
   Moon,
   Palette,
 } from "lucide-react";
 import {
-  DemoButton,
+  DialogButton,
   DisclosureFields,
   FAQ,
   HeroCopy,
@@ -29,8 +28,9 @@ import {
   TemplateGallery,
   WebsiteAddress,
 } from "./interactive";
-import { Brand, Eyebrow, QR, SectionTitle, StartLink, Tick } from "./ui";
+import { Brand, Eyebrow, SectionTitle, StartLink, Tick } from "./ui";
 import Image from "next/image";
+import FindMedicineLink from "./find-medicine-link";
 
 export function Hero() {
   return (
@@ -40,17 +40,28 @@ export function Hero() {
           <div className="container shop-spread">
             <HeroCopy />
             <figure className="store-plate">
-              <Image
-                src="/pharmacy-front.svg"
-                alt="Illustration of LifeCare Medicals, a neighbourhood chemist with a striped awning and stocked shelves"
-                width={620}
-                height={456}
-                priority
-              />
+              <div className="store-plate-art">
+                <Image
+                  src="/pharmacy-front-review.webp"
+                  alt="Illustration of LifeCare Medicals, a neighbourhood chemist with a striped awning and stocked shelves"
+                  width={1448}
+                  height={1086}
+                  sizes="(max-width: 900px) 100vw, (max-width: 1280px) 55vw, 680px"
+                  unoptimized
+                  priority
+                />
+              </div>
               <figcaption>
                 <span>LifeCare Medicals</span>Illustrative pharmacy
               </figcaption>
             </figure>
+          </div>
+          <div className="container shop-visitor-row">
+            <p>
+              <MapPin size={19} aria-hidden="true" />
+              <span>Looking for a medicine?</span>
+            </p>
+            <FindMedicineLink />
           </div>
         </section>
       }
@@ -228,100 +239,42 @@ export function Features() {
 export function HowItWorks() {
   const steps = [
     {
-      icon: Cross,
       title: "Register Your Pharmacy",
       text: "Enter your medical store information.",
-      preview: (
-        <>
-          <span className="form-mini-label">Medical store name</span>
-          <div className="form-mini-input">
-            LifeCare Pharmacy
-            <Check size={13} />
-          </div>
-          <span className="form-mini-label">City</span>
-          <div className="form-mini-input">Pune, Maharashtra</div>
-        </>
-      ),
     },
     {
-      icon: ShieldCheck,
       title: "Complete Your Profile",
       text: "Add a store photo, weekly hours, location, licences and pharmacist details.",
-      preview: (
-        <>
-          <div className="step-check">
-            <ShieldCheck size={18} />
-            <span>
-              Drug licence details<b>Added to profile</b>
-            </span>
-            <Check size={14} />
-          </div>
-          <div className="step-check">
-            <Users size={18} />
-            <span>
-              Registered pharmacist<b>Profile completed</b>
-            </span>
-            <Check size={14} />
-          </div>
-        </>
-      ),
     },
     {
-      icon: Upload,
       title: "Add or Import Medicines",
       text: "Add medicines individually or upload a validated CSV UTF-8 stock report.",
-      preview: (
-        <div className="step-upload">
-          <FileSpreadsheet size={24} />
-          <b>pharmacy-stock.csv</b>
-          <span>2,458 sample records</span>
-          <div className="progress-track">
-            <i />
-          </div>
-        </div>
-      ),
     },
     {
-      icon: Globe,
       title: "Publish Your Website",
       text: "Publish your Kemisto address, then download or print your branch QR display.",
-      preview: (
-        <div className="step-publish">
-          <QR small />
-          <b>lifecare.kemisto.com</b>
-          <span>
-            <Check size={12} />
-            Ready to publish · Preview
-          </span>
-        </div>
-      ),
     },
   ];
   return (
     <Localized>
-      {
-        <section className="section container" id="how-it-works">
-          <SectionTitle
-            label="03 / FOUR STEPS. YOUR OWN WEBSITE."
-            title="Go Online in Four Simple Steps"
-            description="A straightforward start. A professional result."
-          />
-          <div className="steps-grid">
-            {steps.map((s, i) => (
-              <article className="step" key={s.title}>
-                <div className="step-number">
-                  <span>0{i + 1}</span>
-                  <div />
-                  <s.icon size={18} />
-                </div>
-                <div className="step-preview">{s.preview}</div>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-      }
+      <section className="section container" id="how-it-works">
+        <SectionTitle
+          label="03 / FOUR STEPS. YOUR OWN WEBSITE."
+          title="Go Online in Four Simple Steps"
+          description="A straightforward start. A professional result."
+        />
+        <ol className="setup-steps" role="list">
+          {steps.map((step, index) => (
+            <li className="setup-step" key={step.title}>
+              <span className="setup-step-number" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
     </Localized>
   );
 }
@@ -354,45 +307,6 @@ export function Integrations() {
                   CSV import is available. Automatic billing-software
                   connections are planned.
                 </p>
-              </div>
-              <div className="sync-agent">
-                <div className="agent-title">
-                  <span>
-                    <Monitor size={15} />
-                    Import stock
-                  </span>
-                  <span>− &nbsp; □ &nbsp; ×</span>
-                </div>
-                <div className="agent-body">
-                  <div className="agent-status">
-                    <span className="round-icon">
-                      <Wifi size={19} />
-                    </span>
-                    <div>
-                      <b>Review before you import</b>
-                      <small>Sample of the current CSV import workflow</small>
-                    </div>
-                    <span className="sample-tag">DEMO</span>
-                  </div>
-                  <dl>
-                    <div>
-                      <dt>Accepted file</dt>
-                      <dd>CSV UTF-8 · up to 1 MB</dd>
-                    </div>
-                    <div>
-                      <dt>Maximum import size</dt>
-                      <dd>10,000 medicine rows</dd>
-                    </div>
-                    <div>
-                      <dt>Matching stock codes</dt>
-                      <dd>Update existing records</dd>
-                    </div>
-                  </dl>
-                  <div className="agent-footer">
-                    <span className="status-dot" />
-                    Preview, validate, then import<span>Sample interface</span>
-                  </div>
-                </div>
               </div>
             </div>
             <div className="integration-grid">
@@ -661,9 +575,9 @@ export function PricingSection() {
         <section className="section pricing-section" id="pricing">
           <div className="container">
             <SectionTitle
-              label="08 / SMALL PLANS. ROOM TO GROW."
-              title="Choose a plan for your pharmacy."
-              description="Choose the right start for your pharmacy. Grow at your own pace."
+              label="08 / ONE SIMPLE PLAN."
+              title="One plan. Your whole pharmacy online."
+              description="Start with a one-time registration. Your first year has no monthly subscription fee."
             />
             <Pricing />
           </div>
@@ -689,7 +603,7 @@ export function Testimonials() {
       quote:
         "Customers can check medicine availability before calling. That means fewer stock enquiries and more time for the people at our counter.",
       store: "Independent pharmacy",
-      city: "Pune",
+      city: "Kanpur",
     },
     {
       quote:
@@ -701,7 +615,7 @@ export function Testimonials() {
       quote:
         "Each branch has its own stock list and QR display. Our team can keep the details organised from one business workspace.",
       store: "Multi-branch pharmacy",
-      city: "Bengaluru",
+      city: "Varanasi",
     },
   ];
   return (
@@ -715,13 +629,12 @@ export function Testimonials() {
           <p className="print-label">Illustrative stories</p>
           <h2 id="stories-heading">From pharmacy owners</h2>
           <p className="testimonial-disclosure">
-            Fictional examples to illustrate the product. These are not real
-            customer testimonials.
+            Sample stories illustrating how Kemisto can help pharmacies. These
+            are not customer testimonials.
           </p>
           <div className="sample-testimonials">
             {examples.map((example) => (
               <figure className="sample-testimonial" key={example.store}>
-                <span className="sample-story-label">Fictional example</span>
                 <blockquote>
                   <p>“{example.quote}”</p>
                 </blockquote>
@@ -756,14 +669,14 @@ export function FAQSection() {
                 Everything else you’d like to know about taking your pharmacy
                 online.
               </p>
-              <DemoButton
+              <DialogButton
                 kind="signup"
                 title="Tell us about your pharmacy."
                 className="text-button"
               >
                 Still have a question?
                 <ArrowUpRight size={16} />
-              </DemoButton>
+              </DialogButton>
             </div>
             <FAQ />
           </div>
@@ -794,14 +707,6 @@ export function FinalCTA() {
             </p>
             <div className="hero-buttons">
               <StartLink>Get Started Now</StartLink>
-              <DemoButton
-                className="button dark-secondary"
-                kind="signup"
-                title="Explore a Kemisto demo for your pharmacy."
-              >
-                Request a Demo
-                <ArrowUpRight size={15} />
-              </DemoButton>
             </div>
           </div>
           <ul
@@ -846,7 +751,7 @@ export function Footer({ homePage = true }: { homePage?: boolean } = {}) {
         ["About Us", "about"],
         ["Contact", "contact"],
         ["Careers", "careers"],
-        ["Partners", "partners"],
+        ["Become a Partner", "partners"],
       ],
     },
     {
@@ -874,13 +779,11 @@ export function Footer({ homePage = true }: { homePage?: boolean } = {}) {
     contact:
       "This landing page does not submit sales enquiries. Open the business workspace to create an account or manage your pharmacy. A public contact channel has not been configured here.",
     careers: "No open positions have been published in this demonstration.",
-    partners:
-      "Billing software and pharmacy partnerships are planned. No listed integration implies an active partnership.",
     help: "The live help centre is in preparation. The FAQs on this page explain current capabilities and planned functionality.",
     docs: "Documentation for setup, inventory import, supported connections and publishing will be available with the live platform.",
     blog: "Articles and pharmacy product updates will be published here when available.",
     privacy:
-      "This demonstration does not submit or store form data and uses no analytics or tracking cookies. Your hosting provider may log requests. A final privacy policy must be supplied before production data collection.",
+      "Partner applications store the contact details, location and work information you submit so Kemisto can review your application and contact you about interviews. Your language preference is saved in your browser. Hosting providers may log requests.",
     terms:
       "This is a demonstration website. Prices, capabilities and plans are illustrative, with no commercial offer or contract formed. Final terms must be supplied before a commercial launch.",
     refund:
@@ -894,7 +797,7 @@ export function Footer({ homePage = true }: { homePage?: boolean } = {}) {
         <footer className="site-footer container">
           <div className="footer-top">
             <div className="footer-brand">
-              <Brand />
+              <Brand homePage={homePage} />
               <p>
                 A digital home for your pharmacy.
                 <br />A simpler way to stay connected.
@@ -926,8 +829,12 @@ export function Footer({ homePage = true }: { homePage?: boolean } = {}) {
                     >
                       {label}
                     </a>
+                  ) : id === "partners" ? (
+                    <Link href="/become-a-partner" key={`${g.name}:${label}`}>
+                      {label}
+                    </Link>
                   ) : (
-                    <DemoButton
+                    <DialogButton
                       kind="info"
                       title={label}
                       detail={messages[id]}
@@ -935,7 +842,7 @@ export function Footer({ homePage = true }: { homePage?: boolean } = {}) {
                       key={`${g.name}:${label}`}
                     >
                       {label}
-                    </DemoButton>
+                    </DialogButton>
                   ),
                 )}
               </div>
@@ -945,8 +852,20 @@ export function Footer({ homePage = true }: { homePage?: boolean } = {}) {
             <span>
               © {new Date().getFullYear()} Kemisto.com. All rights reserved.
             </span>
-
-            <a href="#home">
+            <div className="footer-credits">
+              <span className="footer-made-with">
+                <Heart size={15} aria-hidden="true" />
+                Made with Love in India
+              </span>
+              <a
+                href="https://codvista.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Developed by</span> <strong>CodVista.com</strong>
+              </a>
+            </div>
+            <a href={homePage ? "#home" : "#main-content"}>
               Back to top
               <ArrowUpRight size={14} />
             </a>

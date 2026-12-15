@@ -33,7 +33,7 @@ const { translate } = require("../lib/i18n.ts");
 const catalogue = require("../lib/hi.json");
 const { LanguageContext, Localized } = require("../components/language.tsx");
 const sections = require("../components/sections.tsx");
-const { faqs, plans, templates } = require("../lib/content.ts");
+const { faqs, pharmacyPlan, templates } = require("../lib/content.ts");
 function render(children, hindi) {
   return renderToStaticMarkup(
     React.createElement(
@@ -66,7 +66,9 @@ test("footer links have unique sibling keys even when destinations repeat", () =
 test("Hindi catalogue covers every FAQ, plan feature and template description", () => {
   for (const source of [
     ...faqs.flat(),
-    ...plans.flatMap((p) => [p.name, p.description, ...p.features]),
+    pharmacyPlan.name,
+    pharmacyPlan.description,
+    ...pharmacyPlan.features,
     ...templates.map((t) => t.description),
   ]) {
     assert.notEqual(translate(source, "hi"), source, source);
@@ -98,7 +100,7 @@ test("all page sections render with Hindi copy and return to English", () => {
     "Manage Everything From One Dashboard",
     "Generate a QR code for your store.",
     "Choose your pharmacy’s website address.",
-    "Fictional example",
+    "Sample stories illustrating how Kemisto can help pharmacies. These are not customer testimonials.",
     "Questions from pharmacy owners.",
     "Privacy Policy",
     "Create Website",
@@ -149,4 +151,51 @@ test("translated dialog copy can switch back and dynamic titles retain their par
     assert(source.trim() && hindi.trim());
     assert.match(hindi, /[\u0900-\u097f]/u, source);
   }
+});
+
+test("partner application renders labelled contact controls in English and Hindi, with city selection pending real data", () => {
+  const Partner = require("../components/partner-application.tsx").default;
+  const dictionary = require("../lib/partner-hi.json");
+  const english = render(React.createElement(Partner), false),
+    hindi = render(React.createElement(Partner), true);
+  assert(english.includes("Help your city&#x27;s pharmacies get online."));
+  assert(hindi.includes(dictionary["Help your city's pharmacies get online."]));
+  assert(english.includes("Full name"));
+  assert(hindi.includes(dictionary["Full name"]));
+  assert(english.includes('autoComplete="tel-national"'));
+  assert(english.includes('value="Uttar Pradesh"'));
+  assert(english.includes("Loading cities..."));
+  assert(!english.includes("Application received"));
+  const footer = render(sections.Footer({ homePage: false }), true);
+  assert(footer.includes('href="/become-a-partner"'));
+  assert(footer.includes(catalogue["Become a Partner"]));
+});
+
+test("single pricing plan separates first-year registration from per-branch monthly renewal", () => {
+  const html = render(sections.PricingSection(), false);
+  assert.equal((html.match(/class="complete-plan"/g) || []).length, 1);
+  assert(html.includes("Kemisto Complete"));
+  assert(!html.includes("Currently active"));
+  assert(!html.includes("promotion-status"));
+  assert(html.includes("First year"));
+  for (const text of Object.values(pharmacyPlan.promotion))
+    assert(html.includes(text));
+  assert(html.includes("\u20b90"));
+  assert(html.includes("One-time registration"));
+  assert(html.includes("\u20b9500"));
+  assert(html.includes("From year two"));
+  assert(html.includes("\u20b9299"));
+  assert(html.includes("/month per branch"));
+  assert(!html.includes("2,999"));
+  assert(!html.includes("/year"));
+  assert(!html.includes("Choose Professional"));
+  for (const feature of pharmacyPlan.features) assert(html.includes(feature));
+  const hi = render(sections.PricingSection(), true);
+  for (const text of [
+    "One-time registration",
+    "From year two",
+    "/month per branch",
+    ...Object.values(pharmacyPlan.promotion),
+  ])
+    assert(hi.includes(translate(text, "hi")));
 });
